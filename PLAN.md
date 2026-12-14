@@ -58,8 +58,8 @@ without exposing any business, customer, financial or personal data.
 - [x] Subdomain: `showcase.energiapower.llc`.
 - [x] GitHub repo `daav817/showcase` (public), created by the owner 2026-12-14. Push, let CI build the image.
 - [x] `ghcr-pull-secret` copied into the `showcase` namespace (2026-12-14).
-- [ ] Register the Argo CD Application: `kubectl apply -f k8s/argocd-application.yaml`.
-- [ ] Add the Cloudflare Tunnel route. No Authentik in front: the site is public.
+- [x] Argo CD Application registered; Synced and Healthy (2026-12-14).
+- [ ] Add the Cloudflare Tunnel route: HTTPS → `traefik.traefik.svc.cluster.local:443`, No TLS Verify (Traefik redirects HTTP to HTTPS). No Authentik: the site is public.
 - [ ] Link from www.energiapower.llc (footer or "Technology" page), if wanted.
 
 ### Phase 4: Interactive sandboxes (optional, one at a time)
