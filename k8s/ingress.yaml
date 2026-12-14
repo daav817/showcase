@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: showcase
+  namespace: showcase
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: showcase.energiapower.llc
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: showcase, port: { name: http } }

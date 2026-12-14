@@ -1,0 +1,68 @@
+// Build-time guardrail: fails the build if showcase content could expose sensitive systems or data.
+// Run: node scripts/check-content.mts   (Node 22.18+ strips TypeScript types natively)
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { apps } from "../content/apps.ts";
+import { profile, strengths } from "../content/profile.ts";
+import * as platform from "../content/platform.ts";
+
+// Production hosts of sensitive apps: never linked from the showcase.
+const SENSITIVE_HOSTS = ["ebroker.energiapower.llc", "crm.energiapower.llc", "investco.energiapower.llc"];
+// Things that must never appear in public copy.
+const FORBIDDEN = [
+  { re: /\b(?:10|127|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?:\.\d{1,3})?\b/, why: "a private IP address" },
+  { re: /\bnip\.io\b/i, why: "an internal nip.io hostname" },
+  { re: /[A-Z0-9._%+-]+@(?!example\.(?:test|com|org)\b)[A-Z0-9.-]+\.[A-Z]{2,}/i, why: "an email address (only profile.email may appear)" },
+  { re: /\b(?:sk|pk|ghp|gho|github_pat)_[A-Za-z0-9_]{10,}/, why: "something that looks like a secret" },
+];
+
+const errors: string[] = [];
+const slugs = new Set<string>();
+
+for (const app of apps) {
+  const where = `[${app.slug}]`;
+  if (slugs.has(app.slug)) errors.push(`${where} duplicate slug`);
+  slugs.add(app.slug);
+
+  if (app.sensitivity === "sensitive") {
+    if (app.demo.kind === "live") errors.push(`${where} sensitive app cannot use a live demo`);
+    for (const m of app.media) {
+      if (!m.synthetic) errors.push(`${where} media ${m.src} must be captured from synthetic data (synthetic: true)`);
+    }
+  }
+  if (app.demo.kind === "live" && !app.demo.url) errors.push(`${where} live demo needs a url`);
+
+  for (const m of app.media) {
+    if (!m.src.startsWith(`/media/${app.slug}/`)) errors.push(`${where} media ${m.src} must live under /media/${app.slug}/`);
+    else if (!existsSync(join("public", m.src))) errors.push(`${where} media file missing: public${m.src}`);
+    if (!m.alt.trim()) errors.push(`${where} media ${m.src} needs alt text`);
+  }
+
+  let text = JSON.stringify(app);
+  if (profile.email) text = text.split(profile.email).join("");
+  for (const host of SENSITIVE_HOSTS) if (text.includes(host)) errors.push(`${where} references sensitive host ${host}`);
+  for (const f of FORBIDDEN) if (f.re.test(text)) errors.push(`${where} contains ${f.why}`);
+}
+
+// Profile and platform copy get the same scan. The one allowed address is profile.email.
+const scan = (where: string, value: unknown) => {
+  let text = JSON.stringify(value);
+  if (profile.email) text = text.split(profile.email).join("");
+  for (const host of SENSITIVE_HOSTS) if (text.includes(host)) errors.push(`${where} references sensitive host ${host}`);
+  for (const f of FORBIDDEN) if (f.re.test(text)) errors.push(`${where} contains ${f.why}`);
+};
+scan("[profile]", { ...profile, email: "" });
+scan("[strengths]", strengths);
+scan("[platform]", platform);
+if (profile.email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(profile.email)) errors.push("[profile] email is not a valid address");
+if (profile.linkedin && !/^https:\/\/(www\.)?linkedin\.com\/in\/[\w-]+\/?$/.test(profile.linkedin)) errors.push("[profile] linkedin must be https://www.linkedin.com/in/<handle>");
+for (const s of strengths) for (const e of s.evidence) {
+  if (e !== "platform" && !slugs.has(e)) errors.push(`[strengths] "${s.title}" points to unknown app ${e}`);
+}
+for (const app of apps) if (!app.role?.did?.length) errors.push(`[${app.slug}] needs a "What I did" role section`);
+
+if (errors.length) {
+  console.error(`\nShowcase content check FAILED (${errors.length}):\n - ` + errors.join("\n - ") + "\n");
+  process.exit(1);
+}
+console.log(`Showcase content check passed: ${apps.length} apps.`);

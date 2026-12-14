@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: showcase
+  namespace: showcase
+spec:
+  selector: { app.kubernetes.io/name: showcase }
+  ports:
+    - { name: http, port: 80, targetPort: http }
