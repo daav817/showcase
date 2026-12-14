@@ -19,7 +19,8 @@ export default function Home() {
     <>
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute -top-40 right-0 h-[480px] w-[480px] rounded-full bg-ember-500/10 blur-3xl" aria-hidden />
-        <div className="mx-auto max-w-6xl px-6 pb-16 pt-20">
+        <div className="mx-auto flex max-w-6xl flex-col-reverse gap-10 px-6 pb-16 pt-20 md:flex-row md:items-center md:justify-between">
+          <div>
           <p className="mb-4 text-sm font-medium uppercase tracking-widest text-ember-400">{profile.roles.join(" · ")}</p>
           <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">{profile.name}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{profile.intro}</p>
@@ -33,6 +34,15 @@ export default function Home() {
               </div>
             ))}
           </dl>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={profile.photo}
+            alt={`Portrait of ${profile.name}`}
+            width={400}
+            height={400}
+            className="h-40 w-40 shrink-0 rounded-full object-cover ring-4 ring-ember-500/30 sm:h-48 sm:w-48 md:h-64 md:w-64"
+          />
         </div>
       </section>
 

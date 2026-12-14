@@ -8,6 +8,7 @@ export const profile = {
   // Shown once on the home page: who you are, in two sentences.
   intro:
     "I design, build and run production software end to end: product, architecture, AI agents, data, infrastructure and delivery. Every app on this site was built and is operated by me for Energia Power, an Ohio commercial energy brokerage.",
+  photo: "/images/david-gregory.webp", // 400x400 headshot, metadata stripped
   linkedin: "https://www.linkedin.com/in/david-gregory/",
   email: "daav817@yahoo.com", // the one address allowed on the site; the content check rejects any other
   company: { name: "Energia Power LLC", url: "https://www.energiapower.llc" },

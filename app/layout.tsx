@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: { default: `${profile.name} · ${profile.roles.join(", ")}`, template: `%s · ${profile.name}` },
   description: `${profile.name}: production software, AI agents and platform engineering, shown through apps built for an energy brokerage.`,
   metadataBase: new URL("https://showcase.energiapower.llc"),
+  openGraph: { type: "profile", images: [{ url: profile.photo, width: 400, height: 400, alt: profile.name }] },
   robots: { index: true, follow: true },
 };
 
