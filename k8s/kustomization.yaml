@@ -8,4 +8,4 @@ resources:
   - ingress.yaml
 images:
   - name: ghcr.io/daav817/showcase
-    newTag: latest   # CI pins the built tag here
+    newTag: 0.1.0.2
