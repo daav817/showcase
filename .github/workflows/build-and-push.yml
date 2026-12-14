@@ -36,7 +36,8 @@ jobs:
             ghcr.io/daav817/showcase:latest
             ghcr.io/daav817/showcase:${{ steps.v.outputs.TAG }}
       - name: Pin image tag
-        run: sed -i "s/newTag: .*/newTag: ${{ steps.v.outputs.TAG }}/" k8s/kustomization.yaml
+        run: |
+          sed -i "s/newTag: .*/newTag: ${{ steps.v.outputs.TAG }}/" k8s/kustomization.yaml
       - name: Commit manifest update
         run: |
           git config user.name "github-actions[bot]"
