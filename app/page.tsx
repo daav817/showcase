@@ -1,5 +1,5 @@
 import { apps } from "@/content/apps";
-import { profile, strengths } from "@/content/profile";
+import { profile, stats, strengths } from "@/content/profile";
 import { AppCard } from "@/components/app-card";
 import { ContactLinks } from "@/components/contact-links";
 import Link from "next/link";
@@ -10,11 +10,6 @@ const evidenceLink = (slug: string) =>
     : { href: `/apps/${slug}`, label: apps.find((a) => a.slug === slug)?.name ?? slug };
 
 export default function Home() {
-  const stats = [
-    { n: apps.length, label: "apps designed and built solo" },
-    { n: apps.filter((a) => a.status === "Production").length, label: "running in production" },
-    { n: 1, label: "Kubernetes platform I run" },
-  ];
   return (
     <>
       <section className="relative overflow-hidden">
@@ -48,7 +43,7 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-6 pb-16">
         <h2 className="mb-6 text-2xl font-semibold text-white">What I bring</h2>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {strengths.map((s) => (
             <div key={s.title} className="rounded-2xl border border-white/5 bg-navy-900 p-6">
               <h3 className="text-lg font-semibold text-white">{s.title}</h3>

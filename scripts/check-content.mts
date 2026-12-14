@@ -59,7 +59,11 @@ if (profile.linkedin && !/^https:\/\/(www\.)?linkedin\.com\/in\/[\w-]+\/?$/.test
 for (const s of strengths) for (const e of s.evidence) {
   if (e !== "platform" && !slugs.has(e)) errors.push(`[strengths] "${s.title}" points to unknown app ${e}`);
 }
-for (const app of apps) if (!app.role?.did?.length) errors.push(`[${app.slug}] needs a "What I did" role section`);
+for (const app of apps) {
+  if (!app.role?.did?.length) errors.push(`[${app.slug}] needs a "What I did" role section`);
+  for (const k of ["architecture", "operations", "quality", "security"] as const)
+    if (!app[k]?.length) errors.push(`[${app.slug}] needs at least one ${k} item`);
+}
 
 if (errors.length) {
   console.error(`\nShowcase content check FAILED (${errors.length}):\n - ` + errors.join("\n - ") + "\n");

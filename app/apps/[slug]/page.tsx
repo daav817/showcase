@@ -90,14 +90,32 @@ export default async function AppPage({ params }: Props) {
               </div>
             ))}
           </dl>
-          <h2 className="mb-3 mt-10 text-xl font-semibold text-white">Engineering notes</h2>
+          <h2 className="mb-3 mt-10 text-xl font-semibold text-white">Architecture</h2>
           <ul className="space-y-2">
-            {app.engineering.map((e) => (
+            {app.architecture.map((e) => (
               <li key={e} className="flex gap-2 text-slate-300"><span className="text-slate-500">—</span>{e}</li>
             ))}
           </ul>
         </section>
       </div>
+
+      <section className="mt-14 grid gap-5 lg:grid-cols-3">
+        {[
+          { title: "How it runs", tag: "Operations", items: app.operations },
+          { title: "How it's tested", tag: "Quality", items: app.quality },
+          { title: "How it's protected", tag: "Security", items: app.security },
+        ].map((b) => (
+          <div key={b.tag} className="rounded-2xl border border-white/5 bg-navy-900 p-6">
+            <p className="text-xs font-medium uppercase tracking-widest text-ember-400">{b.tag}</p>
+            <h2 className="mt-1 text-lg font-semibold text-white">{b.title}</h2>
+            <ul className="mt-4 space-y-2.5">
+              {b.items.map((i) => (
+                <li key={i} className="flex gap-2 text-sm leading-relaxed text-slate-300"><span className="text-ember-400">▸</span>{i}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
     </article>
   );
 }

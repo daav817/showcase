@@ -35,7 +35,10 @@ export type ShowcaseApp = {
   highlights: string[];
   workflow?: string[]; // rendered as a step-by-step flow
   stack: { layer: string; items: string[] }[];
-  engineering: string[]; // notable engineering decisions worth showing off
+  architecture: string[]; // how it is built: the design decisions worth showing
+  operations: string[]; // how it runs in production: deploy, jobs, data, backups, monitoring
+  quality: string[]; // tests and the checks that gate a release
+  security: string[]; // how data, access and secrets are protected
   demo: {
     kind: DemoKind;
     url?: string;
@@ -96,12 +99,33 @@ export const apps: ShowcaseApp[] = [
       { layer: "Quality", items: ["Vitest", "Playwright", "Integration tests on a real DB"] },
       { layer: "Delivery", items: ["GHCR", "Kustomize overlays", "Argo CD"] },
     ],
-    engineering: [
+    architecture: [
       "Tenant isolation enforced in the database with row-level security, using a runtime role that cannot bypass it",
       "Deal lifecycle as one explicit state machine that rejects illegal transitions",
       "Every state change, approval, outbound message and AI decision written to an audit log",
       "Money and rates stored as decimals with explicit units; uncertain extractions go to a review queue",
       "Idempotent webhook and inbound-email handlers",
+    ],
+    operations: [
+      "Runs on the k3s cluster as two workloads from one image: the Next.js app and a worker that drains a PostgreSQL job queue (FOR UPDATE SKIP LOCKED) with retries and a dead-letter state",
+      "Kustomize overlays for dev, staging and prod; Argo CD keeps production matching git",
+      "Documents live in SeaweedFS (S3-compatible) on replicated Longhorn volumes, included in the nightly off-cluster backup",
+      "A platform console for the operator: brokerages, demo resets and a live view of the end-to-end test runs",
+    ],
+    quality: [
+      "About 920 automated test cases in 178 files: unit tests (Vitest), integration tests on a real PostgreSQL, and Playwright end-to-end tests",
+      "Every push to main runs lint, type check, unit and integration tests and renders the Kustomize overlays before an image is built",
+      "A test fails the build if any table holding tenant data lacks row-level security",
+      "Nightly Playwright run of two whole deals (electric and gas), 18 named steps each, from bill upload to delivered contract, against the released image",
+      "Releases are SemVer tags on the exact image that passed the tests",
+    ],
+    security: [
+      "Tenant isolation in PostgreSQL: the app connects as a role that cannot bypass row-level security, and a query with no tenant set returns nothing",
+      "Pre-sign-in lookups go through narrow SECURITY DEFINER functions instead of an RLS bypass",
+      "Broker sign-in with password and authenticator (TOTP) codes; passkeys and trusted devices supported",
+      "MFA secrets and mailbox tokens encrypted at rest (AES-256-GCM); cluster secrets stored as Sealed Secrets",
+      "Webhook signatures verified; tests and local runs can never send real mail; a test mode limits mail to allow-listed addresses",
+      "Default-deny network policy for its namespace, with only the observed callers allowed",
     ],
     demo: {
       kind: "walkthrough",
@@ -204,10 +228,27 @@ export const apps: ShowcaseApp[] = [
       { layer: "API & data", items: ["FastAPI", "PostgreSQL"] },
       { layer: "Delivery", items: ["Docker", "GitHub Actions", "Kubernetes"] },
     ],
-    engineering: [
+    architecture: [
       "Stateless engine between requests: state persists in Postgres or rides in the payload",
       "Every agent decision is audit-logged: a 'glass box', not a black box",
       "No magic numbers: spoilage, lead times and every other simulation parameter is configurable per scenario",
+    ],
+    operations: [
+      "One container serves the Next.js control plane and the Python engine API, deployed to the k3s cluster",
+      "Production data in Supabase (PostgreSQL) and trained agents in Google Cloud Storage; a nightly job exports both into the cluster's backup volume, and the restore has been tested",
+      "Prometheus scrapes the app through a PodMonitor, with alert rules",
+      "A built-in QA Lab lets admins run the test suites against the live system",
+    ],
+    quality: [
+      "CI quality gate: builds the release image, starts it, and runs the QA suite inside that image before it ships; an HTML report and failure screenshots are kept",
+      "Physics tests check the simulator's rules, and Playwright drives the dashboard and sign-in",
+      "Deterministic replay: a fixed seed reproduces any scenario exactly, so a failure can be replayed and debugged",
+    ],
+    security: [
+      "JWT authentication: CI generates a fresh secret for every run; the cluster's secret is a Sealed Secret",
+      "Admin-only user management and API key routes",
+      "Row-level security review and script for the Supabase database",
+      "Default-deny network policy for its namespace",
     ],
     demo: {
       kind: "walkthrough",
@@ -252,10 +293,24 @@ export const apps: ShowcaseApp[] = [
       { layer: "Integrations", items: ["Gmail", "Google Drive", "Contacts", "Calendar", "Tasks (OAuth)"] },
       { layer: "Delivery", items: ["Docker", "GHCR", "Kubernetes", "Argo CD"] },
     ],
-    engineering: [
+    architecture: [
       "REST-style route handlers colocated with the UI",
       "Parallel feature branches with a defined merge order to keep Prisma migrations conflict-free",
       "Issues HS256 session tokens that sibling services verify, so staff have one login",
+    ],
+    operations: [
+      "Next.js app and a PostgreSQL StatefulSet in the cluster; data on Longhorn with nightly off-cluster backups",
+      "Every push to main builds a versioned image in GitHub Actions; Argo CD rolls it out",
+      "Google Workspace integration (Gmail, Drive, Contacts, Calendar, Tasks) through OAuth with documented scopes",
+    ],
+    quality: [
+      "Strict TypeScript and a full production build on every push",
+      "Parallel feature branches with a written merge order, so database migrations never conflict",
+    ],
+    security: [
+      "Issues the HS256 session tokens that other internal tools verify, so staff sign in once",
+      "Network policy: PostgreSQL accepts connections only from the app",
+      "OAuth scopes kept to what each feature needs, and written down",
     ],
     demo: {
       kind: "walkthrough",
@@ -295,10 +350,25 @@ export const apps: ShowcaseApp[] = [
       { layer: "Server", items: ["Python", "FastAPI", "PyMuPDF", "Tesseract OCR"] },
       { layer: "Delivery", items: ["Single Docker image", "Kubernetes", "Cloudflare Tunnel"] },
     ],
-    engineering: [
+    architecture: [
       "The redaction test suite checks every removal path, including rotated and cropped pages",
       "Service tokens use a separate signing secret, so a service can never mint staff sessions",
       "Nothing is persisted: each PDF lives in memory for one request",
+    ],
+    operations: [
+      "One Docker image: the React client is built into the FastAPI server",
+      "Staff-only, behind the company's sign-in; other apps call it with short-lived service tokens",
+      "CI runs the server tests, builds the image, pins its tag in the manifests, and Argo CD rolls it out",
+    ],
+    quality: [
+      "55 server tests (pytest), including tests that prove redacted text is no longer in the file at all",
+      "Browser tests with Playwright against the running app; test PDFs are generated, never real documents",
+    ],
+    security: [
+      "True redaction: the content under each area is deleted and the file rewritten, so no earlier copy survives",
+      "Files are processed in memory for one request and never stored",
+      "Service tokens use a separate signing secret, so a service can never mint a staff session",
+      "Default-deny network policy for its namespace",
     ],
     demo: {
       kind: "walkthrough",
@@ -341,9 +411,25 @@ export const apps: ShowcaseApp[] = [
       { layer: "Dashboard", items: ["React", "Vite", "Tailwind CSS"] },
       { layer: "Delivery", items: ["SemVer release tags", "GitHub Actions", "Argo CD", "Authentik SSO"] },
     ],
-    engineering: [
+    architecture: [
       "The scanning engine is cluster-internal only; agents connect outbound-only",
       "Releases are immutable SemVer tags that roll the cluster and the fleet together",
+    ],
+    operations: [
+      "ClamAV and YARA run in the cluster; a FastAPI control plane with WebSockets drives a scan worker and the dashboard",
+      "NAS shares are mounted read-only through the SMB CSI driver and scanned incrementally",
+      "Windows PCs enroll with a one-line installer that verifies the agent's SHA-256 before installing it",
+      "Each SemVer release rolls the cluster and the PC fleet together; workloads are kept off the control-plane node",
+    ],
+    quality: [
+      "About 45 test cases: pytest for the server, go test and go vet for the Windows agent, and a web build, all before images are built",
+      "A built-in EICAR self-test proves the whole engine end to end, in memory, with the harmless industry test string",
+    ],
+    security: [
+      "Dashboard behind Authentik single sign-on with MFA; only the agent API bypasses it",
+      "Trivy scans images on every release, and a weekly job scans the running images and rebuilds them when fixes are out",
+      "Renovate keeps dependencies current; secrets are Sealed Secrets",
+      "Agents only connect outbound; the scanning engine is never exposed outside the cluster",
     ],
     demo: {
       kind: "walkthrough",
@@ -384,10 +470,27 @@ export const apps: ShowcaseApp[] = [
       { layer: "Ops", items: ["Kubernetes CronJobs", "Network policies", "Automated DB backups", "Monitoring"] },
       { layer: "Delivery", items: ["GHCR", "Argo CD (auto-sync + self-heal)", "Cloudflare Tunnel"] },
     ],
-    engineering: [
+    architecture: [
       "Client-side parsing into flat records, mapped by the user onto a unified schema before import",
       "Postgres locked down with a network policy so only the app can reach it",
       "GitOps deploys: push to main and the cluster rolls itself forward",
+    ],
+    operations: [
+      "Next.js app and a PostgreSQL 17 StatefulSet on Longhorn in its own namespace",
+      "Kubernetes CronJobs: brokerage sync, balance builds, screeners, signals and daily snapshots",
+      "A post-deploy job reprocesses positions after each release",
+      "CI bumps the SemVer version, pushes the image and pins its tag; Argo CD auto-syncs with self-heal; Postgres is backed up nightly",
+    ],
+    quality: [
+      "About 530 automated test cases (Vitest) in 66 files",
+      "The position engine is pure and database-free, so FIFO matching, option rolls and P/L are tested directly",
+      "CI runs lint, the tests and a dependency audit on every push",
+    ],
+    security: [
+      "Network policy: PostgreSQL is reachable only from the app",
+      "Container image scanned with Trivy in CI",
+      "Brokerage API connection through OAuth; stored credentials encrypted",
+      "An append-only activity log records every import and export",
     ],
     demo: {
       kind: "walkthrough",
@@ -427,12 +530,31 @@ export const apps: ShowcaseApp[] = [
       { layer: "Services", items: ["EIA API", "Resend email"] },
       { layer: "Delivery", items: ["GitHub Actions", "GHCR", "Argo CD", "Cloudflare Tunnel"] },
     ],
-    engineering: [
+    architecture: [
       "CI pins the new image tag in the Kustomize manifest, so every deploy is an auditable commit",
       "API keys stay server-side; the browser never sees them",
     ],
+    operations: [
+      "Next.js site and PostgreSQL (contact form and reminder sign-ups) in the cluster",
+      "Weekly market-data refresh: an AI routine prepares new data, then a workflow validates it and opens a pull request for review, with an email",
+      "Transactional email through Resend; market data from the EIA open-data API",
+    ],
+    quality: [
+      "New data is validated before it can reach a pull request; a rejected refresh sends an alert instead",
+      "Every deploy is a commit that pins the image tag, so any release can be traced and rolled back",
+    ],
+    security: [
+      "The refresh workflow runs trusted code from main and only reads the candidate data, never runs it",
+      "Pull requests that change anything beyond the data files are flagged",
+      "API keys stay on the server; default-deny network policy for its namespace",
+    ],
     demo: { kind: "live", url: "https://www.energiapower.llc", note: "The live production site." },
-    media: [],
+    media: [
+      {"src": "/media/energia-website/home.webp", "alt": "Energia Power home page with a night photo of an energy plant and the headline Your partner in energy procurement", "caption": "Home page: a self-hosted Next.js site that replaced a hosted site builder.", "kind": "image", "synthetic": false},
+      {"src": "/media/energia-website/electricity-dashboard.webp", "alt": "Charts of Henry Hub natural gas and national commercial electricity prices over twelve months", "caption": "Market dashboard: EIA data refreshed weekly by an AI routine, validated and reviewed before it ships.", "kind": "image", "synthetic": false},
+      {"src": "/media/energia-website/seasonal-guide.webp", "alt": "Monthly PJM West Hub price curves by year and the cost of locking in a contract each month", "caption": "Seasonal guide: six years of wholesale prices turned into a when-to-buy chart.", "kind": "image", "synthetic": false},
+      {"src": "/media/energia-website/rate-calculator.webp", "alt": "Rate calculator form asking for current rate and monthly usage", "caption": "Rate calculator: visitors compare their rate with the current market range.", "kind": "image", "synthetic": false},
+    ],
   },
 ];
 

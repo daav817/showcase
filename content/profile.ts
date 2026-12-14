@@ -4,7 +4,7 @@
 
 export const profile = {
   name: "David Gregory",
-  roles: ["Software engineer", "AI engineer", "Technical leader"],
+  roles: ["Software engineer", "AI engineer", "Technical leader", "Quality & security engineer"],
   // Shown once on the home page: who you are, in two sentences.
   intro:
     "I design, build and run production software end to end: product, architecture, AI agents, data, infrastructure and delivery. Every app on this site was built and is operated by me for Energia Power, an Ohio commercial energy brokerage.",
@@ -31,4 +31,16 @@ export const strengths: { title: string; body: string; evidence: string[] }[] = 
     body: "Owning the whole lifecycle: product decisions, architecture, security posture and a shared GitOps platform that every app ships through with the same standards.",
     evidence: ["platform", "virus-scan", "investco"],
   },
+  {
+    title: "Quality & security",
+    body: "Over 1,500 automated tests, nightly end-to-end runs, image scanning, default-deny networking, single sign-on with MFA and secrets that never sit in git in plain text.",
+    evidence: ["ebroker", "virus-scan", "platform"],
+  },
+];
+
+// Shown under the intro. Keep each one checkable against the repos.
+export const stats: { n: string; label: string }[] = [
+  { n: "7", label: "apps designed and built solo" },
+  { n: "1,500+", label: "automated tests" },
+  { n: "3", label: "node Kubernetes cluster I run" },
 ];
