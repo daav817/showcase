@@ -15,7 +15,7 @@ const [first, ...rest] = profile.name.split(" ");
 export default function Home() {
   return (
     <>
-      <section className="mx-auto flex max-w-6xl flex-col-reverse gap-12 px-6 pb-14 pt-16 md:flex-row md:items-center md:justify-between">
+      <section className="mx-auto flex max-w-6xl flex-col-reverse gap-8 px-6 pb-12 pt-10 sm:gap-12 sm:pb-14 sm:pt-16 md:flex-row md:items-center md:justify-between">
         <div className="min-w-0">
           <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold uppercase tracking-[0.08em]">
             {profile.roles.map((r, i) => (
@@ -32,14 +32,14 @@ export default function Home() {
           <p className="mt-7 max-w-2xl text-lg leading-relaxed sm:text-xl">{profile.intro}</p>
           <div className="mt-8"><ContactLinks /></div>
         </div>
-        <div className="backlight shrink-0 self-center md:self-auto">
+        <div className="backlight shrink-0 self-start md:self-auto">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={profile.photo}
             alt={`Portrait of ${profile.name}`}
             width={400}
             height={400}
-            className="block h-48 w-48 border-[3px] border-ink object-cover sm:h-60 sm:w-60 md:h-80 md:w-80"
+            className="block h-36 w-36 border-[3px] border-ink object-cover sm:h-56 sm:w-56 md:h-80 md:w-80"
           />
         </div>
       </section>
@@ -47,10 +47,10 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-6">
         <dl className="grid border-y-[3px] border-ink sm:grid-cols-3">
           {stats.map((s, i) => (
-            <div key={s.label} className={`py-5 ${i > 0 ? "border-t border-ink sm:border-l sm:border-t-0 sm:pl-6" : ""}`}>
+            <div key={s.label} className={`flex items-baseline gap-4 py-3 sm:block sm:py-5 ${i > 0 ? "border-t border-ink sm:border-l sm:border-t-0 sm:pl-6" : ""}`}>
               <dt className="sr-only">{s.label}</dt>
-              <dd className={`display text-5xl tabular-nums sm:text-6xl ${accent(i).text}`}>{s.n}</dd>
-              <dd className="mt-1 text-sm font-semibold uppercase tracking-wide">{s.label}</dd>
+              <dd className={`display w-36 shrink-0 text-3xl tabular-nums sm:w-auto sm:text-6xl ${accent(i).text}`}>{s.n}</dd>
+              <dd className="text-xs font-semibold uppercase tracking-wide sm:mt-1 sm:text-sm">{s.label}</dd>
             </div>
           ))}
         </dl>
