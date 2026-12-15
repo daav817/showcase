@@ -5,6 +5,7 @@ import { apps, getApp } from "@/content/apps";
 import { Chips, DataBadge, DemoBadge } from "@/components/badges";
 import { Flow } from "@/components/flow";
 import { MediaGallery } from "@/components/media-gallery";
+import { accents } from "@/lib/accents";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,38 +25,38 @@ export default async function AppPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-6xl px-6 py-14">
-      <Link href="/#apps" className="text-sm text-slate-400 hover:text-white">← All work</Link>
+      <Link href="/#apps" className="text-sm font-semibold hover:text-signal-ink">← All work</Link>
 
       <header className="mt-6 grid gap-8 lg:grid-cols-[1fr_320px]">
         <div>
-          <p className="text-sm text-ember-400">{app.category} · {app.status}</p>
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-white">{app.name}</h1>
-          <p className="mt-3 text-xl text-slate-300">{app.tagline}</p>
-          <p className="mt-6 leading-relaxed text-slate-300">{app.summary}</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-signal-ink">{app.category} · {app.status}</p>
+          <h1 className="display mt-3 text-5xl sm:text-6xl">{app.name}</h1>
+          <p className="mt-4 text-xl font-medium">{app.tagline}</p>
+          <p className="mt-6 leading-relaxed text-graphite">{app.summary}</p>
         </div>
-        <aside className="h-fit rounded-2xl border border-white/5 bg-navy-900 p-5">
+        <aside className="h-fit border-2 border-ink bg-card p-5">
           <div className="flex gap-2"><DemoBadge app={app} /><DataBadge app={app} /></div>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">{app.demo.note}</p>
+          <p className="mt-3 text-sm leading-relaxed text-graphite">{app.demo.note}</p>
           {app.demo.kind !== "walkthrough" && app.demo.url && (
-            <a href={app.demo.url} className="mt-4 inline-block rounded-lg bg-ember-500 px-4 py-2 text-sm font-medium text-white hover:bg-ember-400">
+            <a href={app.demo.url} className="mt-4 inline-block bg-cobalt px-4 py-2 text-sm font-semibold text-white hover:bg-cobalt-deep">
               {app.demo.kind === "live" ? "Open live app ↗" : "Try the sandbox ↗"}
             </a>
           )}
           {app.demo.planned && app.demo.planned !== app.demo.kind && (
-            <p className="mt-3 text-xs text-slate-500">Next: an interactive {app.demo.planned}.</p>
+            <p className="mt-3 text-xs text-graphite">Next: an interactive {app.demo.planned}.</p>
           )}
         </aside>
       </header>
 
-      <section className="mt-12 rounded-2xl border border-ember-500/20 bg-ember-500/5 p-6">
+      <section className="mt-12 border-2 border-ink bg-gold-light/60 p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-xl font-semibold text-white">What I did</h2>
-          <p className="text-sm text-slate-400">{app.role.timeline}</p>
+          <h2 className="display text-2xl">What I did</h2>
+          <p className="text-sm font-semibold">{app.role.timeline}</p>
         </div>
-        <p className="mt-1 text-sm text-ember-400">{app.role.title}</p>
+        <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-gold-dark">{app.role.title}</p>
         <ul className="mt-4 space-y-2">
           {app.role.did.map((d) => (
-            <li key={d} className="flex gap-2 text-slate-300"><span className="text-ember-400">▸</span>{d}</li>
+            <li key={d} className="flex gap-2"><span className="text-gold-dark">■</span>{d}</li>
           ))}
         </ul>
       </section>
@@ -64,36 +65,36 @@ export default async function AppPage({ params }: Props) {
 
       {app.workflow && (
         <section className="mt-14">
-          <h2 className="mb-4 text-xl font-semibold text-white">How it flows</h2>
+          <h2 className="display mb-4 text-2xl">How it flows</h2>
           <Flow steps={app.workflow} />
         </section>
       )}
 
       <div className="mt-14 grid gap-10 lg:grid-cols-2">
         <section>
-          <h2 className="mb-3 text-xl font-semibold text-white">The problem</h2>
-          <p className="leading-relaxed text-slate-300">{app.problem}</p>
-          <h2 className="mb-3 mt-10 text-xl font-semibold text-white">Highlights</h2>
+          <h2 className="display mb-4 text-2xl">The problem</h2>
+          <p className="leading-relaxed">{app.problem}</p>
+          <h2 className="display mb-4 mt-10 text-2xl">Highlights</h2>
           <ul className="space-y-2">
             {app.highlights.map((h) => (
-              <li key={h} className="flex gap-2 text-slate-300"><span className="text-ember-400">▸</span>{h}</li>
+              <li key={h} className="flex gap-2"><span className="text-signal-ink">■</span>{h}</li>
             ))}
           </ul>
         </section>
         <section>
-          <h2 className="mb-3 text-xl font-semibold text-white">Stack</h2>
+          <h2 className="display mb-4 text-2xl">Stack</h2>
           <dl className="space-y-3">
             {app.stack.map((s) => (
               <div key={s.layer} className="grid grid-cols-[110px_1fr] items-start gap-3">
-                <dt className="pt-0.5 text-sm text-slate-400">{s.layer}</dt>
+                <dt className="pt-0.5 text-sm font-semibold">{s.layer}</dt>
                 <dd><Chips items={s.items} /></dd>
               </div>
             ))}
           </dl>
-          <h2 className="mb-3 mt-10 text-xl font-semibold text-white">Architecture</h2>
+          <h2 className="display mb-4 mt-10 text-2xl">Architecture</h2>
           <ul className="space-y-2">
             {app.architecture.map((e) => (
-              <li key={e} className="flex gap-2 text-slate-300"><span className="text-slate-500">—</span>{e}</li>
+              <li key={e} className="flex gap-2"><span className="font-bold text-cobalt">—</span>{e}</li>
             ))}
           </ul>
         </section>
@@ -101,18 +102,21 @@ export default async function AppPage({ params }: Props) {
 
       <section className="mt-14 grid gap-5 lg:grid-cols-3">
         {[
-          { title: "How it runs", tag: "Operations", items: app.operations },
-          { title: "How it's tested", tag: "Quality", items: app.quality },
-          { title: "How it's protected", tag: "Security", items: app.security },
+          { title: "How it runs", tag: "Operations", items: app.operations, a: accents[0] },
+          { title: "How it's tested", tag: "Quality", items: app.quality, a: accents[3] },
+          { title: "How it's protected", tag: "Security", items: app.security, a: accents[1] },
         ].map((b) => (
-          <div key={b.tag} className="rounded-2xl border border-white/5 bg-navy-900 p-6">
-            <p className="text-xs font-medium uppercase tracking-widest text-ember-400">{b.tag}</p>
-            <h2 className="mt-1 text-lg font-semibold text-white">{b.title}</h2>
+          <div key={b.tag} className="border-2 border-ink bg-card">
+            <div className={`h-2 ${b.a.bar}`} aria-hidden />
+            <div className="p-6">
+            <p className={`text-xs font-bold uppercase tracking-widest ${b.a.text}`}>{b.tag}</p>
+            <h2 className="mt-1 text-lg font-bold">{b.title}</h2>
             <ul className="mt-4 space-y-2.5">
               {b.items.map((i) => (
-                <li key={i} className="flex gap-2 text-sm leading-relaxed text-slate-300"><span className="text-ember-400">▸</span>{i}</li>
+                <li key={i} className="flex gap-2 text-sm leading-relaxed"><span className={b.a.text}>■</span>{i}</li>
               ))}
             </ul>
+            </div>
           </div>
         ))}
       </section>

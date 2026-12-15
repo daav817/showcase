@@ -2,6 +2,7 @@ import { apps } from "@/content/apps";
 import { profile, stats, strengths } from "@/content/profile";
 import { AppCard } from "@/components/app-card";
 import { ContactLinks } from "@/components/contact-links";
+import { accent } from "@/lib/accents";
 import Link from "next/link";
 
 const evidenceLink = (slug: string) =>
@@ -9,77 +10,94 @@ const evidenceLink = (slug: string) =>
     ? { href: "/platform", label: "Platform" }
     : { href: `/apps/${slug}`, label: apps.find((a) => a.slug === slug)?.name ?? slug };
 
+const [first, ...rest] = profile.name.split(" ");
+
 export default function Home() {
   return (
     <>
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -top-40 right-0 h-[480px] w-[480px] rounded-full bg-ember-500/10 blur-3xl" aria-hidden />
-        <div className="mx-auto flex max-w-6xl flex-col-reverse gap-10 px-6 pb-16 pt-20 md:flex-row md:items-center md:justify-between">
-          <div>
-          <p className="mb-4 text-sm font-medium uppercase tracking-widest text-ember-400">{profile.roles.join(" · ")}</p>
-          <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">{profile.name}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{profile.intro}</p>
-          <div className="mt-8"><ContactLinks /></div>
-          <dl className="mt-10 flex flex-wrap gap-10">
-            {stats.map((s) => (
-              <div key={s.label}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="text-3xl font-bold text-white tabular-nums">{s.n}</dd>
-                <dd className="text-sm text-slate-400">{s.label}</dd>
-              </div>
+      <section className="mx-auto flex max-w-6xl flex-col-reverse gap-12 px-6 pb-14 pt-16 md:flex-row md:items-center md:justify-between">
+        <div className="min-w-0">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold uppercase tracking-[0.08em]">
+            {profile.roles.map((r, i) => (
+              <li key={r} className="flex items-center gap-2 whitespace-nowrap">
+                <span className={`inline-block h-2 w-2 ${accent(i).bar}`} aria-hidden />
+                <span className={i === profile.roles.length - 1 ? "text-signal-ink" : undefined}>{r}</span>
+              </li>
             ))}
-          </dl>
-          </div>
+          </ul>
+          <h1 className="display gold-name mt-5 text-6xl leading-[0.95] sm:text-7xl lg:text-[7.5rem]">
+            <span className="gold-line">{first}</span>
+            <span className="gold-line">{rest.join(" ")}</span>
+          </h1>
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed sm:text-xl">{profile.intro}</p>
+          <div className="mt-8"><ContactLinks /></div>
+        </div>
+        <div className="backlight shrink-0 self-center md:self-auto">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={profile.photo}
             alt={`Portrait of ${profile.name}`}
             width={400}
             height={400}
-            className="h-40 w-40 shrink-0 rounded-full object-cover ring-4 ring-ember-500/30 sm:h-48 sm:w-48 md:h-64 md:w-64"
+            className="block h-48 w-48 border-[3px] border-ink object-cover sm:h-60 sm:w-60 md:h-80 md:w-80"
           />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-16">
-        <h2 className="mb-6 text-2xl font-semibold text-white">What I bring</h2>
+      <section className="mx-auto max-w-6xl px-6">
+        <dl className="grid border-y-[3px] border-ink sm:grid-cols-3">
+          {stats.map((s, i) => (
+            <div key={s.label} className={`py-5 ${i > 0 ? "border-t border-ink sm:border-l sm:border-t-0 sm:pl-6" : ""}`}>
+              <dt className="sr-only">{s.label}</dt>
+              <dd className={`display text-5xl tabular-nums sm:text-6xl ${accent(i).text}`}>{s.n}</dd>
+              <dd className="mt-1 text-sm font-semibold uppercase tracking-wide">{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className="display mb-8 text-4xl">What I bring</h2>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {strengths.map((s) => (
-            <div key={s.title} className="rounded-2xl border border-white/5 bg-navy-900 p-6">
-              <h3 className="text-lg font-semibold text-white">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{s.body}</p>
-              <p className="mt-4 text-xs text-slate-400">
-                See:{" "}
-                {s.evidence.map(evidenceLink).map((e, i) => (
-                  <span key={e.href}>
-                    {i > 0 && ", "}
-                    <Link href={e.href} className="text-ember-400 hover:text-ember-300">{e.label}</Link>
-                  </span>
-                ))}
-              </p>
+          {strengths.map((s, i) => (
+            <div key={s.title} className="flex flex-col border-2 border-ink bg-card">
+              <div className={`h-2 ${accent(i).bar}`} aria-hidden />
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="text-lg font-bold">{s.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-graphite">{s.body}</p>
+                <p className="mt-4 text-xs">
+                  <span className="font-semibold uppercase tracking-wide">See: </span>
+                  {s.evidence.map(evidenceLink).map((e, j) => (
+                    <span key={e.href}>
+                      {j > 0 && ", "}
+                      <Link href={e.href} className={`font-semibold underline-offset-2 hover:underline ${accent(i).text}`}>{e.label}</Link>
+                    </span>
+                  ))}
+                </p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="apps" className="mx-auto max-w-6xl px-6 pb-20">
-        <h2 className="mb-6 text-2xl font-semibold text-white">Work</h2>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {apps.map((a) => <AppCard key={a.slug} app={a} />)}
+      <section id="apps" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-20">
+        <h2 className="display mb-8 text-4xl">Work</h2>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {apps.map((a, i) => <AppCard key={a.slug} app={a} index={i} />)}
         </div>
-        <p className="mt-8 text-sm text-slate-400">
-          Apps marked <span className="text-ember-400">Synthetic data</span> handle real business or financial records. They are
-          shown only through fictional, seeded data and never connect to production systems.
+        <p className="mt-8 text-sm text-graphite">
+          Apps marked <span className="bg-gold-light px-1.5 font-semibold text-gold-dark">Synthetic data</span> handle real business or
+          financial records. They are shown only through fictional, seeded data and never connect to production systems.
         </p>
       </section>
 
-      <section className="border-t border-white/5 bg-navy-900/60">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-6 py-14 sm:flex-row sm:items-center sm:justify-between">
+      <section className="bg-cobalt text-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 px-6 py-14 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-xl font-semibold text-white">The platform I run underneath</h2>
-            <p className="mt-1 text-slate-300">k3s, Argo CD, Cloudflare Tunnel, SSO, replicated storage and monitoring.</p>
+            <h2 className="display text-3xl">The platform I run underneath</h2>
+            <p className="mt-2 text-white/85">k3s, Argo CD, Cloudflare Tunnel, SSO, replicated storage and monitoring.</p>
           </div>
-          <Link href="/platform" className="rounded-lg bg-ember-500 px-4 py-2 font-medium text-white hover:bg-ember-400">
+          <Link href="/platform" className="bg-gold px-5 py-3 font-bold text-ink transition hover:bg-gold-light">
             See the platform →
           </Link>
         </div>
