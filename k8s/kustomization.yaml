@@ -11,4 +11,4 @@ resources:
   - sealed-secret-db.yaml
 images:
   - name: ghcr.io/daav817/showcase
-    newTag: 0.1.0.7
+    newTag: 0.1.0.8
