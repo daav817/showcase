@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { apps } from "../content/apps.ts";
 import { profile, strengths } from "../content/profile.ts";
 import * as platform from "../content/platform.ts";
+import { stackNotes } from "../content/stack-notes.ts";
 
 // Production hosts of sensitive apps: never linked from the showcase.
 const SENSITIVE_HOSTS = ["ebroker.energiapower.llc", "crm.energiapower.llc", "investco.energiapower.llc"];
@@ -54,6 +55,7 @@ const scan = (where: string, value: unknown) => {
 scan("[profile]", { ...profile, email: "" });
 scan("[strengths]", strengths);
 scan("[platform]", platform);
+scan("[stack-notes]", stackNotes);
 if (profile.email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(profile.email)) errors.push("[profile] email is not a valid address");
 if (profile.linkedin && !/^https:\/\/(www\.)?linkedin\.com\/in\/[\w-]+\/?$/.test(profile.linkedin)) errors.push("[profile] linkedin must be https://www.linkedin.com/in/<handle>");
 for (const s of strengths) for (const e of s.evidence) {
@@ -63,6 +65,8 @@ for (const app of apps) {
   if (!app.role?.did?.length) errors.push(`[${app.slug}] needs a "What I did" role section`);
   for (const k of ["architecture", "operations", "quality", "security"] as const)
     if (!app[k]?.length) errors.push(`[${app.slug}] needs at least one ${k} item`);
+  for (const layer of app.stack) for (const item of layer.items)
+    if (!stackNotes[app.slug]?.[item]) errors.push(`[${app.slug}] stack item "${item}" has no note in content/stack-notes.ts`);
 }
 
 if (errors.length) {

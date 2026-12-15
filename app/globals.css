@@ -17,6 +17,8 @@
   --color-gold-dark: #6b4a06;
   --color-green-ink: #0b7a3b; /* green text: 5:1 on paper */
   --color-mist: #dedcd5; /* light grey band */
+  --color-linkedin: #0a66c2; /* LinkedIn's brand blue: 5.6:1 with white text */
+  --color-linkedin-deep: #004182;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, sans-serif;
@@ -24,6 +26,16 @@
 
 :root { color-scheme: light; }
 body { @apply bg-paper text-ink antialiased; }
+/* Blueprint-style grid in gold: fine squares every 24px, a stronger line every 120px. */
+body {
+  background-image:
+    linear-gradient(rgb(212 160 23 / 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(212 160 23 / 0.28) 1px, transparent 1px),
+    linear-gradient(rgb(212 160 23 / 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(212 160 23 / 0.13) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
 ::selection { background: var(--color-gold-light); color: var(--color-ink); }
 
 /* Expanded, heavy display type (Archivo's width axis). */

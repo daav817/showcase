@@ -1,5 +1,5 @@
 import { apps } from "@/content/apps";
-import { profile, stats, strengths } from "@/content/profile";
+import { profile, stats, strengths, strengthsIntro } from "@/content/profile";
 import { AppCard } from "@/components/app-card";
 import { ContactLinks } from "@/components/contact-links";
 import { accent } from "@/lib/accents";
@@ -17,7 +17,11 @@ export default function Home() {
     <>
       <section className="mx-auto flex max-w-6xl flex-col-reverse gap-8 px-6 pb-12 pt-10 sm:gap-12 sm:pb-14 sm:pt-16 md:flex-row md:items-center md:justify-between">
         <div className="min-w-0">
-          <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold uppercase tracking-[0.08em]">
+          <h1 className="display gold-name text-5xl leading-[0.95] sm:text-6xl lg:text-[5.25rem]">
+            <span className="gold-line">{first}</span>
+            <span className="gold-line">{rest.join(" ")}</span>
+          </h1>
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold uppercase tracking-[0.08em]">
             {profile.roles.map((r, i) => (
               <li key={r} className="flex items-center gap-2 whitespace-nowrap">
                 <span className={`inline-block h-2 w-2 ${accent(i).bar}`} aria-hidden />
@@ -25,10 +29,6 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <h1 className="display gold-name mt-5 text-6xl leading-[0.95] sm:text-7xl lg:text-[7.5rem]">
-            <span className="gold-line">{first}</span>
-            <span className="gold-line">{rest.join(" ")}</span>
-          </h1>
           <div className="mt-7 max-w-2xl text-lg leading-relaxed sm:text-xl">
             <p>{profile.intro}</p>
             <details className="group mt-3">
@@ -62,7 +62,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-6">
         <dl className="grid border-y-[3px] border-ink sm:grid-cols-3">
           {stats.map((s, i) => (
-            <div key={s.label} className={`flex items-baseline gap-4 py-3 sm:block sm:py-5 ${i > 0 ? "border-t border-ink sm:border-l sm:border-t-0 sm:pl-6" : ""}`}>
+            <div key={s.label} className={`flex items-baseline gap-4 py-3 sm:block sm:py-5 ${i > 0 ? "border-t border-ink" : ""} ${i % 3 === 0 ? "sm:border-l-0 sm:pl-0" : "sm:border-l sm:pl-6"} ${i < 3 ? "sm:border-t-0" : "sm:border-t"}`}>
               <dt className="sr-only">{s.label}</dt>
               <dd className={`display w-36 shrink-0 text-3xl tabular-nums sm:w-auto sm:text-6xl ${accent(i).text}`}>{s.n}</dd>
               <dd className="text-xs font-semibold uppercase tracking-wide sm:mt-1 sm:text-sm">{s.label}</dd>
@@ -72,7 +72,8 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-16">
-        <h2 className="display mb-8 text-4xl">What I bring</h2>
+        <h2 className="display text-4xl">What I bring</h2>
+        <p className="mb-8 mt-3 max-w-3xl text-graphite">{strengthsIntro}</p>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {strengths.map((s, i) => (
             <div key={s.title} className="flex flex-col border-2 border-ink bg-card">

@@ -12,7 +12,7 @@ export function SiteHeader() {
         <nav className="flex gap-5 whitespace-nowrap text-sm font-medium sm:gap-7">
           <Link href="/#apps" className="hover:text-signal-ink">Work</Link>
           <Link href="/platform" className="hover:text-signal-ink">Platform</Link>
-          {profile.linkedin && <a href={profile.linkedin} className="hidden hover:text-cobalt sm:inline" rel="me noopener">LinkedIn ↗</a>}
+          {profile.linkedin && <a href={profile.linkedin} target="_blank" className="hidden hover:text-linkedin sm:inline" rel="me noopener noreferrer">LinkedIn ↗</a>}
           <Link href="/contact" className="border-b-2 border-signal hover:text-signal-ink">Contact</Link>
         </nav>
       </div>

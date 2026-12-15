@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { apps, getApp } from "@/content/apps";
-import { Chips, DataBadge, DemoBadge } from "@/components/badges";
+import { DataBadge, DemoBadge } from "@/components/badges";
 import { Flow } from "@/components/flow";
 import { MediaGallery } from "@/components/media-gallery";
+import { TechChips } from "@/components/tech-chips";
+import { stackNotes } from "@/content/stack-notes";
 import { accents } from "@/lib/accents";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -82,12 +84,19 @@ export default async function AppPage({ params }: Props) {
           </ul>
         </section>
         <section>
-          <h2 className="display mb-4 text-2xl">Stack</h2>
+          <h2 className="display text-2xl">Stack</h2>
+          <p className="mb-4 mt-1 text-xs font-semibold uppercase tracking-wide text-graphite">Click a technology to see how it is used here</p>
           <dl className="space-y-3">
             {app.stack.map((s) => (
               <div key={s.layer} className="grid grid-cols-[110px_1fr] items-start gap-3">
                 <dt className="pt-0.5 text-sm font-semibold">{s.layer}</dt>
-                <dd><Chips items={s.items} /></dd>
+                <dd>
+                  <TechChips
+                    pillar={`${app.name} · ${s.layer}`}
+                    items={s.items.map((name) => ({ name, role: stackNotes[app.slug]?.[name] ?? "" }))}
+                    barClass={accents[2].bar}
+                  />
+                </dd>
               </div>
             ))}
           </dl>

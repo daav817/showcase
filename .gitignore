@@ -7,3 +7,5 @@ next-env.d.ts
 !.env.example
 # Raw captures stay out of git until reviewed; only public/media is published.
 captures/
+# Private résumé files: kept locally, never committed (the repo is public).
+resume/

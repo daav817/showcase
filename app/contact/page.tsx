@@ -21,7 +21,7 @@ export default function ContactPage() {
           {profile.linkedin && (
             <div>
               <dt className="font-semibold uppercase tracking-wide">LinkedIn</dt>
-              <dd><a href={profile.linkedin} rel="me noopener" className="text-cobalt underline-offset-4 hover:underline">{profile.linkedin.replace(/^https:\/\/(www\.)?/, "")}</a></dd>
+              <dd><a href={profile.linkedin} target="_blank" rel="me noopener noreferrer" className="text-linkedin underline-offset-4 hover:underline">{profile.linkedin.replace(/^https:\/\/(www\.)?/, "")}</a></dd>
             </div>
           )}
           {profile.email && (

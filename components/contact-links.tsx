@@ -6,7 +6,7 @@ export function ContactLinks() {
   return (
     <div className="flex flex-wrap gap-3">
       {profile.linkedin && (
-        <a href={profile.linkedin} rel="me noopener" className="w-full bg-cobalt px-5 py-3 text-center sm:w-auto font-semibold text-white transition hover:bg-cobalt-deep">
+        <a href={profile.linkedin} target="_blank" rel="me noopener noreferrer" className="w-full bg-linkedin px-5 py-3 text-center font-semibold text-white transition hover:bg-linkedin-deep sm:w-auto">
           LinkedIn ↗
         </a>
       )}
