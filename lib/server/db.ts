@@ -1,0 +1,91 @@
+// Postgres for contact messages and admin settings. The schema is created on first use;
+// every query is parameterized.
+import { Pool } from "pg";
+import type { ContactInput, ContactStatus } from "../contact.ts";
+
+export class DbNotConfigured extends Error {}
+
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name        text NOT NULL,
+  company     text,
+  phone       text,
+  email       text NOT NULL,
+  message     text NOT NULL,
+  status      text NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'read', 'replied')),
+  archived    boolean NOT NULL DEFAULT false,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS contact_messages_created_at ON contact_messages (created_at DESC);
+CREATE TABLE IF NOT EXISTS admin_settings (
+  id                 int PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  notification_email text,
+  updated_at         timestamptz NOT NULL DEFAULT now()
+);
+`;
+
+type Cache = { pool?: Pool; ready?: Promise<void> };
+// Kept on globalThis so dev-mode reloads don't open a new pool each time.
+const cache = ((globalThis as unknown as { __showcaseDb?: Cache }).__showcaseDb ??= {});
+
+async function db(): Promise<Pool> {
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new DbNotConfigured("DATABASE_URL is not set.");
+  cache.pool ??= new Pool({ connectionString: url, max: 5, idleTimeoutMillis: 30_000, connectionTimeoutMillis: 5_000 });
+  cache.ready ??= cache.pool.query(SCHEMA).then(() => undefined).catch((e) => {
+    cache.ready = undefined;
+    throw e;
+  });
+  await cache.ready;
+  return cache.pool;
+}
+
+export type ContactMessage = ContactInput & { id: string; status: ContactStatus; archived: boolean; createdAt: string };
+
+const COLS = "id, name, company, phone, email, message, status, archived, created_at";
+type Row = { id: string; name: string; company: string | null; phone: string | null; email: string; message: string; status: ContactStatus; archived: boolean; created_at: Date };
+const toMessage = (r: Row): ContactMessage => ({
+  id: r.id, name: r.name, company: r.company, phone: r.phone, email: r.email, message: r.message,
+  status: r.status, archived: r.archived, createdAt: r.created_at.toISOString(),
+});
+
+export async function insertMessage(m: ContactInput): Promise<ContactMessage> {
+  const { rows } = await (await db()).query<Row>(
+    `INSERT INTO contact_messages (name, company, phone, email, message) VALUES ($1, $2, $3, $4, $5) RETURNING ${COLS}`,
+    [m.name, m.company, m.phone, m.email, m.message],
+  );
+  return toMessage(rows[0]);
+}
+
+export async function listMessages(): Promise<ContactMessage[]> {
+  const { rows } = await (await db()).query<Row>(`SELECT ${COLS} FROM contact_messages ORDER BY created_at DESC LIMIT 5000`);
+  return rows.map(toMessage);
+}
+
+export async function updateMessage(id: string, change: { archived?: boolean; status?: ContactStatus }): Promise<ContactMessage | null> {
+  const { rows } = await (await db()).query<Row>(
+    `UPDATE contact_messages SET archived = COALESCE($2, archived), status = COALESCE($3, status) WHERE id = $1 RETURNING ${COLS}`,
+    [id, change.archived ?? null, change.status ?? null],
+  );
+  return rows[0] ? toMessage(rows[0]) : null;
+}
+
+/** Only archived messages can be deleted, so nothing disappears with a single click. */
+export async function deleteArchivedMessage(id: string): Promise<boolean> {
+  const { rowCount } = await (await db()).query("DELETE FROM contact_messages WHERE id = $1 AND archived = true", [id]);
+  return (rowCount ?? 0) > 0;
+}
+
+export async function getSettings(): Promise<{ notificationEmail: string | null }> {
+  const { rows } = await (await db()).query<{ notification_email: string | null }>("SELECT notification_email FROM admin_settings WHERE id = 1");
+  return { notificationEmail: rows[0]?.notification_email ?? null };
+}
+
+export async function saveSettings(notificationEmail: string | null): Promise<void> {
+  await (await db()).query(
+    `INSERT INTO admin_settings (id, notification_email, updated_at) VALUES (1, $1, now())
+     ON CONFLICT (id) DO UPDATE SET notification_email = EXCLUDED.notification_email, updated_at = now()`,
+    [notificationEmail],
+  );
+}

@@ -5,9 +5,14 @@
 export const profile = {
   name: "David Gregory",
   roles: ["Software engineer", "AI engineer", "Technical leader", "Quality & security engineer"],
-  // Shown once on the home page: who you are, in two sentences.
+  // Home page intro in David's words. `intro` is always shown; `introMore` opens with "Read more".
   intro:
-    "I design, build and run production software end to end: product, architecture, AI agents, data, infrastructure and delivery. Every app on this site was built and is operated by me for Energia Power, an Ohio commercial energy brokerage.",
+    "Hello! I design, build and run production-level software end to end with the assistance of AI agents from Claude Code, Antigravity, and Cursor. Over the years I have been exposed to all stages of the SDLC: product design, architecture, coding, quality, data, infrastructure, release management, and AI model management.",
+  introMore: [
+    "Every app on this site has a purpose and is operated by me. Some of them were created to assist my beautiful wife as she runs another business (i.e., Energia Power LLC, an Ohio commercial energy brokerage), whereas others were developed to just make life easier in some way.",
+    "My goal is to ethically and responsibly engage AI and build useful tools to make life easier in some way...and to have some fun in the process. I love being creative and thus far, I have only scratched the surface.",
+    "Please reach out to me as I would love to connect with other entrepreneurs/engineers/tekkies who love to create, solve problems while having fun and helping others.",
+  ],
   photo: "/images/david-gregory.webp", // 400x400 headshot, metadata stripped
   linkedin: "https://www.linkedin.com/in/david-gregory/",
   email: "daav817@yahoo.com", // the one address allowed on the site; the content check rejects any other

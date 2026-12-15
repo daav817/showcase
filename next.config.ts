@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
-// Static showcase: no API routes, no database, no third-party scripts.
-// The CSP below enforces that nothing on the page talks to anything but this origin.
+// No third-party scripts: the CSP below keeps every page talking only to this origin.
+// The only server code is the contact form API and the admin area (proxy.ts, app/api).
 const securityHeaders = [
   {
     key: "Content-Security-Policy",

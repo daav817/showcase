@@ -29,7 +29,22 @@ export default function Home() {
             <span className="gold-line">{first}</span>
             <span className="gold-line">{rest.join(" ")}</span>
           </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed sm:text-xl">{profile.intro}</p>
+          <div className="mt-7 max-w-2xl text-lg leading-relaxed sm:text-xl">
+            <p>{profile.intro}</p>
+            <details className="group mt-3">
+              <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-base font-semibold text-cobalt underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">Read more</span>
+                <span className="hidden group-open:inline">Show less</span>
+                <span className="transition group-open:rotate-180" aria-hidden>↓</span>
+              </summary>
+              <div className="mt-3 space-y-3">
+                {profile.introMore.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+                <p>
+                  <Link href="/contact" className="font-semibold text-cobalt underline underline-offset-4">Send me a message →</Link>
+                </p>
+              </div>
+            </details>
+          </div>
           <div className="mt-8"><ContactLinks /></div>
         </div>
         <div className="backlight shrink-0 self-start md:self-auto">

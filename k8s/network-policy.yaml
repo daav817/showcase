@@ -1,0 +1,17 @@
+# Only the showcase web pod can reach Postgres, and Postgres can't reach anything.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: showcase-postgres
+  namespace: showcase
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/name: showcase-postgres }
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app.kubernetes.io/name: showcase }
+      ports:
+        - { protocol: TCP, port: 5432 }
+  egress: []

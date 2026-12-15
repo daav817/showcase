@@ -20,6 +20,7 @@ jobs:
       - run: npm ci
       - run: npm run check:content
       - run: npm run typecheck
+      - run: npm test
       - name: Compute tag
         id: v
         run: echo "TAG=$(node -p "require('./package.json').version").${{ github.run_number }}" >> "$GITHUB_OUTPUT"

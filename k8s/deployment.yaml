@@ -25,6 +25,19 @@ spec:
           image: ghcr.io/daav817/showcase
           ports:
             - { name: http, containerPort: 3000 }
+          # All optional: until a secret exists the site still runs; the contact form answers
+          # "not available yet" and /admin sign-in is off.
+          env:
+            - name: DATABASE_URL
+              valueFrom: { secretKeyRef: { name: showcase-db, key: DATABASE_URL, optional: true } }
+            - name: ADMIN_USERNAME
+              valueFrom: { secretKeyRef: { name: showcase-admin, key: ADMIN_USERNAME, optional: true } }
+            - name: ADMIN_PASSWORD_HASH
+              valueFrom: { secretKeyRef: { name: showcase-admin, key: ADMIN_PASSWORD_HASH, optional: true } }
+            - name: ADMIN_SESSION_SECRET
+              valueFrom: { secretKeyRef: { name: showcase-admin, key: ADMIN_SESSION_SECRET, optional: true } }
+            - name: RESEND_API_KEY
+              valueFrom: { secretKeyRef: { name: showcase-email, key: RESEND_API_KEY, optional: true } }
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: { drop: ["ALL"] }
