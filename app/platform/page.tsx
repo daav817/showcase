@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { facts, hardware, pillars, pipeline, traffic } from "@/content/platform";
-import { Chips } from "@/components/badges";
+import { TechChips } from "@/components/tech-chips";
 import { Flow } from "@/components/flow";
 import { accent } from "@/lib/accents";
 
@@ -54,7 +54,8 @@ export default function PlatformPage() {
             <div className="p-6">
             <h3 className="text-lg font-bold">{p.title}</h3>
             <p className="mb-4 mt-2 text-sm leading-relaxed text-graphite">{p.body}</p>
-            <Chips items={p.items} />
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-graphite">Click a tool to see its part</p>
+            <TechChips pillar={p.title} items={p.items} barClass={accent(i).bar} />
             </div>
           </div>
         ))}
