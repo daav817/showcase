@@ -15,7 +15,7 @@ const [first, ...rest] = profile.name.split(" ");
 export default function Home() {
   return (
     <>
-      <section className="mx-auto flex max-w-6xl flex-col-reverse gap-8 px-6 pb-12 pt-10 sm:gap-12 sm:pb-14 sm:pt-16 md:flex-row md:items-center md:justify-between">
+      <section className="mx-auto flex max-w-6xl flex-col-reverse gap-8 px-6 pb-12 pt-10 sm:gap-12 sm:pb-14 sm:pt-16 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
           <h1 className="display gold-name text-5xl leading-[0.95] sm:text-6xl lg:text-[5.25rem]">
             <span className="gold-line">{first}</span>
@@ -47,7 +47,7 @@ export default function Home() {
           </div>
           <div className="mt-8"><ContactLinks /></div>
         </div>
-        <div className="backlight shrink-0 self-start md:self-auto">
+        <div className="backlight shrink-0 self-start md:mt-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={profile.photo}
