@@ -320,7 +320,8 @@ function SettingsPanel() {
   }
 
   return (
-    <form onSubmit={save} className="mt-6 max-w-xl border-2 border-ink bg-card">
+    <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:items-start">
+    <form onSubmit={save} className="border-2 border-ink bg-card">
       <div className="h-2 bg-cobalt" aria-hidden />
       <div className="space-y-4 p-6">
         <div>
@@ -340,6 +341,80 @@ function SettingsPanel() {
         <div className="flex items-center gap-3">
           <button type="submit" className="bg-ink px-4 py-2 font-semibold text-paper hover:bg-signal">Save</button>
           {note && <span className="text-sm" role="status">{note}</span>}
+        </div>
+      </div>
+    </form>
+    <PasswordPanel />
+    </div>
+  );
+}
+
+const field = "mt-2 w-full border-2 border-ink bg-paper px-3 py-2 outline-none focus:border-cobalt";
+const label = "block text-sm font-semibold uppercase tracking-wide";
+
+function PasswordPanel() {
+  const [username, setUsername] = useState("");
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [repeat, setRepeat] = useState("");
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    api<{ username: string }>("/api/admin/password").then((d) => setUsername(d.username)).catch(() => {});
+  }, []);
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    setNote(null);
+    if (next.length < 12) return setNote({ ok: false, text: "The new password must be at least 12 characters." });
+    if (next !== repeat) return setNote({ ok: false, text: "The new passwords don't match." });
+    setBusy(true);
+    try {
+      const d = await api<{ username: string }>("/api/admin/password", {
+        method: "PUT",
+        body: JSON.stringify({ username, currentPassword: current, newPassword: next }),
+      });
+      setUsername(d.username);
+      setCurrent(""); setNext(""); setRepeat("");
+      setNote({ ok: true, text: "Password changed. Other devices are signed out." });
+    } catch (err) {
+      setNote({ ok: false, text: err instanceof Error ? err.message : "Couldn't change the password." });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form onSubmit={save} className="border-2 border-ink bg-card" autoComplete="on">
+      <div className="h-2 bg-signal" aria-hidden />
+      <div className="space-y-4 p-6">
+        <div>
+          <h2 className="text-lg font-bold">Sign-in</h2>
+          <p className="mt-1 text-sm text-graphite">Change your username or password. Every other signed-in device is signed out.</p>
+        </div>
+        <div>
+          <label htmlFor="acct-user" className={label}>Username</label>
+          <input id="acct-user" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} className={field} required minLength={3} maxLength={64} />
+        </div>
+        <div>
+          <label htmlFor="acct-current" className={label}>Current password</label>
+          <input id="acct-current" type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} className={field} required />
+        </div>
+        <div>
+          <label htmlFor="acct-new" className={label}>New password</label>
+          <input id="acct-new" type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} className={field} required minLength={12} maxLength={512} />
+          <p className="mt-1 text-xs text-graphite">At least 12 characters. A short phrase is easiest to remember.</p>
+        </div>
+        <div>
+          <label htmlFor="acct-repeat" className={label}>Repeat new password</label>
+          <input id="acct-repeat" type="password" autoComplete="new-password" value={repeat} onChange={(e) => setRepeat(e.target.value)} className={field} required />
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="submit" disabled={busy} className="bg-ink px-4 py-2 font-semibold text-paper hover:bg-signal disabled:opacity-50">
+            {busy ? "Saving…" : "Change password"}
+          </button>
+          {note && <span className={`text-sm ${note.ok ? "text-green-ink" : "text-signal-ink"}`} role="status">{note.text}</span>}
         </div>
       </div>
     </form>

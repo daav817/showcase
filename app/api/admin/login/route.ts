@@ -1,5 +1,7 @@
 import type { NextRequest } from "next/server";
-import { SESSION_COOKIE, SESSION_MAX_AGE_S, adminConfigured, checkCredentials, createSessionToken } from "@/lib/server/auth.ts";
+import { adminConfigured, checkCredentials, credentialVersion } from "@/lib/server/auth.ts";
+import { currentCredentials } from "@/lib/server/credentials.ts";
+import { setSessionCookie } from "@/lib/server/session-cookie.ts";
 import { clientIp, json, sameOrigin } from "@/lib/server/http.ts";
 import { RateLimiter } from "@/lib/server/rate-limit.ts";
 
@@ -15,18 +17,11 @@ export async function POST(req: NextRequest) {
   if (!attempts.take(ip) || !overall.take("all")) return json({ error: "Too many attempts. Try again in 15 minutes." }, 429);
 
   const body = await req.json().catch(() => null);
-  if (!checkCredentials(body?.username, body?.password)) {
+  const account = await currentCredentials();
+  if (!checkCredentials(body?.username, body?.password, account)) {
     console.warn(`Admin sign-in failed from ${ip}`);
     return json({ error: "Wrong username or password." }, 401);
   }
   attempts.reset(ip);
-  const res = json({ ok: true });
-  res.cookies.set(SESSION_COOKIE, createSessionToken(), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    path: "/",
-    maxAge: SESSION_MAX_AGE_S,
-  });
-  return res;
+  return setSessionCookie(json({ ok: true }), credentialVersion(account!));
 }

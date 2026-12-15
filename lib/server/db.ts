@@ -23,6 +23,13 @@ CREATE TABLE IF NOT EXISTS admin_settings (
   notification_email text,
   updated_at         timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS admin_credentials (
+  id            int PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  username      text NOT NULL,
+  password_hash text NOT NULL,
+  based_on      text NOT NULL,
+  updated_at    timestamptz NOT NULL DEFAULT now()
+);
 `;
 
 type Cache = { pool?: Pool; ready?: Promise<void> };
@@ -87,5 +94,22 @@ export async function saveSettings(notificationEmail: string | null): Promise<vo
     `INSERT INTO admin_settings (id, notification_email, updated_at) VALUES (1, $1, now())
      ON CONFLICT (id) DO UPDATE SET notification_email = EXCLUDED.notification_email, updated_at = now()`,
     [notificationEmail],
+  );
+}
+
+/** A sign-in saved from Admin -> Settings. `basedOn` is the deploy secret's version it replaced. */
+export async function getStoredCredentials(): Promise<{ username: string; passwordHash: string; basedOn: string } | null> {
+  const { rows } = await (await db()).query<{ username: string; password_hash: string; based_on: string }>(
+    "SELECT username, password_hash, based_on FROM admin_credentials WHERE id = 1",
+  );
+  return rows[0] ? { username: rows[0].username, passwordHash: rows[0].password_hash, basedOn: rows[0].based_on } : null;
+}
+
+export async function saveStoredCredentials(username: string, passwordHash: string, basedOn: string): Promise<void> {
+  await (await db()).query(
+    `INSERT INTO admin_credentials (id, username, password_hash, based_on, updated_at) VALUES (1, $1, $2, $3, now())
+     ON CONFLICT (id) DO UPDATE SET username = EXCLUDED.username, password_hash = EXCLUDED.password_hash,
+       based_on = EXCLUDED.based_on, updated_at = now()`,
+    [username, passwordHash, basedOn],
   );
 }

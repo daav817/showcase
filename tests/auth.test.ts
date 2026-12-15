@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SESSION_MAX_AGE_S, adminConfigured, checkCredentials, createSessionToken, hashPassword, verifyPassword, verifySessionToken } from "../lib/server/auth.ts";
+import { SESSION_MAX_AGE_S, adminConfigured, checkCredentials, createSessionToken, credentialVersion, hashPassword, readSessionToken, verifyPassword, verifySessionToken } from "../lib/server/auth.ts";
 
 process.env.ADMIN_SESSION_SECRET = "test-secret-that-is-at-least-32-characters-long";
 process.env.ADMIN_USERNAME = "admin";
@@ -54,4 +54,20 @@ test("credentials need both the right username and password", () => {
   assert.ok(!checkCredentials("Admin", "correct horse battery staple"));
   assert.ok(!checkCredentials(undefined, "correct horse battery staple"));
   assert.ok(!checkCredentials("admin", "x".repeat(10_000)));
+});
+
+test("a session remembers which password it was issued for", () => {
+  const a = { username: "admin", passwordHash: hashPassword("first password!") };
+  const b = { username: "admin", passwordHash: hashPassword("second password!") };
+  assert.notEqual(credentialVersion(a), credentialVersion(b));
+  assert.notEqual(credentialVersion(a), credentialVersion({ ...a, username: "other" }));
+  const t = createSessionToken(Date.now(), credentialVersion(a));
+  assert.equal(readSessionToken(t)?.version, credentialVersion(a));
+});
+
+test("credentials can be checked against a stored account", () => {
+  const stored = { username: "david", passwordHash: hashPassword("a new long password") };
+  assert.ok(checkCredentials("david", "a new long password", stored));
+  assert.ok(!checkCredentials("admin", "correct horse battery staple", stored));
+  assert.ok(!checkCredentials("david", "a new long password", null));
 });

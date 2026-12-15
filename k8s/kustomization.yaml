@@ -10,6 +10,7 @@ resources:
   - network-policy.yaml
   - sealed-secret-db.yaml
   - sealed-secret-email.yaml
+  - sealed-secret-admin.yaml
 images:
   - name: ghcr.io/daav817/showcase
     newTag: 0.1.0.8

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE, verifySessionToken } from "./auth.ts";
+import { SESSION_COOKIE, credentialVersion, readSessionToken, verifySessionToken } from "./auth.ts";
+import { currentCredentials } from "./credentials.ts";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
@@ -27,13 +28,22 @@ export function sameOrigin(req: NextRequest): boolean {
   }
 }
 
+/** Fast check for proxy.ts: a genuine, unexpired session cookie. */
 export function isAdmin(req: NextRequest): boolean {
   return verifySessionToken(req.cookies.get(SESSION_COOKIE)?.value);
 }
 
+/** Full check: the session was also issued for the current password (a change signs others out). */
+export async function isCurrentAdmin(req: NextRequest): Promise<boolean> {
+  const session = readSessionToken(req.cookies.get(SESSION_COOKIE)?.value);
+  if (!session) return false;
+  const account = await currentCredentials();
+  return Boolean(account && session.version === credentialVersion(account));
+}
+
 /** Checked in every admin route, not only in proxy.ts, so a matcher change can't open one up. */
-export function adminGuard(req: NextRequest, { write = false } = {}): NextResponse | null {
-  if (!isAdmin(req)) return json({ error: "Unauthorized" }, 401);
+export async function adminGuard(req: NextRequest, { write = false } = {}): Promise<NextResponse | null> {
+  if (!(await isCurrentAdmin(req))) return json({ error: "Unauthorized" }, 401);
   if (write && !sameOrigin(req)) return json({ error: "Forbidden" }, 403);
   return null;
 }

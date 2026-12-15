@@ -6,13 +6,13 @@ import { adminGuard, json } from "@/lib/server/http.ts";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
-  const denied = adminGuard(req);
+  const denied = await adminGuard(req);
   if (denied) return denied;
   return json({ settings: await getSettings(), emailEnabled: Boolean(process.env.RESEND_API_KEY) });
 }
 
 export async function PUT(req: NextRequest) {
-  const denied = adminGuard(req, { write: true });
+  const denied = await adminGuard(req, { write: true });
   if (denied) return denied;
   const body = await req.json().catch(() => null);
   const raw = typeof body?.notificationEmail === "string" ? body.notificationEmail.trim() : "";
