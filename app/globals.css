@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Theme C, "Swiss Editorial" with more colour: paper and ink, one signal red, and cobalt, gold and
-   green as category colours. Neon green is only the photo's backlight. */
+   green as category colours. */
 @theme {
   --color-paper: #f2f0eb;
   --color-paper-2: #e8e5dc;
@@ -16,7 +16,7 @@
   --color-gold-light: #f7e08a;
   --color-gold-dark: #6b4a06;
   --color-green-ink: #0b7a3b; /* green text: 5:1 on paper */
-  --color-neon: #39ff14;
+  --color-mist: #dedcd5; /* light grey band */
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, sans-serif;
@@ -75,7 +75,7 @@ body { @apply bg-paper text-ink antialiased; }
   .gold-line, .gold-name { animation: none; }
 }
 
-/* Neon green light behind the portrait, like a backlight. */
+/* Golden light behind the portrait, like a backlight, matching the name. */
 .backlight { position: relative; isolation: isolate; }
 .backlight::before {
   content: "";
@@ -83,7 +83,7 @@ body { @apply bg-paper text-ink antialiased; }
   inset: -14px;
   z-index: -1;
   border-radius: 28px;
-  background: var(--color-neon);
+  background: radial-gradient(circle, #ffd54a 0%, #f2b818 55%, #d4a017 100%);
   filter: blur(26px);
-  opacity: 0.85;
+  opacity: 0.9;
 }

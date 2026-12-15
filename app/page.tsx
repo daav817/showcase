@@ -91,13 +91,13 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="bg-cobalt text-white">
+      <section className="border-t-[3px] border-ink bg-mist">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 px-6 py-14 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="display text-3xl">The platform I run underneath</h2>
-            <p className="mt-2 text-white/85">k3s, Argo CD, Cloudflare Tunnel, SSO, replicated storage and monitoring.</p>
+            <p className="mt-2 text-graphite">k3s, Argo CD, Cloudflare Tunnel, SSO, replicated storage and monitoring.</p>
           </div>
-          <Link href="/platform" className="bg-gold px-5 py-3 font-bold text-ink transition hover:bg-gold-light">
+          <Link href="/platform" className="bg-ink px-5 py-3 font-bold text-paper transition hover:bg-signal">
             See the platform →
           </Link>
         </div>
