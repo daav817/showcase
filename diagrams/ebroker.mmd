@@ -1,0 +1,29 @@
+flowchart TB
+  customer["Customer<br/>portal in the browser"]:::person
+  broker["Broker<br/>dashboard, password + authenticator"]:::person
+  supplier["Suppliers<br/>by email"]:::person
+  edge["Cloudflare Tunnel + Traefik<br/>no open ports at home"]:::edge
+  subgraph cluster["Kubernetes cluster"]
+    direction TB
+    app["Web app (Next.js)<br/>deal state machine, e-signature"]:::app
+    gate{{"Approval gate<br/>holds outbound email"}}:::gate
+    worker["Worker<br/>same image, retries + dead-letter"]:::app
+    db[("PostgreSQL 17<br/>row-level security, job queue, audit log")]:::data
+    files[("SeaweedFS<br/>bills, contracts, signed PDFs")]:::data
+    pdf["PDF Edit service"]:::app
+  end
+  claude["Claude API<br/>behind one swappable client"]:::ai
+  mail["Email<br/>Gmail and Resend"]:::ext
+  customer -->|"uploads bills, decides, signs"| edge
+  broker -->|"reviews and approves"| edge
+  edge -->|"HTTPS"| app
+  app -->|"reads and writes as one tenant"| db
+  app -->|"stores documents"| files
+  app -->|"drafts messages"| gate
+  gate -->|"queues approved mail"| db
+  db -->|"hands out jobs"| worker
+  worker -->|"reads documents"| files
+  worker -->|"reads bills and quotes"| claude
+  app -->|"PDF work, short-lived token"| pdf
+  worker -->|"sends and collects mail"| mail
+  mail <-->|"RFPs out, quotes in"| supplier

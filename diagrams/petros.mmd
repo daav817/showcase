@@ -1,0 +1,33 @@
+flowchart TB
+  user["Planner<br/>in the browser"]:::person
+  edge["Cloudflare Tunnel<br/>no open ports at home"]:::edge
+  subgraph cluster["Petros Gym: one container on Kubernetes"]
+    direction TB
+    ui["Control plane (Next.js)<br/>campaigns, audit, training, QA Lab"]:::app
+    api["Engine API (Flask)<br/>sign-in, scenarios, runs"]:::app
+    sim["Simulator (Python)<br/>sales, freight, spoilage, cash"]:::app
+    chaos["Chaos module<br/>storms, strikes, demand spikes"]:::gate
+    agent["Trained agent (PPO)<br/>decides what to order each day"]:::ai
+    train["Training<br/>Gymnasium + Stable-Baselines3"]:::ai
+  end
+  db[("PostgreSQL on Supabase<br/>campaigns, runs, decision logs")]:::data
+  models[("Google Cloud Storage<br/>trained agents")]:::data
+  subgraph prime["Petros Prime: separate prototype"]
+    direction TB
+    mcp["MCP data gateway<br/>weather, news, vessels, sample ERP"]:::app
+    pipe["Agent pipeline<br/>demand forecast, then procurement"]:::ai
+  end
+  user --> edge
+  edge -->|"HTTPS"| ui
+  ui -->|"REST with a signed token"| api
+  api -->|"starts a run"| sim
+  chaos -->|"disrupts a day"| sim
+  sim -->|"today's state"| agent
+  agent -->|"order or hold"| sim
+  api -->|"starts training"| train
+  train -->|"plays many runs"| sim
+  train -->|"saves the agent"| models
+  api -->|"saves results and decisions"| db
+  models -->|"loads an agent"| agent
+  mcp -->|"business data"| pipe
+  models -.->|"model trained in the Gym"| pipe

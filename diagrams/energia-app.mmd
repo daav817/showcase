@@ -1,0 +1,21 @@
+flowchart TB
+  staff["Brokerage staff<br/>one sign-in"]:::person
+  edge["Cloudflare Tunnel<br/>no open ports at home"]:::edge
+  subgraph cluster["Kubernetes cluster"]
+    direction TB
+    app["Energia CRM (Next.js)<br/>pages and API in one app"]:::app
+    db[("PostgreSQL<br/>customers, contracts, quotes, tasks")]:::data
+    sibling["PDF Edit<br/>trusts the same sign-in"]:::app
+    backup["Nightly backup<br/>copied off the cluster"]:::data
+  end
+  google["Google Workspace<br/>Gmail, Drive, Contacts, Calendar, Tasks"]:::ext
+  market["Energy market data<br/>EIA and FRED"]:::ext
+  mail["Resend<br/>invites and password resets"]:::ext
+  staff --> edge
+  edge -->|"HTTPS"| app
+  app -->|"Prisma, named apps only"| db
+  app <-->|"OAuth, documented scopes"| google
+  market -->|"prices and trends"| app
+  app -->|"account email"| mail
+  app -->|"signed session token"| sibling
+  db -->|"every night"| backup

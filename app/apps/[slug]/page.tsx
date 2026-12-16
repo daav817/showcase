@@ -6,6 +6,8 @@ import { DataBadge, DemoBadge } from "@/components/badges";
 import { Flow } from "@/components/flow";
 import { MediaGallery } from "@/components/media-gallery";
 import { TechChips } from "@/components/tech-chips";
+import { diagrams } from "@/content/diagrams";
+import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { stackNotes } from "@/content/stack-notes";
 import { accents } from "@/lib/accents";
 
@@ -109,7 +111,8 @@ export default async function AppPage({ params }: Props) {
               </div>
             ))}
           </dl>
-          <h2 className="display mb-4 mt-10 text-2xl">Architecture</h2>
+          <h2 className="display mb-2 mt-10 text-2xl">Architecture</h2>
+          <ArchitectureDiagram slug={app.slug} name={app.name} diagram={diagrams[app.slug]} />
           <ul className="space-y-2">
             {app.architecture.map((e) => (
               <li key={e} className="flex gap-2"><span className="font-bold text-cobalt">—</span>{e}</li>

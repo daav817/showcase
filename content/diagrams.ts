@@ -1,0 +1,81 @@
+// Words that go with each app's architecture diagram (public/diagrams/<slug>.svg, drawn from
+// diagrams/<slug>.mmd). `steps` says in text what the picture shows, for anyone who can't see it.
+export interface Diagram {
+  caption: string;
+  steps: string[];
+}
+
+export const diagrams: Record<string, Diagram> = {
+  ebroker: {
+    caption: "How a deal moves from a customer's bill to a supplier's quote, with a broker approving the email in between.",
+    steps: [
+      "Customers and brokers reach the web app through a Cloudflare Tunnel and Traefik, so no ports are open at home.",
+      "The web app reads and writes PostgreSQL as one tenant at a time, stores documents in SeaweedFS, and asks the PDF Edit service for PDF work with a short-lived token.",
+      "Email the app drafts waits at an approval gate. Once a broker approves it, it joins the job queue in PostgreSQL.",
+      "A separate worker takes jobs from that queue. It reads bills and quotes with the Claude API and sends and collects email.",
+      "Suppliers take part by email: requests for pricing go out and quotes come back.",
+    ],
+  },
+  petros: {
+    caption: "The Gym runs and trains agents against a simulated business. Petros Prime is a separate prototype that uses a trained agent.",
+    steps: [
+      "The planner opens the Next.js control plane through a Cloudflare Tunnel. It calls a Flask engine API with a signed token.",
+      "The engine starts a run in the Python simulator. The chaos module disrupts some days with events such as storms.",
+      "Each simulated day, the trained agent sees the current state and decides whether to order stock.",
+      "Training plays many runs through Gymnasium and Stable-Baselines3, then saves the agent to Google Cloud Storage.",
+      "Results and every decision are saved in PostgreSQL on Supabase.",
+      "Petros Prime is separate. An MCP gateway supplies weather, news, vessel and sample ERP data to a demand agent and then a procurement agent, which uses a model trained in the Gym.",
+    ],
+  },
+  "energia-app": {
+    caption: "One app ties customers, contracts and tasks to Google Workspace, and its sign-in covers a sibling tool.",
+    steps: [
+      "Staff reach the CRM through a Cloudflare Tunnel.",
+      "The Next.js app serves both the pages and the API, and keeps its records in PostgreSQL. A network policy limits which apps may connect to the database.",
+      "It connects to Gmail, Drive, Contacts, Calendar and Tasks through OAuth, and reads market data from EIA and FRED.",
+      "Invites and password resets go out through Resend.",
+      "It issues a signed session token that PDF Edit also trusts, so staff sign in once.",
+      "The database is backed up every night and copied off the cluster.",
+    ],
+  },
+  "pdf-edit": {
+    caption: "A PDF passes a token check, is worked on in memory and goes back to the caller. Nothing is stored.",
+    steps: [
+      "Staff work in a React client in the browser and connect through a Cloudflare Tunnel. ebroker calls the same server as a service.",
+      "Every request passes a token check. Staff sessions and service tokens use separate secrets.",
+      "The FastAPI server holds the file in memory for that one request only.",
+      "PyMuPDF edits and redacts, deleting the content underneath. Tesseract reads the text in scanned pages.",
+      "Google Drive is used only when the user opens or saves a file there.",
+    ],
+  },
+  "virus-scan": {
+    caption: "Administrators and PCs come in by different doors, and the scanning engines are never exposed outside the cluster.",
+    steps: [
+      "Administrators open the dashboard through Traefik and must pass Authentik single sign-on with MFA.",
+      "Windows PCs run a Go agent that only connects outward. It sends new or changed files and its status to the agent API with its own token.",
+      "The FastAPI control plane checks those files with ClamAV and YARA and records the results in PostgreSQL.",
+      "A scan worker picks up queued scans, reads changed files from network storage mounted read-only, and checks them with the same two engines.",
+    ],
+  },
+  investco: {
+    caption: "Account data arrives by file import or brokerage connection, and scheduled jobs keep the numbers current.",
+    steps: [
+      "The account owner reaches the app through a Cloudflare Tunnel.",
+      "Imported files are read and mapped in the browser, so only clean records are sent to the app.",
+      "The Next.js app also pulls accounts and trades from brokerage connections, with stored tokens encrypted, and prices and filings from market data services.",
+      "Scheduled Kubernetes jobs call the app to sync accounts, build balances and screeners, and take snapshots.",
+      "PostgreSQL accepts connections only from the app and its backup job, and is backed up every night.",
+      "Practice orders go to a paper-trading service, with no real money.",
+    ],
+  },
+  "energia-website": {
+    caption: "Visitors use the site on one path. A weekly data refresh updates it on another, with a person approving the change.",
+    steps: [
+      "Visitors reach the site through a Cloudflare Tunnel and Traefik. Two copies of the Next.js app run in the cluster.",
+      "Contact messages and reminder sign-ups are saved in PostgreSQL, and notifications go out through Resend.",
+      "Power and gas prices come from the EIA open-data API. The keys stay on the server.",
+      "Each week an AI routine prepares new market figures. A workflow validates the data without running it and opens a pull request.",
+      "When a person merges it, a new image is built and Argo CD rolls it out.",
+    ],
+  },
+};

@@ -1,10 +1,12 @@
 // Build-time guardrail: fails the build if showcase content could expose sensitive systems or data.
 // Run: node scripts/check-content.mts   (Node 22.18+ strips TypeScript types natively)
-import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { apps } from "../content/apps.ts";
 import { profile, strengths } from "../content/profile.ts";
 import * as platform from "../content/platform.ts";
+import { diagrams } from "../content/diagrams.ts";
 import { stackNotes } from "../content/stack-notes.ts";
 
 // Production hosts of sensitive apps: never linked from the showcase.
@@ -56,6 +58,17 @@ scan("[profile]", { ...profile, email: "" });
 scan("[strengths]", strengths);
 scan("[platform]", platform);
 scan("[stack-notes]", stackNotes);
+scan("[diagrams]", diagrams);
+// Every app has a diagram, and its picture was drawn from the current Mermaid source.
+for (const { slug } of apps) {
+  const source = join("diagrams", `${slug}.mmd`), picture = join("public", "diagrams", `${slug}.svg`);
+  if (!diagrams[slug]?.steps.length) errors.push(`[${slug}] diagram needs a caption and steps in content/diagrams.ts`);
+  if (!existsSync(source) || !existsSync(picture)) { errors.push(`[${slug}] needs ${source} and ${picture}`); continue; }
+  const text = readFileSync(source, "utf8").replace(/\r\n/g, "\n");
+  scan(`[diagram ${slug}]`, text);
+  const stamp = createHash("sha256").update(text).digest("hex").slice(0, 16);
+  if (!readFileSync(picture, "utf8").includes(`<!-- source ${stamp} -->`)) errors.push(`[${slug}] diagram picture is out of date: run npm run diagrams`);
+}
 if (profile.email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(profile.email)) errors.push("[profile] email is not a valid address");
 if (profile.linkedin && !/^https:\/\/(www\.)?linkedin\.com\/in\/[\w-]+\/?$/.test(profile.linkedin)) errors.push("[profile] linkedin must be https://www.linkedin.com/in/<handle>");
 for (const s of strengths) for (const e of s.evidence) {

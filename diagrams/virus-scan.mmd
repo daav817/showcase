@@ -1,0 +1,27 @@
+flowchart TB
+  admin["Administrator<br/>in the browser"]:::person
+  pcs["Windows 11 PCs<br/>Go agent running as a service"]:::person
+  proxy["Traefik<br/>HTTPS entry point"]:::edge
+  sso{{"Authentik<br/>single sign-on with MFA"}}:::gate
+  subgraph cluster["Kubernetes cluster"]
+    direction TB
+    web["Dashboard<br/>React"]:::app
+    door{{"Agent API<br/>each PC has its own token"}}:::gate
+    api["Control plane (FastAPI)<br/>jobs, threats, enrollment"]:::app
+    worker["Scan worker<br/>schedules and network storage"]:::app
+    engines["ClamAV + YARA rules<br/>two opinions on each file"]:::ai
+    db[("PostgreSQL 16<br/>scans, threats, fleet")]:::data
+  end
+  nas[("Network storage<br/>mounted read-only")]:::data
+  admin -->|"opens the dashboard"| proxy
+  proxy -->|"checks who it is"| sso
+  sso -->|"signed-in admins"| web
+  web -->|"API + live updates"| api
+  pcs -->|"sends files, outbound only"| proxy
+  proxy --->|"agent traffic"| door
+  door -->|"files and status"| api
+  api -->|"checks PC files"| engines
+  api -->|"records results"| db
+  db -->|"queued scans"| worker
+  worker -->|"reads changed files"| nas
+  engines -->|"verdicts on stored files"| worker

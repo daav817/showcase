@@ -1,0 +1,26 @@
+flowchart TB
+  visitor["Website visitors"]:::person
+  edge["Cloudflare Tunnel + Traefik<br/>no open ports at home"]:::edge
+  subgraph cluster["Kubernetes cluster"]
+    direction TB
+    site["Website (Next.js), two copies<br/>pages, tools, contact form"]:::app
+    db[("PostgreSQL<br/>messages, reminders")]:::data
+    argo["Argo CD<br/>keeps the cluster matching git"]:::edge
+  end
+  eia["EIA open data<br/>power and gas prices"]:::ext
+  mail["Resend<br/>email delivery"]:::ext
+  subgraph refresh["Weekly market-data refresh"]
+    direction TB
+    routine["AI routine<br/>prepares new figures"]:::ai
+    check{{"Validation workflow<br/>reads the data, never runs it"}}:::gate
+    review["Pull request<br/>a person approves it"]:::person
+  end
+  visitor --> edge
+  edge -->|"HTTPS"| site
+  site -->|"saves forms"| db
+  site -->|"keys stay on the server"| eia
+  site -->|"notifications"| mail
+  routine -->|"proposes data"| check
+  check -->|"opens"| review
+  review -->|"merge builds a new image"| argo
+  argo -->|"rolls it out"| site

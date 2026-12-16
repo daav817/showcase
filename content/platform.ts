@@ -64,7 +64,7 @@ export const pillars: { title: string; body: string; items: Tech[] }[] = [
   },
   {
     title: "Network security",
-    body: "Each app namespace gets a default-deny policy plus allow rules for only the traffic actually observed. Policies are first staged, so flow logs show what they would block, and are enforced once the logs are clean. The home network itself is split into separate networks for people, guests and smart devices.",
+    body: "App namespaces are moving one by one to a default-deny policy plus allow rules for only the traffic actually observed. Policies are first staged, so flow logs show what they would block, and are enforced once the logs are clean. The home network itself is split into separate networks for people, guests and smart devices.",
     items: [
       { name: "Calico network policy", role: "Firewall rules for traffic between containers. They say, for example, that only an app's web pod may reach its database, and that the database may not start connections anywhere." },
       { name: "Default deny", role: "The starting point for every app: all traffic in and out is blocked, and only named, needed connections are allowed. A compromised app can't wander across the cluster." },

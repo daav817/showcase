@@ -1,0 +1,21 @@
+flowchart TB
+  staff["Staff browser<br/>React, PDF.js, pdf-lib"]:::person
+  ebroker["ebroker<br/>calls it as a service"]:::ext
+  edge["Cloudflare Tunnel<br/>no open ports at home"]:::edge
+  subgraph box["One container on Kubernetes"]
+    direction TB
+    auth{{"Token check<br/>separate secrets for staff and services"}}:::gate
+    api["FastAPI server<br/>also serves the React client"]:::app
+    edit["Edit and redact (PyMuPDF)<br/>deletes the content underneath"]:::app
+    ocr["Tesseract OCR<br/>finds text in scans"]:::ai
+    memory["Memory only<br/>each file lasts one request"]:::data
+  end
+  drive["Google Drive<br/>open and save"]:::ext
+  staff -->|"PDF + staff session"| edge
+  edge -->|"HTTPS"| auth
+  ebroker -->|"PDF + short-lived token"| auth
+  auth -->|"allowed requests"| api
+  api -->|"holds the file"| memory
+  api -->|"edit, redact, export"| edit
+  api -->|"scanned pages"| ocr
+  api <-->|"only when the user asks"| drive

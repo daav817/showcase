@@ -1,0 +1,24 @@
+flowchart TB
+  owner["Account owner<br/>in the browser"]:::person
+  edge["Cloudflare Tunnel<br/>no open ports at home"]:::edge
+  parse["Import screen<br/>reads and maps files in the browser"]:::person
+  subgraph cluster["Kubernetes cluster"]
+    direction TB
+    app["Investco (Next.js)<br/>dashboards, screeners, signals"]:::app
+    jobs["Scheduled jobs<br/>sync, balances, screeners, snapshots"]:::gate
+    db[("PostgreSQL 17<br/>accounts, trades, activity log")]:::data
+    backup["Nightly backup<br/>copied off the cluster"]:::data
+  end
+  broker["Brokerage connections<br/>OAuth, tokens encrypted"]:::ext
+  market["Market data<br/>prices, filings, short volume"]:::ext
+  paper["Paper trading<br/>practice orders, no real money"]:::ext
+  owner --> edge
+  owner -->|"drops in a CSV"| parse
+  parse -->|"clean records only"| edge
+  edge -->|"HTTPS"| app
+  app -->|"Prisma, app-only access"| db
+  jobs -->|"call the app on a timetable"| app
+  broker -->|"accounts and trades"| app
+  market -->|"quotes and research"| app
+  app -->|"practice orders"| paper
+  db -->|"every night"| backup

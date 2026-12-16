@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev -p 3010",
     "check:content": "node scripts/check-content.mts",
+    "diagrams": "node scripts/render-diagrams.mjs",
     "prebuild": "node scripts/check-content.mts",
     "build": "next build",
     "start": "next start -p 3010",
