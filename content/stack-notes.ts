@@ -23,9 +23,9 @@ export const stackNotes: Record<string, Record<string, string>> = {
     "Argo CD": "Watches the prod overlay in git and keeps the cluster matching it. A release is the commit that pins the new image tag; a rollback is reverting that commit.",
   },
   petros: {
-    "Python": "The language of the simulation engine and the API: the day-by-day model of a supply chain with orders, shipments, sales, credit and random disruptions.",
+    "Python": "The language of the simulation engine and the API: the day-by-day model of a supply chain with orders, shipments, sales, credit and delivery delays.",
     "Pandas": "Table handling for simulation results: daily ledgers, scenario comparisons and the exports behind the charts and CSV downloads.",
-    "NumPy": "Fast numeric arrays for the simulation's random draws (demand, lead times, disruptions) and the observations fed to the agents.",
+    "NumPy": "Fast numeric arrays for the simulation's random draws (demand and lead times) and the observations fed to the agents.",
     "SQLAlchemy": "The Python database layer for campaigns, scenarios, runs and the audit of every agent decision.",
     "Stable-Baselines3 (PPO)": "A reinforcement-learning library. Agents are trained with PPO (Proximal Policy Optimization) by playing the simulator many times and learning which ordering decisions lead to better results.",
     "Gymnasium": "The standard interface for reinforcement-learning environments. The simulator is wrapped as a Gymnasium environment, which is what lets Stable-Baselines3 train against it.",

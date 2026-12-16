@@ -15,7 +15,7 @@ const legend = [
 ];
 
 /** A link that opens the app's architecture diagram in a large dialog. */
-export function ArchitectureDiagram({ slug, name, diagram }: { slug: string; name: string; diagram: Diagram }) {
+export function ArchitectureDiagram({ slug, name, diagram, label = "View the architecture diagram" }: { slug: string; name: string; diagram: Diagram; label?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const src = `/diagrams/${slug}.svg`;
@@ -28,7 +28,7 @@ export function ArchitectureDiagram({ slug, name, diagram }: { slug: string; nam
         aria-haspopup="dialog"
         className="mb-5 font-semibold text-cobalt underline underline-offset-4 hover:text-signal-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
       >
-        View the architecture diagram
+        {label}
       </button>
       <dialog
         ref={dialog}
@@ -47,7 +47,7 @@ export function ArchitectureDiagram({ slug, name, diagram }: { slug: string; nam
         </div>
         <div className="p-4 sm:p-6">
           <p className="leading-relaxed">{diagram.caption}</p>
-          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold" aria-label="Colour key">
+          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold" aria-label="Color key">
             {legend.map((l) => (
               <li key={l.label} className="flex items-center gap-1.5">
                 <span className={`inline-block size-4 border-2 ${l.className}`} aria-hidden />{l.label}

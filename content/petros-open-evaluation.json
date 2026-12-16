@@ -1,0 +1,53 @@
+{
+  "test_years": 200,
+  "policies": {
+    "never order": {
+      "profit_share_of_ideal": -0.4,
+      "profit_95": [
+        -0.447,
+        -0.357
+      ],
+      "demand_filled": 0.023,
+      "stock_spoiled": 0.0,
+      "bankruptcies": 156
+    },
+    "order up to 7 days": {
+      "profit_share_of_ideal": 0.784,
+      "profit_95": [
+        0.745,
+        0.822
+      ],
+      "demand_filled": 0.894,
+      "stock_spoiled": 0.0,
+      "bankruptcies": 0
+    },
+    "order up to 14 days (tuned)": {
+      "profit_share_of_ideal": 0.901,
+      "profit_95": [
+        0.853,
+        0.937
+      ],
+      "demand_filled": 0.992,
+      "stock_spoiled": 0.007,
+      "bankruptcies": 0
+    },
+    "Petros Open v1": {
+      "profit_share_of_ideal": 0.906,
+      "profit_95": [
+        0.881,
+        0.928
+      ],
+      "demand_filled": 0.975,
+      "stock_spoiled": 0.002,
+      "bankruptcies": 0
+    }
+  },
+  "agent_minus_tuned_rule": {
+    "mean": 0.005,
+    "interval_95": [
+      -0.03,
+      0.049
+    ],
+    "years_agent_won": 66
+  }
+}

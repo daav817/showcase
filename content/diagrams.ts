@@ -6,6 +6,17 @@ export interface Diagram {
 }
 
 export const diagrams: Record<string, Diagram> = {
+  "agent-clearance-gateway": {
+    caption: "The planned design. The agent never reaches a tool or any data directly; every call goes through the gateway.",
+    steps: [
+      "An agent applies with its build record: the exact model, prompt, tools and owner.",
+      "Vetting tests its skill, its safety and whether it leaks data, then recommends a level to the person responsible.",
+      "That person grants or refuses. The register keeps the level, what it covers and when it expires.",
+      "When the agent asks to use a tool, the gateway checks its current level and allows the call, asks a person, or refuses.",
+      "Allowed calls run in an isolated workspace with short-lived credentials and only the data the task needs.",
+      "Every request is recorded. Unusual behavior lowers the agent's level, and the person responsible can stop it at any time.",
+    ],
+  },
   ebroker: {
     caption: "How a deal moves from a customer's bill to a supplier's quote, with a broker approving the email in between.",
     steps: [
@@ -20,7 +31,7 @@ export const diagrams: Record<string, Diagram> = {
     caption: "The Gym runs and trains agents against a simulated business. Petros Prime is a separate prototype that uses a trained agent.",
     steps: [
       "The planner opens the Next.js control plane through a Cloudflare Tunnel. It calls a Flask engine API with a signed token.",
-      "The engine starts a run in the Python simulator. The chaos module disrupts some days with events such as storms.",
+      "The engine starts a run in the Python simulator. The chaos module varies delivery times and logs events such as storms.",
       "Each simulated day, the trained agent sees the current state and decides whether to order stock.",
       "Training plays many runs through Gymnasium and Stable-Baselines3, then saves the agent to Google Cloud Storage.",
       "Results and every decision are saved in PostgreSQL on Supabase.",

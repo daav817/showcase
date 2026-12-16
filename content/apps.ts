@@ -200,21 +200,21 @@ export const apps: ShowcaseApp[] = [
     sensitivity: "public",
     status: "Prototype",
     summary:
-      "Petros is a stochastic digital twin for supply-chain financial risk. The Gym simulates variable lead times, spoilage and demand spikes. Petros Prime, a reinforcement-learning agent, plays thousands of simulated years to learn how to manage cash, inventory and missed sales.",
+      "Petros is a stochastic digital twin for supply-chain financial risk. The Gym simulates variable lead times, spoilage and uneven demand. Petros Prime, a reinforcement-learning agent, plays hundreds of simulated years to learn how to manage cash, inventory and missed sales.",
     role: {
       title: "Creator: research, simulation engine, RL agents, control plane",
       timeline: "Jan 2026 – present",
       did: [
-        "Designed the stochastic supply-chain simulator, with disruptions seeded per campaign day",
+        "Designed the stochastic supply-chain simulator",
         "Trained PPO agents on a reward that balances revenue, safety stock, service level and staying solvent",
         "Built a first agent pipeline (demand forecast, then procurement), its MCP data gateway and a staged-autonomy model",
         "Built the Next.js control plane, the Flask engine API and the CI quality gate",
       ],
     },
     problem:
-      "Most inventory planning runs on averages, and averages hide the tail events that cause stockouts and spoilage. Petros moves planning from fixed rules to decisions tested against thousands of uncertain days, judged on cash, service level and waste.",
+      "Most inventory planning runs on averages, and averages hide the tail events that cause stockouts and spoilage. Petros moves planning from fixed rules to decisions tested against many uncertain days, judged on cash, service level and waste.",
     highlights: [
-      "Stochastic physics engine: daily demand varies at random, while disruptions come from fixed seeds",
+      "Stochastic physics engine: daily demand and delivery times vary at random, so no two runs are the same",
       "Headless runs at more than 1,000 steps per second for fast RL training",
       "PPO agent rewarded for revenue, the right safety stock and filled orders, and penalized for running out of cash",
       "Agent pipeline prototype: a demand forecast feeds a procurement agent trained in the Gym",
@@ -259,7 +259,7 @@ export const apps: ShowcaseApp[] = [
       {"src": "/media/petros/command-center.webp", "alt": "Petros Gym command center with Run Simulation, Campaign Designer and Agent Training, and status for the database, physics engine and chaos module", "caption": "Command center: the Gym's three workspaces, with live status for the database, physics engine and chaos module. Campaigns and results shown are synthetic.", "kind": "image", "synthetic": true},
       {"src": "/media/petros/sim-chart.webp", "alt": "Simulation audit chart of cash over 90 days for four scenarios run by the Petros Prime v8 agent, with chaos, stockout and freight event markers", "caption": "Simulation audit: the trained Petros Prime v8 agent plays one campaign across four scenarios; cash is charted day by day with chaos, stockout and freight events marked.", "kind": "image", "synthetic": true},
       {"src": "/media/petros/sim-results.webp", "alt": "Results cards comparing ending cash, stock, units sold, costs and net cash profit for each scenario", "caption": "Results: ending cash, stock and costs for each scenario, including spoilage, overstock, insurance and missed sales, with each run's PCI score.", "kind": "image", "synthetic": true},
-      {"src": "/media/petros/sim-grid.webp", "alt": "Audit grid with day 12 expanded showing a typhoon chaos event, the agent's hold decision, sales and the daily close", "caption": "Audit grid: every day's agent decision and every event, day by day. Here a chaos event disrupts freight on day 12.", "kind": "image", "synthetic": true},
+      {"src": "/media/petros/sim-grid.webp", "alt": "Audit grid with day 12 expanded showing a typhoon chaos event, the agent's hold decision, sales and the daily close", "caption": "Audit grid: every day's agent decision and every event, day by day. Here a chaos event is logged on day 12.", "kind": "image", "synthetic": true},
       {"src": "/media/petros/designer-finance.webp", "alt": "Campaign Architect finance tab with unit cost, selling price, daily sales and variance, overhead and profit target", "caption": "Campaign designer: build a business to simulate, starting with unit economics, demand and profit targets.", "kind": "image", "synthetic": true},
       {"src": "/media/petros/designer-logistics.webp", "alt": "Logistics tab listing air and ground freight carriers with transit days and rates", "caption": "Logistics: freight carriers by mode, each with its own transit time and rate.", "kind": "image", "synthetic": true},
       {"src": "/media/petros/designer-policies.webp", "alt": "Policies tab with insurance premium and coverage, payment terms and spoilage age limit and loss rate", "caption": "Policies: insurance, payment terms, credit and spoilage rules the agent has to work within.", "kind": "image", "synthetic": true},

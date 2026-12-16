@@ -7,6 +7,7 @@ import { apps } from "../content/apps.ts";
 import { profile, strengths } from "../content/profile.ts";
 import * as platform from "../content/platform.ts";
 import { diagrams } from "../content/diagrams.ts";
+import * as research from "../content/research.ts";
 import { stackNotes } from "../content/stack-notes.ts";
 
 // Production hosts of sensitive apps: never linked from the showcase.
@@ -59,8 +60,9 @@ scan("[strengths]", strengths);
 scan("[platform]", platform);
 scan("[stack-notes]", stackNotes);
 scan("[diagrams]", diagrams);
+scan("[research]", research);
 // Every app has a diagram, and its picture was drawn from the current Mermaid source.
-for (const { slug } of apps) {
+for (const slug of [...slugs, "agent-clearance-gateway"]) {
   const source = join("diagrams", `${slug}.mmd`), picture = join("public", "diagrams", `${slug}.svg`);
   if (!diagrams[slug]?.steps.length) errors.push(`[${slug}] diagram needs a caption and steps in content/diagrams.ts`);
   if (!existsSync(source) || !existsSync(picture)) { errors.push(`[${slug}] needs ${source} and ${picture}`); continue; }
