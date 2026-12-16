@@ -15,7 +15,7 @@ export const profile = {
     "My goal is to ethically and responsibly engage AI and build useful tools to make life easier in some way...and to have some fun in the process. I love being creative and thus far, I have only scratched the surface.",
     "Please reach out to me as I would love to connect with other entrepreneurs/engineers/tekkies who love to create, solve problems while having fun and helping others.",
   ],
-  photo: "/images/david-gregory.webp", // 400x400 headshot, metadata stripped
+  photo: "/images/david-gregory-headshot.webp", // 800x800 headshot, metadata stripped
   linkedin: "https://www.linkedin.com/in/david-gregory/",
   email: "daav817@yahoo.com", // the one address allowed on the site; the content check rejects any other
   company: { name: "Energia Power LLC", url: "https://www.energiapower.llc" },
