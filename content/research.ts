@@ -92,7 +92,7 @@ export const petrosOpen = {
   finding:
     "The agent ties with a well-tuned simple rule: the half-point gap is well within chance, and the rule did better in 133 of the 200 years. The agent's strength is its worst case. Its worst year still earned 53% of the ideal, while the rule's worst year lost money. I tuned the rule on purpose, because beating a weak opponent proves nothing.",
   lesson:
-    "Building it taught me something about the original simulator. Tests showed that its supply shocks were recorded but didn't change the outcome, and that the cost of goods was never charged. Both are fixed in Petros Open. Checking the test environment matters as much as checking the agent.",
+    "Building it taught me something about the original simulator. Tests showed that its supply shocks were recorded but didn't change the outcome, and that the cost of goods was never charged. Both are fixed in Petros Open and in the live Petros demo, which now runs this agent. Checking the test environment matters as much as checking the agent.",
 };
 
 export const reading = [
