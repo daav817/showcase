@@ -29,7 +29,7 @@ export const areas: ResearchArea[] = [
     body: "A person's clearance rests on judgment about that person. An agent can be steered by text it reads, so a clearance has to cover one exact setup (model, prompt, tools and data), expire, and be checked again after any change. The limits have to be enforced outside the agent.",
     today: [
       { text: "An approval gate holds the agents' outbound email until a broker signs off", href: "/apps/ebroker", label: "ebroker" },
-      { text: "A staged-autonomy model: view only, recommend, act with approval, full autonomy", href: "/apps/petros", label: "Petros" },
+      { text: "Four autonomy levels defined for a prototype, from view only to full autonomy; enforcing them is the gateway's job", href: "/apps/petros", label: "Petros" },
     ],
     next: "Write down the levels, the evidence each one needs, and what takes a level away.",
   },
@@ -80,8 +80,8 @@ export const gateway = {
 
 export const petrosOpen = {
   evaluation,
-  released: false, // true once the repository is public; then set `url`
-  url: "",
+  released: true,
+  url: "https://github.com/daav817/petros-open-agent",
   summary:
     "If an agent is going to be vetted, someone has to be able to see how it was made. Petros Open is a small agent built that way. It decides how much stock a business should order each day, and every step from data to result can be rerun.",
   parts: [
