@@ -45,6 +45,7 @@ export type ShowcaseApp = {
     note: string;
     planned?: DemoKind; // where we intend to take it next
   };
+  source?: string; // public code repository; without one the page offers a walkthrough
   media: MediaItem[];
 };
 
@@ -251,9 +252,9 @@ export const apps: ShowcaseApp[] = [
       "Default-deny network policy for its namespace",
     ],
     demo: {
-      kind: "walkthrough",
-      note: "All Petros data is simulated, so this is the best candidate for an interactive public sandbox.",
-      planned: "sandbox",
+      kind: "sandbox",
+      url: "https://petros-demo.energiapower.llc/login",
+      note: "Run a simulation and train an AI agent in your browser. No sign-up: you get a private workspace with made-up data, deleted after 24 hours.",
     },
     media: [
       {"src": "/media/petros/command-center.webp", "alt": "Petros Gym command center with Run Simulation, Campaign Designer and Agent Training, and status for the database, physics engine and chaos module", "caption": "Command center: the Gym's three workspaces, with live status for the database, physics engine and chaos module. Campaigns and results shown are synthetic.", "kind": "image", "synthetic": true},
@@ -391,10 +392,11 @@ export const apps: ShowcaseApp[] = [
       "Default-deny network policy for its namespace",
     ],
     demo: {
-      kind: "walkthrough",
-      note: "The production tool is staff-only. A public sandbox using sample PDFs is planned.",
-      planned: "sandbox",
+      kind: "sandbox",
+      url: "https://pdf-demo.energiapower.llc",
+      note: "Try the editor, redaction, split and merge on a sample PDF. No sign-up. Files are processed in memory and not kept. The staff version is separate.",
     },
+    source: "https://github.com/daav817/pdf-edit",
     media: [
       {"src": "/media/pdf-edit/editor.webp", "alt": "A five-page sample energy supply agreement open in the PDF Edit editor", "caption": "Editor: PDF.js rendering with every tool in one toolbar. The sample agreement is fictional.", "kind": "image", "synthetic": true},
       {"src": "/media/pdf-edit/redact-marks.webp", "alt": "Redaction marks over a name, phone number, email and SSN found by pattern search", "caption": "Redact, step 1: search by words and patterns (SSN, phone, email, account numbers); every match is marked for review first.", "kind": "image", "synthetic": true},

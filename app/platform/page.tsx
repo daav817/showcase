@@ -47,7 +47,14 @@ export default function PlatformPage() {
         </div>
       </section>
 
-      <section className="mt-12 grid gap-5 sm:grid-cols-2">
+      <p className="mt-12">
+        This site runs on the same platform.{" "}
+        <a href="https://github.com/daav817/showcase" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4 hover:text-signal-ink">
+          View its code on GitHub ↗
+        </a>
+      </p>
+
+      <section className="mt-6 grid gap-5 sm:grid-cols-2">
         {pillars.map((p, i) => (
           <div key={p.title} className="border-2 border-ink bg-card">
             <div className={`h-2 ${accent(i).bar}`} aria-hidden />

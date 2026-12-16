@@ -1,6 +1,6 @@
 import type { ShowcaseApp } from "@/content/apps";
 
-const demoLabel = { live: "Live", sandbox: "Sandbox", walkthrough: "Walkthrough" } as const;
+const demoLabel = { live: "Live", sandbox: "Try it", walkthrough: "Walkthrough" } as const;
 
 export function DemoBadge({ app }: { app: ShowcaseApp }) {
   const k = app.demo.kind;

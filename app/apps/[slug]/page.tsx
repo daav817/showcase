@@ -40,10 +40,19 @@ export default async function AppPage({ params }: Props) {
           <div className="flex gap-2"><DemoBadge app={app} /><DataBadge app={app} /></div>
           <p className="mt-3 text-sm leading-relaxed text-graphite">{app.demo.note}</p>
           {app.demo.kind !== "walkthrough" && app.demo.url && (
-            <a href={app.demo.url} className="mt-4 inline-block bg-cobalt px-4 py-2 text-sm font-semibold text-white hover:bg-cobalt-deep">
-              {app.demo.kind === "live" ? "Open live app ↗" : "Try the sandbox ↗"}
+            <a href={app.demo.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block bg-cobalt px-4 py-2 text-sm font-semibold text-white hover:bg-cobalt-deep">
+              {app.demo.kind === "live" ? "Open live app ↗" : "Try it ↗"}
             </a>
           )}
+          <p className="mt-4 border-t border-ink/20 pt-3 text-sm">
+            {app.source ? (
+              <a href={app.source} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4 hover:text-signal-ink">
+                View the code on GitHub ↗
+              </a>
+            ) : (
+              <>Private code. <Link href="/contact" className="font-semibold underline underline-offset-4 hover:text-signal-ink">Ask for a code walkthrough</Link>.</>
+            )}
+          </p>
           {app.demo.planned && app.demo.planned !== app.demo.kind && (
             <p className="mt-3 text-xs text-graphite">Next: an interactive {app.demo.planned}.</p>
           )}
