@@ -36,7 +36,7 @@ export const stackNotes: Record<string, Record<string, string>> = {
     "Recharts": "The charting library behind the simulation audit: cash, inventory and sales across scenarios, with event markers.",
     "Flask": "The Python web framework for the engine API: run a scenario, upload and mount agents, start training and run the QA suites.",
     "PostgreSQL": "Stores users, campaigns, scenarios, runs and decision logs. In production it is hosted on Supabase and exported nightly into the cluster's backups.",
-    "Odoo (sandbox ERP)": "Odoo 18 Community, an open-source ERP, filled with a year of a synthetic distributor's sales, purchase orders and receipts. It runs in its own cluster namespace with no network access in or out, and Prime Senses signs in as a user that can only read.",
+    "Odoo (sandbox ERP)": "Odoo 18 Community, an open-source ERP, filled with a year of a synthetic distributor's sales, purchase orders, deliveries, bills and payments. It runs in its own cluster namespace. Network rules let in only Prime Senses, which signs in as a user that can only read, and the approval queue, which signs in as a user that can only create draft orders.",
     "Docker": "One image holds both the Next.js control plane and the Python engine. CI starts that exact image and runs the QA suite inside it before it ships.",
     "GitHub Actions": "The CI pipeline: builds the release image, runs the quality gate inside it, keeps the HTML report and failure screenshots, and publishes the image.",
     "Kubernetes": "Runs the container on the k3s cluster, with a PodMonitor so Prometheus scrapes it and alert rules watch it.",

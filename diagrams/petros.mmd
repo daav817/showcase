@@ -16,8 +16,10 @@ flowchart TB
     direction TB
     erp[("Sandbox ERP (Odoo)<br/>synthetic company")]:::data
     mcp["MCP server: Prime Senses<br/>read-only tools, source on every answer"]:::gate
-    pipe["Agent pipeline<br/>demand forecast, then procurement<br/>orders wait for approval"]:::ai
+    pipe["Daily agent run<br/>demand forecast, then Petros Open<br/>once per product"]:::ai
+    queue["Approval queue<br/>a person approves or rejects"]:::gate
   end
+  planner["Planner"]:::person
   user --> edge
   edge -->|"HTTPS"| ui
   ui -->|"REST with a signed token"| api
@@ -30,9 +32,12 @@ flowchart TB
   train -->|"saves the agent"| models
   api -->|"saves results and decisions"| db
   models -->|"loads an agent"| agent
-  public[("Free public data<br/>interest rates, freight prices,<br/>weather, news counts, tariff rules")]:::data
+  public[("Free public data<br/>interest rates, freight prices,<br/>port activity, news counts, tariff rules")]:::data
   erp -->|"read-only sign-in"| mcp
   public --> mcp
   mcp -->|"MCP tool calls"| pipe
   models -.->|"Petros Open, trained in the Gym"| pipe
+  pipe -->|"decisions and their sources"| queue
+  planner --> queue
+  queue -->|"approved: draft purchase order"| erp
   mcp -.->|"suggested settings file,<br/>reviewed and imported by a planner"| ui
