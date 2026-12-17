@@ -31,7 +31,7 @@ export const diagrams: Record<string, Diagram> = {
     caption: "The Gym runs and trains agents against a simulated business. Petros Prime is a separate prototype that uses a trained agent.",
     steps: [
       "The planner opens the Next.js control plane through a Cloudflare Tunnel. It calls a Flask engine API with a signed token.",
-      "The engine starts a run in the Python simulator. The chaos module varies delivery times and logs events such as storms.",
+      "The engine starts a run in the Python simulator. The chaos module varies delivery times and adds strikes, tariffs and demand spikes that change the outcome.",
       "Each simulated day, the trained agent sees the current state and decides whether to order stock.",
       "Training plays many runs through Gymnasium and Stable-Baselines3, then saves the agent to Google Cloud Storage.",
       "Results and every decision are saved in PostgreSQL on Supabase.",

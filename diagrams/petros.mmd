@@ -6,7 +6,7 @@ flowchart TB
     ui["Control plane (Next.js)<br/>campaigns, audit, training, QA Lab"]:::app
     api["Engine API (Flask)<br/>sign-in, scenarios, runs"]:::app
     sim["Simulator (Python)<br/>sales, freight, spoilage, cash"]:::app
-    chaos["Chaos module<br/>delivery delays, logged events"]:::gate
+    chaos["Chaos module<br/>strikes, tariffs, demand spikes"]:::gate
     agent["Trained agent (PPO)<br/>decides what to order each day"]:::ai
     train["Training<br/>Gymnasium + Stable-Baselines3"]:::ai
   end
@@ -21,7 +21,7 @@ flowchart TB
   edge -->|"HTTPS"| ui
   ui -->|"REST with a signed token"| api
   api -->|"starts a run"| sim
-  chaos -->|"varies delivery times"| sim
+  chaos -->|"delays orders, moves prices and demand"| sim
   sim -->|"today's state"| agent
   agent -->|"order or hold"| sim
   api -->|"starts training"| train

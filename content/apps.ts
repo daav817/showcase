@@ -200,13 +200,13 @@ export const apps: ShowcaseApp[] = [
     sensitivity: "public",
     status: "Prototype",
     summary:
-      "Petros is a stochastic digital twin for supply-chain financial risk. The Gym simulates variable lead times, spoilage and uneven demand. Petros Prime, a reinforcement-learning agent, plays hundreds of simulated years to learn how to manage cash, inventory and missed sales.",
+      "Petros is a stochastic digital twin for supply-chain financial risk. The Gym simulates variable lead times, spoilage, uneven demand and supply shocks. Its agent, Petros Open, learned how much to order each day by playing thousands of simulated years.",
     role: {
       title: "Creator: research, simulation engine, RL agents, control plane",
       timeline: "Jan 2026 – present",
       did: [
         "Designed the stochastic supply-chain simulator",
-        "Trained PPO agents on a reward that balances revenue, safety stock, service level and staying solvent",
+        "Trained PPO agents on a reward based on net worth, and replaced an early agent after tests showed it always placed the largest order",
         "Built a first agent pipeline (demand forecast, then procurement), its MCP data gateway and a staged-autonomy model",
         "Built the Next.js control plane, the Flask engine API and the CI quality gate",
       ],
@@ -215,10 +215,11 @@ export const apps: ShowcaseApp[] = [
       "Most inventory planning runs on averages, and averages hide the tail events that cause stockouts and spoilage. Petros moves planning from fixed rules to decisions tested against many uncertain days, judged on cash, service level and waste.",
     highlights: [
       "Stochastic physics engine: daily demand and delivery times vary at random, so no two runs are the same",
+      "Supply shocks that change the outcome: strikes delay orders, tariffs raise prices and rushes lift demand",
       "Headless runs at more than 1,000 steps per second for fast RL training",
-      "PPO agent rewarded for revenue, the right safety stock and filled orders, and penalized for running out of cash",
+      "PPO agent rewarded for each day's change in net worth, so goods, freight, spoilage and lost sales all count, with a penalty for going bankrupt",
       "Agent pipeline prototype: a demand forecast feeds a procurement agent trained in the Gym",
-      "Staged autonomy, from view-only through recommend and execute-with-approval to full autonomy",
+      "Staged autonomy levels defined, from view-only to full autonomy; enforcing them is the next project",
       "MCP data gateway that gives agents ERP, weather and shipment data",
     ],
     workflow: ["Campaign & scenario", "Chaos events", "Agent decision", "Physics step", "Profit & cash", "Audit & compare"],
@@ -232,7 +233,7 @@ export const apps: ShowcaseApp[] = [
     architecture: [
       "Stateless engine between requests: state persists in Postgres or rides in the payload",
       "Every agent decision is audit-logged: a 'glass box', not a black box",
-      "No magic numbers: spoilage, lead times and every other simulation parameter is configurable per scenario",
+      "No magic numbers: costs, spoilage, terms and lead times are set per campaign, and each scenario can change demand, lead time, reorder point and events",
     ],
     operations: [
       "One container serves the Next.js control plane and the Python engine API, deployed to the k3s cluster",
@@ -257,14 +258,15 @@ export const apps: ShowcaseApp[] = [
     },
     media: [
       {"src": "/media/petros/command-center.webp", "alt": "Petros Gym command center with Run Simulation, Campaign Designer and Agent Training, and status for the database, physics engine and chaos module", "caption": "Command center: the Gym's three workspaces, with live status for the database, physics engine and chaos module. Campaigns and results shown are synthetic.", "kind": "image", "synthetic": true},
-      {"src": "/media/petros/sim-chart.webp", "alt": "Simulation audit chart of cash over 90 days for four scenarios run by the Petros Prime v8 agent, with chaos, stockout and freight event markers", "caption": "Simulation audit: the trained Petros Prime v8 agent plays one campaign across four scenarios; cash is charted day by day with chaos, stockout and freight events marked.", "kind": "image", "synthetic": true},
-      {"src": "/media/petros/sim-results.webp", "alt": "Results cards comparing ending cash, stock, units sold, costs and net cash profit for each scenario", "caption": "Results: ending cash, stock and costs for each scenario, including spoilage, overstock, insurance and missed sales, with each run's PCI score.", "kind": "image", "synthetic": true},
-      {"src": "/media/petros/sim-grid.webp", "alt": "Audit grid with day 12 expanded showing a typhoon chaos event, the agent's hold decision, sales and the daily close", "caption": "Audit grid: every day's agent decision and every event, day by day. Here a chaos event is logged on day 12.", "kind": "image", "synthetic": true},
+      {"src": "/media/petros/sim-chart.webp", "alt": "Simulation audit chart of cash over 90 days for three scenarios run by the Petros Open agent, with chaos, stockout and freight event markers", "caption": "Simulation audit: the Petros Open agent runs one business through three scenarios. The port strike (purple) causes stockouts and drains cash before the business recovers.", "kind": "image", "synthetic": true},
+      {"src": "/media/petros/sim-results.webp", "alt": "Results cards comparing ending cash, stock, units sold, cost of goods, freight and net cash profit for each scenario", "caption": "Results: where the money went in each scenario, from sales and cost of goods to freight, spoilage and missed sales, with each run's PCI score.", "kind": "image", "synthetic": true},
+      {"src": "/media/petros/sim-grid.webp", "alt": "Audit grid with day 9 expanded for three scenarios, showing the agent's orders, the goods and freight paid for, a port strike starting, sales and the daily close", "caption": "Audit grid: every decision, payment and event, day by day. Here a port strike begins in one scenario while the agent places different orders in the other two.", "kind": "image", "synthetic": true},
       {"src": "/media/petros/designer-finance.webp", "alt": "Campaign Architect finance tab with unit cost, selling price, daily sales and variance, overhead and profit target", "caption": "Campaign designer: build a business to simulate, starting with unit economics, demand and profit targets.", "kind": "image", "synthetic": true},
       {"src": "/media/petros/designer-logistics.webp", "alt": "Logistics tab listing air and ground freight carriers with transit days and rates", "caption": "Logistics: freight carriers by mode, each with its own transit time and rate.", "kind": "image", "synthetic": true},
       {"src": "/media/petros/designer-policies.webp", "alt": "Policies tab with insurance premium and coverage, payment terms and spoilage age limit and loss rate", "caption": "Policies: insurance, payment terms, credit and spoilage rules the agent has to work within.", "kind": "image", "synthetic": true},
-      {"src": "/media/petros/agents.webp", "alt": "Agent registry listing uploaded Petros Prime v7 and v8 models with a campaign selector and training controls", "caption": "Agent training: upload, mount and retrain reinforcement-learning models (PPO).", "kind": "image", "synthetic": true},
-      {"src": "/media/petros/qa.webp", "alt": "QA Lab showing 15 of 15 physics tests passed, including shipment lifecycle, FIFO consumption, credit limit and overstock penalty", "caption": "QA Lab: physics unit tests run from the UI, 15 of 15 passing, with Playwright UX tests and saved history alongside.", "kind": "image", "synthetic": true},
+      {"src": "/media/petros/designer-scenario.webp", "alt": "Scenario editor with reorder point, lead time, demand range and chaos probability for a holiday demand spike", "caption": "Scenario designer: change demand, lead time or the chance of a disruption. Blank settings fall back to the campaign's own values, shown as hints.", "kind": "image", "synthetic": true},
+      {"src": "/media/petros/agents.webp", "alt": "Agent Training page with a newly trained Petros Open v2 loaded, a campaign selector and training controls", "caption": "Agent training: upload, mount and retrain reinforcement-learning models (PPO).", "kind": "image", "synthetic": true},
+      {"src": "/media/petros/qa.webp", "alt": "QA Lab showing 18 of 18 physics tests passed, including shipment lifecycle, FIFO consumption, credit limit and overstock penalty", "caption": "QA Lab: physics unit tests run from the UI, 18 of 18 passing, with Playwright UX tests and saved history alongside.", "kind": "image", "synthetic": true},
     ],
   },
   {
