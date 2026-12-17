@@ -10,6 +10,11 @@ permissions:
   contents: write
   packages: write
 
+# One build at a time; a newer push cancels an older build (main already holds its changes).
+concurrency:
+  group: build-and-push-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-and-push:
     runs-on: ubuntu-24.04
@@ -44,4 +49,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add k8s/kustomization.yaml
-          git diff --cached --quiet || (git commit -m "chore: deploy ${{ steps.v.outputs.TAG }} [skip ci]" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: deploy ${{ steps.v.outputs.TAG }} [skip ci]"
+          # main may have moved while building (a push that skips CI); rebase onto it and retry.
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase origin main
+          done
+          exit 1
