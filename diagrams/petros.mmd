@@ -14,9 +14,9 @@ flowchart TB
   models[("Google Cloud Storage<br/>trained agents")]:::data
   subgraph prime["Petros Prime: separate prototype"]
     direction TB
-    samples[("Sample business data<br/>scenario files")]:::data
-    mcp["MCP data gateway<br/>weather, news, vessels<br/>not yet connected"]:::app
-    pipe["Agent pipeline<br/>demand forecast, then procurement"]:::ai
+    erp[("Sandbox ERP (Odoo)<br/>synthetic company")]:::data
+    mcp["MCP server: Prime Senses<br/>read-only tools, source on every answer"]:::gate
+    pipe["Agent pipeline<br/>demand forecast, then procurement<br/>orders wait for approval"]:::ai
   end
   user --> edge
   edge -->|"HTTPS"| ui
@@ -30,6 +30,9 @@ flowchart TB
   train -->|"saves the agent"| models
   api -->|"saves results and decisions"| db
   models -->|"loads an agent"| agent
-  samples -->|"business data"| pipe
-  mcp -.->|"planned"| pipe
-  models -.->|"model trained in the Gym"| pipe
+  public[("Free public data<br/>interest rates, freight prices,<br/>weather, news counts, tariff rules")]:::data
+  erp -->|"read-only sign-in"| mcp
+  public --> mcp
+  mcp -->|"MCP tool calls"| pipe
+  models -.->|"Petros Open, trained in the Gym"| pipe
+  mcp -.->|"suggested settings file,<br/>reviewed and imported by a planner"| ui

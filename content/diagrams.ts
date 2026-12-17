@@ -35,7 +35,9 @@ export const diagrams: Record<string, Diagram> = {
       "Each simulated day, the trained agent sees the current state and decides whether to order stock.",
       "Training plays many runs through Gymnasium and Stable-Baselines3, then saves the agent to Google Cloud Storage.",
       "Results and every decision are saved in PostgreSQL on Supabase.",
-      "Petros Prime is separate. A demand agent and then a procurement agent, which uses a model trained in the Gym, read sample business data from files. An MCP gateway for weather, news and ship-tracking data is built but not yet connected to them.",
+      "Petros Prime is a separate prototype. Its agents get all their data through an MCP server, Prime Senses: business data from a sandbox Odoo ERP that holds a synthetic company, and free public data such as interest rates, freight prices and news counts. Prime Senses can only read.",
+      "A demand agent and then a procurement agent, Petros Open from the Gym, decide what to order. Their orders wait for a person, because the agents start at the lowest autonomy level.",
+      "Prime Senses also suggests campaign settings, each with its source. The Gym does not call MCP itself: a planner reviews the suggestion file and imports it in the designer, which creates the campaign and scenario.",
     ],
   },
   "energia-app": {
