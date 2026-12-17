@@ -35,7 +35,7 @@ export const diagrams: Record<string, Diagram> = {
       "Each simulated day, the trained agent sees the current state and decides whether to order stock.",
       "Training plays many runs through Gymnasium and Stable-Baselines3, then saves the agent to Google Cloud Storage.",
       "Results and every decision are saved in PostgreSQL on Supabase.",
-      "Petros Prime is separate. An MCP gateway supplies weather, news, vessel and sample ERP data to a demand agent and then a procurement agent, which uses a model trained in the Gym.",
+      "Petros Prime is separate. A demand agent and then a procurement agent, which uses a model trained in the Gym, read sample business data from files. An MCP gateway for weather, news and ship-tracking data is built but not yet connected to them.",
     ],
   },
   "energia-app": {

@@ -220,7 +220,7 @@ export const apps: ShowcaseApp[] = [
       "PPO agent rewarded for each day's change in net worth, so goods, freight, spoilage and lost sales all count, with a penalty for going bankrupt",
       "Agent pipeline prototype: a demand forecast feeds a procurement agent trained in the Gym",
       "Staged autonomy levels defined, from view-only to full autonomy; enforcing them is the next project",
-      "MCP data gateway that gives agents ERP, weather and shipment data",
+      "MCP data gateway for weather, news and ship-tracking data, with placeholders for ERP data; connecting the agents to it is still to do",
     ],
     workflow: ["Campaign & scenario", "Chaos events", "Agent decision", "Physics step", "Profit & cash", "Audit & compare"],
     stack: [

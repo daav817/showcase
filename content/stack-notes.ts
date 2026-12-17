@@ -29,7 +29,7 @@ export const stackNotes: Record<string, Record<string, string>> = {
     "SQLAlchemy": "The Python database layer for campaigns, scenarios, runs and the audit of every agent decision.",
     "Stable-Baselines3 (PPO)": "A reinforcement-learning library. Agents are trained with PPO (Proximal Policy Optimization) by playing the simulator many times and learning which ordering decisions lead to better results.",
     "Gymnasium": "The standard interface for reinforcement-learning environments. The simulator is wrapped as a Gymnasium environment, which is what lets Stable-Baselines3 train against it.",
-    "MCP": "Model Context Protocol, a standard way to connect AI systems to tools and data. Petros Prime, the production-side agent system, gets its ERP-style business data through an MCP server (Prime Senses) or, for training and tests, from the simulator.",
+    "MCP": "Model Context Protocol, a standard way to connect AI systems to tools and data. Petros Prime, an early prototype, includes an MCP server (Prime Senses) that offers weather, news and ship-tracking data, with placeholder figures where ERP data would go. Its agents are not connected to it yet; they read sample business data from files.",
     "Next.js": "The control plane: command center, campaign designer, simulation audit, agent training and the QA Lab.",
     "TypeScript": "Types for the control plane's code and its API calls to the engine.",
     "Tailwind CSS": "Utility-class styling for the control plane's dark dashboard look.",
