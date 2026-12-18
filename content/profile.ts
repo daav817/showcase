@@ -55,5 +55,6 @@ export const stats: { n: string; label: string }[] = [
   { n: "100%", label: "of brokerage data tables locked by row-level security" },
   { n: "Nightly", label: "encrypted backups, the key held only by me" },
   { n: "1,200+", label: "commits" },
+  { n: "25+", label: "cluster services deployed from Git by Argo CD" },
   { n: "3", label: "node Kubernetes cluster I run" },
 ];
