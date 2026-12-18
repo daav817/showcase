@@ -110,7 +110,7 @@ export default function Home() {
       <section className="border-t-[3px] border-ink bg-card">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 px-6 py-14 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="display text-3xl">Research: agents you can trust</h2>
+            <h2 className="display text-3xl">Research: Agent accountability</h2>
             <p className="mt-2 max-w-2xl text-graphite">Isolated workspaces, testing, an openly built agent, and my next project: a clearance gateway for AI agents.</p>
           </div>
           <Link href="/research" className="shrink-0 bg-ink px-5 py-3 font-bold text-paper transition hover:bg-signal-ink">
