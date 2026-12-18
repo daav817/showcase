@@ -53,8 +53,6 @@ export const stats: { n: string; label: string }[] = [
   { n: "1,500+", label: "automated tests" },
   { n: "160+", label: "versioned releases" },
   { n: "100%", label: "of brokerage data tables locked by row-level security" },
-  { n: "0", label: "real customer records in any screen on this site" },
-  { n: "40+", label: "secrets sealed in Git, none in plain text" },
   { n: "Nightly", label: "encrypted backups, the key held only by me" },
   { n: "1,200+", label: "commits" },
   { n: "3", label: "node Kubernetes cluster I run" },
