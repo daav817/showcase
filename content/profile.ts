@@ -50,9 +50,12 @@ export const strengths: { title: string; body: string; evidence: string[] }[] = 
 // Shown under the intro. Keep each one checkable against the résumé or the repos.
 export const stats: { n: string; label: string }[] = [
   { n: "20+", label: "years in software, QA and releases" },
-  { n: "7", label: "apps I designed, built and run" },
   { n: "1,500+", label: "automated tests" },
-  { n: "1,200+", label: "commits across the 7 apps" },
   { n: "160+", label: "versioned releases" },
+  { n: "100%", label: "of brokerage data tables locked by row-level security" },
+  { n: "0", label: "real customer records in any screen on this site" },
+  { n: "40+", label: "secrets sealed in Git, none in plain text" },
+  { n: "Nightly", label: "encrypted backups, the key held only by me" },
+  { n: "1,200+", label: "commits" },
   { n: "3", label: "node Kubernetes cluster I run" },
 ];
