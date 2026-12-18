@@ -52,6 +52,19 @@ export const diagrams: Record<string, Diagram> = {
       "The database is backed up every night and copied off the cluster.",
     ],
   },
+  sign: {
+    caption: "A document goes out through private links, comes back signed, and is sealed with a trusted timestamp. The same engine runs inside ebroker.",
+    steps: [
+      "Senders, signers and demo visitors reach the app through a Cloudflare Tunnel, so no ports are open at home.",
+      "Senders sign in with a password and authenticator code, or a passkey. Signers open a private link instead: only its hash is stored.",
+      "The Next.js app keeps accounts, envelopes, the hash-chained event log and the documents in PostgreSQL.",
+      "Invitations and next-turn, completion, decline and void emails go out through Resend after each step is saved.",
+      "When the last person signs, the shared signing engine stamps the fields, adds the certificate of completion and seals the file.",
+      "A public timestamp authority signs the time of the seal.",
+      "On the Verify page the visitor's browser reads the seal and sends only the file's fingerprint (SHA-256) to check it was completed here.",
+      "ebroker imports the same engine package for its built-in e-signature.",
+    ],
+  },
   "pdf-edit": {
     caption: "A PDF passes a token check, is worked on in memory and goes back to the caller. Nothing is stored.",
     steps: [

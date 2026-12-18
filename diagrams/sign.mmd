@@ -1,0 +1,29 @@
+flowchart TB
+  sender["Sender<br/>password + code, or a passkey"]:::person
+  signer["Signers<br/>private link, no account"]:::person
+  visitor["Demo visitors<br/>sample documents only"]:::person
+  edge["Cloudflare Tunnel<br/>no open ports at home"]:::edge
+  subgraph cluster["Kubernetes cluster"]
+    direction TB
+    gate{{"Sign-in and link check<br/>links stored only as hashes"}}:::gate
+    app["Sign (Next.js)<br/>send, sign, verify"]:::app
+    engine["Signing engine (sign-core)<br/>stamp fields, certificate, seal"]:::app
+    db[("PostgreSQL 17<br/>envelopes, documents, hash-chained log")]:::data
+    demo["Public demo<br/>same image, own database, wiped nightly"]:::app
+  end
+  tsa["Timestamp authority<br/>DigiCert, Sectigo"]:::ext
+  mail["Resend<br/>invitations and notices"]:::ext
+  ebroker["ebroker<br/>uses the same engine"]:::ext
+  sender -->|"uploads, places fields, sends"| edge
+  signer -->|"opens the link, signs"| edge
+  visitor -->|"tries it"| edge
+  edge -->|"HTTPS"| gate
+  edge -->|"HTTPS"| demo
+  gate -->|"allowed requests"| app
+  app -->|"saves each step"| db
+  app -->|"after each step"| mail
+  mail -->|"links"| signer
+  app -->|"last signature"| engine
+  engine <-->|"time of the seal"| tsa
+  engine -->|"sealed PDF"| db
+  ebroker -.->|"imports the package"| engine
