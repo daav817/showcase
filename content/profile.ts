@@ -54,6 +54,7 @@ export const stats: { n: string; label: string }[] = [
   { n: "160+", label: "versioned releases" },
   { n: "100%", label: "of brokerage data tables locked by row-level security" },
   { n: "Nightly", label: "encrypted backups, the key held only by me" },
+  { n: "2FA", label: "on every internet-facing app that holds business data" },
   { n: "1,200+", label: "commits" },
   { n: "25+", label: "cluster services deployed from Git by Argo CD" },
   { n: "3", label: "node Kubernetes cluster I run" },
