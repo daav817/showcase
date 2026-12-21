@@ -63,7 +63,7 @@ export default async function AppPage({ params }: Props) {
 
       <section className="mt-12 border-2 border-ink bg-gold-light/60 p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="display text-2xl">What I did</h2>
+          <h2 className="display text-2xl">My role</h2>
           <p className="text-sm font-semibold">{app.role.timeline}</p>
         </div>
         <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-gold-dark">{app.role.title}</p>
@@ -78,7 +78,7 @@ export default async function AppPage({ params }: Props) {
 
       {app.workflow && (
         <section className="mt-14">
-          <h2 className="display mb-4 text-2xl">How it flows</h2>
+          <h2 className="display mb-4 text-2xl">Workflow</h2>
           <Flow steps={app.workflow} />
         </section>
       )}

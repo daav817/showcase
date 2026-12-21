@@ -10,13 +10,13 @@ export interface ResearchArea {
 }
 
 export const intro =
-  "AI agents are starting to do real work: reading documents, moving money, writing code. I want to know how to give them that work without giving them more trust than they have earned. These are the four areas I am working in and the project that brings them together.";
+  "AI agents are starting to do real work: reading documents, moving money, writing code. I want to know how to give them that work safely, with limits that match how well they've been tested. These are the four areas I am working in and the project that brings them together.";
 
 export const areas: ResearchArea[] = [
   {
     title: "Isolated agent workspaces",
     question: "How can several agents work side by side without private data leaking between them?",
-    body: "Each agent should have its own identity, a short-lived credential and only the data its task needs. The hard part is the quiet paths: shared memory, tool results and messages from one agent to another.",
+    body: "Each agent should have its own identity, a short-lived credential and only the data its task needs. The hard part is the less obvious leaks: shared memory, tool results and messages from one agent to another.",
     today: [
       { text: "Each brokerage's data is kept apart inside the database, so a missed check in the code can't expose it", href: "/apps/ebroker", label: "ebroker" },
       { text: "Services call each other with short-lived tokens that can't be used as a staff login", href: "/apps/pdf-edit", label: "PDF Edit" },
@@ -90,7 +90,7 @@ export const petrosOpen = {
     { title: "Open weights", body: "The finished network is small enough to read: two layers of 64. It ships in a plain number format that can be loaded without running anyone else's code." },
   ],
   finding:
-    "The agent ties with a well-tuned simple rule: the half-point gap is well within chance, and the rule did better in 133 of the 200 years. The agent's strength is its worst case. Its worst year still earned 53% of the ideal, while the rule's worst year lost money. I tuned the rule on purpose, because beating a weak opponent proves nothing.",
+    "The agent ties with a well-tuned simple rule: the half-point gap is well within chance, and the rule did better in 133 of the 200 years. The agent's strength is its worst case. Its worst year still earned 53% of the ideal, while the rule's worst year lost money. I tuned the rule on purpose so the comparison would be fair.",
   lesson:
     "Building it taught me something about the original simulator. Tests showed that its supply shocks were recorded but didn't change the outcome, and that the cost of goods was never charged. Both are fixed in Petros Open and in the live Petros demo, which now runs this agent. Checking the test environment matters as much as checking the agent.",
 };

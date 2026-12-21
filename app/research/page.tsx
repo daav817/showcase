@@ -95,7 +95,7 @@ export default function ResearchPage() {
 
       <section id="petros-open" className="mt-16 scroll-mt-24">
         <p className="text-sm font-semibold uppercase tracking-wide text-green-ink">Built and tested</p>
-        <h2 className="display mt-2 text-3xl sm:text-4xl">Petros Open: an agent with nothing hidden</h2>
+        <h2 className="display mt-2 text-3xl sm:text-4xl">Petros Open: a fully open-source agent</h2>
         <p className="mt-4 max-w-3xl leading-relaxed">{petrosOpen.summary}</p>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
           {petrosOpen.parts.map((p) => (
@@ -146,7 +146,7 @@ export default function ResearchPage() {
       </section>
 
       <section className="mt-16">
-        <h2 className="display text-3xl">Work I am building on</h2>
+        <h2 className="display text-3xl">References</h2>
         <ul className="mt-5 grid gap-x-10 gap-y-4 md:grid-cols-2">
           {reading.map((r) => (
             <li key={r.href} className="border-l-4 border-cobalt pl-4">

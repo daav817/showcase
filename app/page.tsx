@@ -72,7 +72,7 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-16">
-        <h2 className="display text-4xl">What I bring</h2>
+        <h2 className="display text-4xl">Skills and experience</h2>
         <p className="mb-8 mt-3 max-w-3xl text-graphite">{strengthsIntro}</p>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {strengths.map((s, i) => (
@@ -122,7 +122,7 @@ export default function Home() {
       <section className="border-t-[3px] border-ink bg-mist">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 px-6 py-14 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="display text-3xl">The platform I run underneath</h2>
+            <h2 className="display text-3xl">Infrastructure</h2>
             <p className="mt-2 text-graphite">k3s, Argo CD, Cloudflare Tunnel, SSO, replicated storage and monitoring.</p>
           </div>
           <Link href="/platform" className="bg-ink px-5 py-3 font-bold text-paper transition hover:bg-signal">

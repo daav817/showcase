@@ -75,7 +75,7 @@ export const pillars: { title: string; body: string; items: Tech[] }[] = [
   },
   {
     title: "Secrets and supply chain",
-    body: "Secrets live in git only as Sealed Secrets, encrypted to the cluster's key, which is backed up off-cluster. CI scans every image with Trivy, and scheduled jobs rescan running images and rebuild when fixes appear. Secret scanning, static analysis, dependency audits, Renovate updates and SHA-pinned actions close the loop.",
+    body: "Secrets live in git only as Sealed Secrets, encrypted to the cluster's key, which is backed up off-cluster. CI scans every image with Trivy, and scheduled jobs rescan running images and rebuild when fixes appear. Secret scanning, static analysis, dependency audits, Renovate updates and SHA-pinned actions cover the rest.",
     items: [
       { name: "Sealed Secrets", role: "Lets passwords and API keys live in git safely. They are encrypted with the cluster's public key, so the repo (even a public one) holds only ciphertext that only the cluster can decrypt." },
       { name: "Trivy", role: "Scans every container image for known vulnerabilities before it ships, and scheduled jobs rescan images already running so a newly published flaw triggers a rebuild." },
@@ -91,7 +91,7 @@ export const pillars: { title: string; body: string; items: Tech[] }[] = [
     items: [
       { name: "Longhorn", role: "The storage layer for databases and app data. Each volume is copied onto more than one node, so if a machine dies the data is still there and the app can restart elsewhere." },
       { name: "Nightly off-cluster backups", role: "Replicas protect against a failed machine but not against a mistake or a lost cluster. Every night the critical volumes are copied to separate network storage, keeping two weeks of history." },
-      { name: "Scripted restore tests", role: "A backup only counts if it restores. A script restores a backup and checks the data, so recovery is a practiced, known procedure rather than a hope." },
+      { name: "Scripted restore tests", role: "A script restores a backup and checks the data, so I know recovery works." },
     ],
   },
   {

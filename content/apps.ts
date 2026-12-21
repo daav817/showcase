@@ -72,7 +72,7 @@ export const apps: ShowcaseApp[] = [
       ],
     },
     problem:
-      "Brokerage work is a long chain of emails, spreadsheets and PDFs. Every hand-off is a chance to lose a deal or misquote a rate. ebroker turns that chain into one audited, state-machine-driven workflow with a human approving anything that leaves the building.",
+      "Brokerage work is a long chain of emails, spreadsheets and PDFs. Every hand-off is a chance to lose a deal or misquote a rate. ebroker turns that chain into one audited, state-machine-driven workflow, and a person approves every outgoing message.",
     highlights: [
       "AI reads utility bills and supplier quote sheets, and splits multi-bill PDF packets",
       "Outbound approval gate: no email to a customer or supplier is sent without broker sign-off",
@@ -195,7 +195,7 @@ export const apps: ShowcaseApp[] = [
   {
     slug: "petros",
     name: "Petros AI",
-    tagline: "A gym for supply-chain AI: stochastic simulation plus reinforcement-learning agents.",
+    tagline: "A supply-chain simulator for training and testing AI agents.",
     category: "AI & simulation",
     sensitivity: "public",
     status: "Prototype",
@@ -214,7 +214,7 @@ export const apps: ShowcaseApp[] = [
       ],
     },
     problem:
-      "Most inventory planning runs on averages, and averages hide the tail events that cause stockouts and spoilage. Petros moves planning from fixed rules to decisions tested against many uncertain days, judged on cash, service level and waste.",
+      "Most inventory planning runs on averages, and averages miss the rare events that cause stockouts and spoilage. Petros moves planning from fixed rules to decisions tested against many uncertain days, judged on cash, service level and waste.",
     highlights: [
       "Stochastic physics engine: daily demand and delivery times vary at random, so no two runs are the same",
       "Supply shocks that change the outcome: strikes delay orders, tariffs raise prices and rushes lift demand",
@@ -517,7 +517,7 @@ export const apps: ShowcaseApp[] = [
       ],
     },
     problem:
-      "Consumer antivirus is per-device and opaque. This platform centralizes detections from PCs and network storage, updates its own agents and proves itself with built-in EICAR self-tests.",
+      "Consumer antivirus covers one device at a time and shows little detail. This platform centralizes detections from PCs and network storage, updates its own agents and proves itself with built-in EICAR self-tests.",
     highlights: [
       "ClamAV engine plus a YARA ruleset synced daily",
       "Windows Go agent: a single static binary that runs as a background service with Defender telemetry",
