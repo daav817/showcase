@@ -44,6 +44,10 @@ CREATE TABLE IF NOT EXISTS visit_daily (
   visitors     int NOT NULL,
   demo_clicks  int NOT NULL
 );
+CREATE TABLE IF NOT EXISTS ref_links (
+  label       text PRIMARY KEY,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
 CREATE TABLE IF NOT EXISTS visit_salts (
   day   date PRIMARY KEY,
   salt  bytea NOT NULL

@@ -72,7 +72,8 @@ export type VisitStats = {
   daily: { day: string; visitors: number; views: number }[];
   pages: Count[];
   referrers: Count[];
-  refs: (Count & { last: string })[];
+  /** Saved labels and any label seen in a visit, newest activity first. `last` is null before the first visit. */
+  refs: (Count & { last: string | null; saved: boolean })[];
   countries: Count[];
   devices: Count[];
   demos: Count[];
@@ -115,9 +116,15 @@ export async function visitStats(days: number): Promise<VisitStats> {
     );
     return rows.map((r) => ({ key: r.key, views: n(r.views), visitors: n(r.visitors) }));
   };
-  const refs = await db.query<{ key: string; views: string; visitors: string; last: Date }>(
-    `SELECT ref AS key, count(*) FILTER (WHERE kind = 'view') AS views, count(DISTINCT (day, visitor)) AS visitors, max(at) AS last
-     FROM page_views WHERE ref IS NOT NULL GROUP BY ref ORDER BY max(at) DESC LIMIT 100`,
+  const refs = await db.query<{ key: string; views: string; visitors: string; last: Date | null; saved: boolean }>(
+    `WITH seen AS (
+       SELECT ref, count(*) FILTER (WHERE kind = 'view') AS views, count(DISTINCT (day, visitor)) AS visitors, max(at) AS last
+       FROM page_views WHERE ref IS NOT NULL GROUP BY ref
+     )
+     SELECT coalesce(l.label, s.ref) AS key, coalesce(s.views, 0) AS views, coalesce(s.visitors, 0) AS visitors, s.last,
+            l.label IS NOT NULL AS saved
+     FROM ref_links l FULL JOIN seen s ON s.ref = l.label
+     ORDER BY s.last DESC NULLS LAST, l.created_at DESC LIMIT 200`,
   );
   const recent = await db.query<{ day: string; first: Date; last: Date; pages: string[]; demos: string[] | null; referrer: string | null; ref: string | null; country: string | null; device: string | null }>(
     `SELECT to_char(day, 'YYYY-MM-DD') AS day, min(at) AS first, max(at) AS last,
@@ -138,10 +145,20 @@ export async function visitStats(days: number): Promise<VisitStats> {
     daily: daily.rows.map((r) => ({ day: r.day, visitors: n(r.visitors), views: n(r.views) })),
     pages: await top("path"),
     referrers: await top("referrer"),
-    refs: refs.rows.map((r) => ({ key: r.key, views: n(r.views), visitors: n(r.visitors), last: r.last.toISOString() })),
+    refs: refs.rows.map((r) => ({ key: r.key, views: n(r.views), visitors: n(r.visitors), last: r.last ? r.last.toISOString() : null, saved: r.saved })),
     countries: await top("country"),
     devices: await top("device"),
     demos: await top("target", "kind = 'demo'"),
     recent: recent.rows.map((r) => ({ day: r.day, first: r.first.toISOString(), last: r.last.toISOString(), pages: r.pages ?? [], demos: r.demos ?? [], referrer: r.referrer, ref: r.ref, country: r.country, device: r.device })),
   };
+}
+
+/** Saves a link label so it is listed before anyone has used it. */
+export async function saveRefLink(label: string) {
+  await (await pool()).query("INSERT INTO ref_links (label) VALUES ($1) ON CONFLICT DO NOTHING", [label]);
+}
+
+/** Removes a saved label from the list. Visits already made through it are kept. */
+export async function removeRefLink(label: string) {
+  await (await pool()).query("DELETE FROM ref_links WHERE label = $1", [label]);
 }

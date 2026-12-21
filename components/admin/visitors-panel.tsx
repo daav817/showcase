@@ -53,7 +53,7 @@ export function VisitorsPanel() {
   const [stats, setStats] = useState<VisitStats | null>(null);
   const [error, setError] = useState("");
   const [label, setLabel] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -75,11 +75,23 @@ export function VisitorsPanel() {
   const link = cleaned ? `${SITE}/?ref=${cleaned}` : "";
   const maxDay = useMemo(() => Math.max(1, ...(stats?.daily ?? []).map((d) => d.visitors)), [stats]);
 
-  async function copy() {
-    if (!link) return;
-    await navigator.clipboard.writeText(link).catch(() => null);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+  async function copy(url: string) {
+    await navigator.clipboard.writeText(url).catch(() => null);
+    setCopied(url);
+    setTimeout(() => setCopied(null), 1500);
+  }
+
+  async function links(method: "POST" | "DELETE", l: string) {
+    try {
+      const res = await fetch("/api/admin/links", { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ label: l }) });
+      if (res.status === 401) return window.location.assign("/admin/login");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error ?? `Request failed (${res.status}).`);
+      if (method === "POST") setLabel("");
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Couldn't save the link.");
+    }
   }
 
   return (
@@ -132,12 +144,15 @@ export function VisitorsPanel() {
 
       <div className="border-2 border-ink bg-card p-5">
         <h2 className="display text-2xl">Labeled links</h2>
-        <p className="mt-1 text-sm text-graphite">Make a link for each application, message or post. Visits through it are listed under its label.</p>
+        <p className="mt-1 text-sm text-graphite">Make a link for each application, message or post. Save it to list it here before anyone has used it; visits through any labeled link are counted either way.</p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Label, e.g. acme-application" aria-label="Link label" maxLength={40} className="min-w-0 flex-1 basis-56 border-2 border-ink bg-paper px-3 py-2 outline-none focus:border-cobalt" />
           <code className="min-w-0 flex-1 basis-72 truncate border-2 border-dashed border-ink/40 px-3 py-2 text-sm">{link || "Type a label (letters, digits, - and _)"}</code>
-          <button type="button" onClick={copy} disabled={!link} className="bg-ink px-4 py-2 text-sm font-semibold text-paper disabled:opacity-40">
-            {copied ? "Copied" : "Copy link"}
+          <button type="button" onClick={() => cleaned && links("POST", cleaned)} disabled={!link} className="bg-ink px-4 py-2 text-sm font-semibold text-paper disabled:opacity-40">
+            Save link
+          </button>
+          <button type="button" onClick={() => copy(link)} disabled={!link} className="border-2 border-ink px-4 py-1.5 text-sm font-semibold disabled:opacity-40">
+            {copied === link && link ? "Copied" : "Copy"}
           </button>
         </div>
         <table className="mt-4 w-full text-left text-sm">
@@ -146,19 +161,37 @@ export function VisitorsPanel() {
               <th className="py-2 pr-4">Label</th>
               <th className="py-2 pr-4 text-right">Visits</th>
               <th className="py-2 pr-4 text-right">Page views</th>
-              <th className="py-2">Last visit</th>
+              <th className="py-2 pr-4">Last visit</th>
+              <th className="py-2"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
           <tbody>
             {(stats?.refs ?? []).length === 0 ? (
-              <tr><td colSpan={4} className="py-3 text-graphite">No visits through a labeled link yet.</td></tr>
+              <tr><td colSpan={5} className="py-3 text-graphite">No labeled links yet.</td></tr>
             ) : (
               stats!.refs.map((r) => (
                 <tr key={r.key} className="border-b border-ink/20">
-                  <td className="py-2 pr-4 font-semibold">{r.key}</td>
+                  <td className="py-2 pr-4">
+                    <span className="font-semibold">{r.key}</span>
+                    <span className="block truncate text-xs text-graphite">{SITE}/?ref={r.key}</span>
+                  </td>
                   <td className="py-2 pr-4 text-right tabular-nums">{r.visitors}</td>
                   <td className="py-2 pr-4 text-right tabular-nums">{r.views}</td>
-                  <td className="py-2">{when(r.last)}</td>
+                  <td className="py-2 pr-4">{r.last ? when(r.last) : <span className="text-graphite">Not opened yet</span>}</td>
+                  <td className="whitespace-nowrap py-2 text-right">
+                    <button type="button" onClick={() => copy(`${SITE}/?ref=${r.key}`)} className="px-2 py-1 text-xs font-semibold underline underline-offset-2">
+                      {copied === `${SITE}/?ref=${r.key}` ? "Copied" : "Copy"}
+                    </button>
+                    {r.saved ? (
+                      <button type="button" onClick={() => links("DELETE", r.key)} className="px-2 py-1 text-xs font-semibold text-signal-ink underline underline-offset-2" title="Remove from this list. Visits already made are kept.">
+                        Remove
+                      </button>
+                    ) : (
+                      <button type="button" onClick={() => links("POST", r.key)} className="px-2 py-1 text-xs font-semibold underline underline-offset-2">
+                        Save
+                      </button>
+                    )}
+                  </td>
                 </tr>
               ))
             )}
