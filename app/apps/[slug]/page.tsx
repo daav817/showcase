@@ -42,7 +42,7 @@ export default async function AppPage({ params }: Props) {
           <div className="flex gap-2"><DemoBadge app={app} /><DataBadge app={app} /></div>
           <p className="mt-3 text-sm leading-relaxed text-graphite">{app.demo.note}</p>
           {app.demo.kind !== "walkthrough" && app.demo.url && (
-            <a href={app.demo.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block bg-cobalt px-4 py-2 text-sm font-semibold text-white hover:bg-cobalt-deep">
+            <a href={app.demo.url} target="_blank" rel="noopener noreferrer" data-demo={app.slug} className="mt-4 inline-block bg-cobalt px-4 py-2 text-sm font-semibold text-white hover:bg-cobalt-deep">
               {app.demo.kind === "live" ? "Open live app ↗" : "Try it ↗"}
             </a>
           )}

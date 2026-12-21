@@ -2,6 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { STATUSES, type ContactStatus } from "@/lib/contact.ts";
+import { VisitorsPanel } from "./visitors-panel";
 
 type Message = {
   id: string;
@@ -15,7 +16,7 @@ type Message = {
   createdAt: string;
 };
 type SortKey = "name" | "company" | "email" | "phone" | "status" | "createdAt";
-type Tab = "messages" | "settings";
+type Tab = "messages" | "visitors" | "settings";
 
 const COLUMNS: { key: SortKey; label: string }[] = [
   { key: "name", label: "Name" },
@@ -140,28 +141,30 @@ export function AdminDashboard() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-signal-ink">Admin</p>
-          <h1 className="display mt-2 text-4xl sm:text-5xl">Messages</h1>
+          <h1 className="display mt-2 text-4xl sm:text-5xl capitalize">{tab}</h1>
         </div>
         <button type="button" onClick={signOut} className="border-2 border-ink px-4 py-2 text-sm font-semibold transition hover:bg-ink hover:text-paper">
           Sign out
         </button>
       </div>
 
+      {tab === "messages" && (
       <dl className="mt-8 grid grid-cols-3 border-y-[3px] border-ink">
-        {[
-          { label: "New", n: counts.fresh, cls: "text-signal-ink" },
-          { label: "Active", n: counts.active, cls: "text-cobalt" },
-          { label: "Archived", n: counts.archived, cls: "text-gold-dark" },
-        ].map((s, i) => (
-          <div key={s.label} className={`py-4 ${i > 0 ? "border-l border-ink pl-4 sm:pl-6" : ""}`}>
-            <dt className="text-xs font-semibold uppercase tracking-wide">{s.label}</dt>
-            <dd className={`display text-3xl tabular-nums sm:text-4xl ${s.cls}`}>{messages ? s.n : "–"}</dd>
-          </div>
-        ))}
-      </dl>
+          {[
+            { label: "New", n: counts.fresh, cls: "text-signal-ink" },
+            { label: "Active", n: counts.active, cls: "text-cobalt" },
+            { label: "Archived", n: counts.archived, cls: "text-gold-dark" },
+          ].map((s, i) => (
+            <div key={s.label} className={`py-4 ${i > 0 ? "border-l border-ink pl-4 sm:pl-6" : ""}`}>
+              <dt className="text-xs font-semibold uppercase tracking-wide">{s.label}</dt>
+              <dd className={`display text-3xl tabular-nums sm:text-4xl ${s.cls}`}>{messages ? s.n : "–"}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
       <div className="mt-8 flex gap-1 border-b-2 border-ink" role="tablist">
-        {(["messages", "settings"] as Tab[]).map((t) => (
+        {(["messages", "visitors", "settings"] as Tab[]).map((t) => (
           <button
             key={t}
             type="button"
@@ -179,6 +182,8 @@ export function AdminDashboard() {
 
       {tab === "settings" ? (
         <SettingsPanel />
+      ) : tab === "visitors" ? (
+        <VisitorsPanel />
       ) : (
         <>
           <div className="mt-6 flex flex-wrap items-center gap-3">

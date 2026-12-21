@@ -23,6 +23,31 @@ CREATE TABLE IF NOT EXISTS admin_settings (
   notification_email text,
   updated_at         timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS page_views (
+  id        bigserial PRIMARY KEY,
+  at        timestamptz NOT NULL DEFAULT now(),
+  day       date NOT NULL,
+  visitor   text NOT NULL,
+  kind      text NOT NULL CHECK (kind IN ('view', 'demo')),
+  path      text NOT NULL,
+  target    text,
+  referrer  text,
+  ref       text,
+  country   text,
+  device    text
+);
+CREATE INDEX IF NOT EXISTS page_views_day ON page_views (day);
+CREATE INDEX IF NOT EXISTS page_views_ref ON page_views (ref) WHERE ref IS NOT NULL;
+CREATE TABLE IF NOT EXISTS visit_daily (
+  day          date PRIMARY KEY,
+  views        int NOT NULL,
+  visitors     int NOT NULL,
+  demo_clicks  int NOT NULL
+);
+CREATE TABLE IF NOT EXISTS visit_salts (
+  day   date PRIMARY KEY,
+  salt  bytea NOT NULL
+);
 CREATE TABLE IF NOT EXISTS admin_credentials (
   id            int PRIMARY KEY DEFAULT 1 CHECK (id = 1),
   username      text NOT NULL,
@@ -35,6 +60,11 @@ CREATE TABLE IF NOT EXISTS admin_credentials (
 type Cache = { pool?: Pool; ready?: Promise<void> };
 // Kept on globalThis so dev-mode reloads don't open a new pool each time.
 const cache = ((globalThis as unknown as { __showcaseDb?: Cache }).__showcaseDb ??= {});
+
+/** The shared pool, with the schema in place. */
+export async function pool(): Promise<Pool> {
+  return db();
+}
 
 async function db(): Promise<Pool> {
   const url = process.env.DATABASE_URL;
