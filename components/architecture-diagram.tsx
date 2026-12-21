@@ -62,7 +62,7 @@ export function ArchitectureDiagram({ slug, name, diagram, label = "View the arc
           <a href={src} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-cobalt underline underline-offset-4">
             Open full size ↗
           </a>
-          <h4 className="mt-6 font-bold">In words</h4>
+          <h4 className="mt-6 font-bold">Description</h4>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
             {diagram.steps.map((s) => <li key={s}>{s}</li>)}
           </ol>
