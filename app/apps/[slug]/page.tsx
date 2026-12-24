@@ -5,6 +5,7 @@ import { apps, getApp } from "@/content/apps";
 import { DataBadge, DemoBadge } from "@/components/badges";
 import { Flow } from "@/components/flow";
 import { GatewayReplay } from "@/components/gateway-replay";
+import { GatewayCase } from "@/components/gateway-case";
 import { GatewayTampering } from "@/components/gateway-tampering";
 import { MediaGallery } from "@/components/media-gallery";
 import { TechChips } from "@/components/tech-chips";
@@ -66,6 +67,8 @@ export default async function AppPage({ params }: Props) {
         </aside>
       </header>
 
+      {app.demo.kind === "replay" && <GatewayCase />}
+
       <section className="mt-12 border-2 border-ink bg-gold-light/60 p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="display text-2xl">My role</h2>
@@ -100,9 +103,13 @@ export default async function AppPage({ params }: Props) {
 
       <div className="mt-14 grid gap-10 lg:grid-cols-2">
         <section>
-          <h2 className="display mb-4 text-2xl">The problem</h2>
-          <p className="leading-relaxed">{app.problem}</p>
-          <h2 className="display mb-4 mt-10 text-2xl">Highlights</h2>
+          {app.demo.kind !== "replay" && (
+            <>
+              <h2 className="display mb-4 text-2xl">The problem</h2>
+              <p className="mb-10 leading-relaxed">{app.problem}</p>
+            </>
+          )}
+          <h2 className="display mb-4 text-2xl">Highlights</h2>
           <ul className="space-y-2">
             {app.highlights.map((h) => (
               <li key={h} className="flex gap-2"><span className="text-signal-ink">■</span>{h}</li>

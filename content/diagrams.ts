@@ -9,14 +9,15 @@ export const diagrams: Record<string, Diagram> = {
   "agent-clearance-gateway": {
     caption: "The prototype. The agent has no other way out: every request goes through the gateway, which records its decision before anything happens.",
     steps: [
-      "A person who did not build the agent grants its clearance: the data it may read, the actions it may take, its jobs, its limits and an end date.",
+      "A person who did not build the agent grants its clearance, once the agent has passed an exam: the data it may read, the actions it may take, its jobs, its limits and an end date.",
       "The agent works in a container with no network and no passwords. It can only send requests to the gateway.",
       "Each request goes through one of four doors: to an AI model, to a tool, to shared memory, or to a person as an answer.",
       "The gateway compares the request with the clearance, the policy, the job and the session label, which records the most sensitive data read so far.",
       "It allows the request, asks a person to approve that exact action, or refuses. The decision is recorded before anything happens.",
       "A person can stop a session or every agent. Repeated refusals suspend an agent until a named person restores it.",
       "A separate record keeper signs and copies the log as it grows. An auditor compares the two with a checker that shares no code with the gateway.",
-      "Still to come: vetting tests before a clearance, connections to real AI models, and someone independent to run the record keeper.",
+      "An auditor can also compare the gateway's log with the logs that the email, file, web and model systems keep.",
+      "Still to come: connections to real AI models and real tools, and someone independent to run the record keeper.",
     ],
   },
   ebroker: {

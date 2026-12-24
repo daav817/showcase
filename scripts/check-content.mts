@@ -8,6 +8,7 @@ import { profile, strengths } from "../content/profile.ts";
 import * as platform from "../content/platform.ts";
 import { diagrams } from "../content/diagrams.ts";
 import * as research from "../content/research.ts";
+import { gatewayCase } from "../content/gateway-case.ts";
 import replay from "../content/gateway-replay.json" with { type: "json" };
 import { stackNotes } from "../content/stack-notes.ts";
 
@@ -62,6 +63,7 @@ scan("[platform]", platform);
 scan("[stack-notes]", stackNotes);
 scan("[diagrams]", diagrams);
 scan("[research]", research);
+scan("[gateway case]", gatewayCase);
 // The replay is made-up data. Its addresses end in .example, which is reserved and can never be real.
 scan("[gateway replay]", JSON.parse(JSON.stringify(replay).replace(/[\w.+-]+@[\w.-]+\.example\b/gi, "made-up address")));
 // Every app has a diagram, and its picture was drawn from the current Mermaid source.

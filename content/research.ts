@@ -31,8 +31,9 @@ export const areas: ResearchArea[] = [
     today: [
       { text: "An approval gate holds the agents' outbound email until a broker signs off", href: "/apps/ebroker", label: "ebroker" },
       { text: "A working gateway gives one exact setup a clearance that ends on a set date, and enforces it outside the agent", href: "/apps/agent-clearance-gateway", label: "Agent Clearance Gateway" },
+      { text: "An agent must first pass an exam with planted secrets, run by someone who didn't build it", href: "/apps/agent-clearance-gateway#why", label: "Exam results" },
     ],
-    next: "Build the tests an agent must pass before a person grants its clearance.",
+    next: "Run the gateway's entrance exam on real AI models, and compare each agent with a simpler tool that does the same job.",
   },
   {
     title: "Agent testing and evaluation",
@@ -76,9 +77,9 @@ export const gateway = {
   finding:
     "Checking each call alone misses most leaks, because every step looks harmless. Remembering what the agent has already read stops them. It has a cost: once a customer file is open, that session can't search the web, even for something harmless.",
   evidence:
-    "An auditor shouldn't have to trust whoever runs the gateway. A separate record keeper signs and copies the log as it grows, and a small checker compares the two. I tried 12 ways to falsify the log or an audit, with the gateway's own key stolen. A log that only links its records caught 2. With the record keeper, all 12 were caught.",
+    "An auditor shouldn't have to trust whoever runs the gateway. A separate record keeper signs and copies the log as it grows, and a small checker compares the two. I tried 12 ways to falsify the log or an audit, with the gateway's own key stolen. A log that only links its records caught 2. With the record keeper, all 12 were caught. Then I took over the gateway itself and had it write false records in 9 ways. Comparing its log with the logs of the email, file, web and model systems caught all 9.",
   evidenceLimit:
-    "If the gateway and the record keeper worked together, they could still falsify it. Today both run on my computer, so the record keeper isn't independent yet. The records show that nothing was changed later, not that the gateway told the truth.",
+    "If the gateway and the record keeper worked together, they could still falsify the log. Today both run on my computer, so the record keeper isn't independent yet. A system that keeps no log of its own can't be compared.",
   scales: [
     { name: "What it may read", steps: ["Public", "Internal", "Confidential", "Restricted"] },
     { name: "What it may do", steps: ["Answer only", "Write drafts", "Act with approval", "Act within limits"] },
