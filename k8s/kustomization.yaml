@@ -13,4 +13,4 @@ resources:
   - sealed-secret-admin.yaml
 images:
   - name: ghcr.io/daav817/showcase
-    newTag: 0.1.0.39
+    newTag: 0.1.0.40
