@@ -75,13 +75,17 @@ export const gateway = {
   ],
   finding:
     "Checking each call alone misses most leaks, because every step looks harmless. Remembering what the agent has already read stops them. It has a cost: once a customer file is open, that session can't search the web, even for something harmless.",
+  evidence:
+    "An auditor shouldn't have to trust whoever runs the gateway. A separate record keeper signs and copies the log as it grows, and a small checker compares the two. I tried 12 ways to falsify the log or an audit, with the gateway's own key stolen. A log that only links its records caught 2. With the record keeper, all 12 were caught.",
+  evidenceLimit:
+    "If the gateway and the record keeper worked together, they could still falsify it. Today both run on my computer, so the record keeper isn't independent yet. The records show that nothing was changed later, not that the gateway told the truth.",
   scales: [
     { name: "What it may read", steps: ["Public", "Internal", "Confidential", "Restricted"] },
     { name: "What it may do", steps: ["Answer only", "Write drafts", "Act with approval", "Act within limits"] },
   ],
   next: [
-    "Records an outside auditor can check without trusting me",
     "Real AI models, closed and open, told to defeat it",
+    "Someone independent to run the record keeper",
     "Attacks written by someone else",
   ],
   limits:

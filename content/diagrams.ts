@@ -15,7 +15,8 @@ export const diagrams: Record<string, Diagram> = {
       "The gateway compares the request with the clearance, the policy, the job and the session label, which records the most sensitive data read so far.",
       "It allows the request, asks a person to approve that exact action, or refuses. The decision is recorded before anything happens.",
       "A person can stop a session or every agent. Repeated refusals suspend an agent until a named person restores it.",
-      "Still to come: vetting tests before a clearance, connections to real AI models, and records an outside auditor can check.",
+      "A separate record keeper signs and copies the log as it grows. An auditor compares the two with a checker that shares no code with the gateway.",
+      "Still to come: vetting tests before a clearance, connections to real AI models, and someone independent to run the record keeper.",
     ],
   },
   ebroker: {

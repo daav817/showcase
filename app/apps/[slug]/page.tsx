@@ -5,6 +5,7 @@ import { apps, getApp } from "@/content/apps";
 import { DataBadge, DemoBadge } from "@/components/badges";
 import { Flow } from "@/components/flow";
 import { GatewayReplay } from "@/components/gateway-replay";
+import { GatewayTampering } from "@/components/gateway-tampering";
 import { MediaGallery } from "@/components/media-gallery";
 import { TechChips } from "@/components/tech-chips";
 import { diagrams } from "@/content/diagrams";
@@ -79,10 +80,13 @@ export default async function AppPage({ params }: Props) {
       </section>
 
       {app.demo.kind === "replay" ? (
-        <section id="demo" className="mt-12 scroll-mt-24">
-          <h2 className="display mb-4 text-2xl">See it work</h2>
-          <GatewayReplay />
-        </section>
+        <>
+          <section id="demo" className="mt-12 scroll-mt-24">
+            <h2 className="display mb-4 text-2xl">See it work</h2>
+            <GatewayReplay />
+          </section>
+          <GatewayTampering />
+        </>
       ) : (
         <section className="mt-12"><MediaGallery app={app} /></section>
       )}

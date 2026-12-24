@@ -10,8 +10,9 @@ export const stackNotes: Record<string, Record<string, string>> = {
     "YAML policies": "The four ready-made policies are plain text files, so a company can read, compare and change its rules without touching code.",
     "Docker": "Each protected agent runs in its own container with no network, no extra permissions and a read-only disk. It can only talk to the gateway.",
     "SHA-256 hash chain": "Each log record includes the fingerprint of the one before it, so an edited, missing or reordered record is found when the log is checked.",
+    "Ed25519 signatures": "The gateway, the record keeper and each auditor sign with their own key, so none of them can speak for another. The record keeper's signature shows what it saw and when.",
     "HMAC commitments": "The log stores a salted fingerprint of each request instead of its content. It can later prove what was sent without holding customer data.",
-    "pytest": "Runs 70 tests that attack the gateway directly: forged approvals, simultaneous requests, malformed input, log tampering and more.",
+    "pytest": "Runs 132 tests that attack the gateway, its log and the record keeper: forged approvals, simultaneous requests, malformed input, log tampering, impostors and more.",
     "Scripted agents": "Agents that misbehave the same way every time, so a test measures the gateway and not an AI model's mood that day.",
   },
   ebroker: {

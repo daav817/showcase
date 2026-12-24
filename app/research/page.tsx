@@ -85,6 +85,11 @@ export default function ResearchPage() {
           </div>
           <p className="mt-4 max-w-3xl leading-relaxed">{gateway.finding}</p>
 
+          <h3 className="mt-8 text-lg font-bold">Can the records be trusted?</h3>
+          <p className="mt-2 max-w-3xl leading-relaxed">{gateway.evidence}</p>
+          <p className="mt-3 max-w-3xl leading-relaxed">{gateway.evidenceLimit}</p>
+          <p className="mt-3"><Link href={`${gateway.href}#evidence`} className="font-semibold text-cobalt underline underline-offset-4">See all 12 attempts</Link></p>
+
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             <div>
               <h3 className="text-lg font-bold">Two separate scales</h3>

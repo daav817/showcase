@@ -17,6 +17,8 @@ flowchart TB
   model["AI models"]:::ext
   tools["Files, notes, email, web"]:::app
   log[("Evidence log<br/>chained records")]:::data
+  keeper[("Record keeper<br/>own key, own copy")]:::person
+  auditor["Outside auditor"]:::person
   person --> rules
   agent -->|"every request"| doors
   doors --> decide
@@ -25,3 +27,5 @@ flowchart TB
   doors -->|"allowed prompts"| model
   doors -->|"allowed calls"| tools
   decide -->|"recorded first"| log
+  log -->|"signed and copied"| keeper
+  keeper -->|"checked against the log"| auditor
