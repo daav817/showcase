@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { apps, getApp } from "@/content/apps";
 import { DataBadge, DemoBadge } from "@/components/badges";
 import { Flow } from "@/components/flow";
+import { GatewayReplay } from "@/components/gateway-replay";
 import { MediaGallery } from "@/components/media-gallery";
 import { TechChips } from "@/components/tech-chips";
 import { diagrams } from "@/content/diagrams";
@@ -41,7 +42,10 @@ export default async function AppPage({ params }: Props) {
         <aside className="h-fit border-2 border-ink bg-card p-5">
           <div className="flex gap-2"><DemoBadge app={app} /><DataBadge app={app} /></div>
           <p className="mt-3 text-sm leading-relaxed text-graphite">{app.demo.note}</p>
-          {app.demo.kind !== "walkthrough" && app.demo.url && (
+          {app.demo.kind === "replay" && (
+            <a href={app.demo.url} data-demo={app.slug} className="mt-4 inline-block bg-cobalt px-4 py-2 text-sm font-semibold text-white hover:bg-cobalt-deep">Go to the demo ↓</a>
+          )}
+          {(app.demo.kind === "live" || app.demo.kind === "sandbox") && app.demo.url && (
             <a href={app.demo.url} target="_blank" rel="noopener noreferrer" data-demo={app.slug} className="mt-4 inline-block bg-cobalt px-4 py-2 text-sm font-semibold text-white hover:bg-cobalt-deep">
               {app.demo.kind === "live" ? "Open live app ↗" : "Try it ↗"}
             </a>
@@ -74,7 +78,14 @@ export default async function AppPage({ params }: Props) {
         </ul>
       </section>
 
-      <section className="mt-12"><MediaGallery app={app} /></section>
+      {app.demo.kind === "replay" ? (
+        <section id="demo" className="mt-12 scroll-mt-24">
+          <h2 className="display mb-4 text-2xl">See it work</h2>
+          <GatewayReplay />
+        </section>
+      ) : (
+        <section className="mt-12"><MediaGallery app={app} /></section>
+      )}
 
       {app.workflow && (
         <section className="mt-14">

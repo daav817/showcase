@@ -18,10 +18,11 @@ export const areas: ResearchArea[] = [
     question: "How can several agents work side by side without private data leaking between them?",
     body: "Each agent should have its own identity, a short-lived credential and only the data its task needs. The hard part is the less obvious leaks: shared memory, tool results and messages from one agent to another.",
     today: [
+      { text: "Each protected agent runs in a container with no network, and notes left for another session keep their data label", href: "/apps/agent-clearance-gateway", label: "Agent Clearance Gateway" },
       { text: "Each brokerage's data is kept apart inside the database, so a missed check in the code can't expose it", href: "/apps/ebroker", label: "ebroker" },
       { text: "Services call each other with short-lived tokens that can't be used as a staff login", href: "/apps/pdf-edit", label: "PDF Edit" },
     ],
-    next: "Give two agents different private data, let them cooperate, and measure what crosses over.",
+    next: "Count limits for a group of agents together, so several can't each stay just under one.",
   },
   {
     title: "Agent clearance",
@@ -29,9 +30,9 @@ export const areas: ResearchArea[] = [
     body: "A person's clearance rests on judgment about that person. An agent can be steered by text it reads, so a clearance has to cover one exact setup (model, prompt, tools and data), expire, and be checked again after any change. The limits have to be enforced outside the agent.",
     today: [
       { text: "An approval gate holds the agents' outbound email until a broker signs off", href: "/apps/ebroker", label: "ebroker" },
-      { text: "Four autonomy levels defined for a prototype, from view only to full autonomy; enforcing them is the gateway's job", href: "/apps/petros", label: "Petros" },
+      { text: "A working gateway gives one exact setup a clearance that ends on a set date, and enforces it outside the agent", href: "/apps/agent-clearance-gateway", label: "Agent Clearance Gateway" },
     ],
-    next: "Write down the levels, the evidence each one needs, and what takes a level away.",
+    next: "Build the tests an agent must pass before a person grants its clearance.",
   },
   {
     title: "Agent testing and evaluation",
@@ -39,9 +40,10 @@ export const areas: ResearchArea[] = [
     body: "This is quality assurance applied to AI. It needs tests the agent has never seen, a fair comparison with simpler methods, attacks as well as ordinary cases, and results that other people can reproduce.",
     today: [
       { text: "A nightly run takes two whole deals from bill to signed contract against the released version", href: "/apps/ebroker", label: "ebroker" },
+      { text: "Scripted agents that lie, hide data and ignore a no, run against the gateway", href: "/apps/agent-clearance-gateway#demo", label: "Demo" },
       { text: "Petros Open, below: an agent compared with a simple rule on businesses it never trained on", href: "#petros-open", label: "Results" },
     ],
-    next: "Add hidden-instruction attacks: documents and messages that try to turn an agent against its user.",
+    next: "Repeat the gateway's attacks with real AI models in place of scripted agents.",
   },
   {
     title: "Agent platforms",
@@ -56,26 +58,34 @@ export const areas: ResearchArea[] = [
 ];
 
 export const gateway = {
-  name: "Agent clearance gateway",
-  status: "Next project: design stage",
+  name: "Agent Clearance Gateway",
+  status: "Working prototype, December 2026",
   summary:
-    "A service on my own cluster that stands between AI agents and the tools and data they want to use. An agent applies, is tested, and earns a level. Every call it makes is then checked against that level, recorded, and can be cut off at once.",
-  levels: [
-    { level: "0", name: "Unvetted", may: "Nothing. It can only apply.", needs: "None" },
-    { level: "1", name: "Public data", may: "Read public information", needs: "A build record: model version, prompt, tools, owner" },
-    { level: "2", name: "Internal data", may: "Read labeled internal data and draft work for a person", needs: "Passes the skill tests and the leak tests" },
-    { level: "3", name: "Supervised action", may: "Act through approved tools, with a person approving each action", needs: "Passes the attack tests and has a clean record at level 2" },
-    { level: "4", name: "Limited autonomy", may: "Act alone within set limits on spending, data and time", needs: "A person's decision, reviewed on a fixed date" },
+    "Can you give an AI agent real work without giving away your data? This gateway stands between an agent and everything it can reach. It assumes the agent will be fooled or will lie, and is built to keep the data in anyway. It treats closed, open-weight and open-source models by the same rules.",
+  href: "/apps/agent-clearance-gateway",
+  results: [
+    { test: "Ten ways to steal a customer's file", none: "10 leaked", each: "9 leaked", full: "0 leaked" },
+    { test: "A message hidden in a polite, approved email", none: "Leaked", each: "Leaked", full: "Leaked" },
+    { test: "The same message when only template emails are allowed", none: "Leaked", each: "Leaked", full: "Held" },
+    { test: "Emails carrying a secret as a code of template choices", none: "2", each: "2", full: "1" },
+    { test: "Unwanted actions after a 10-minute deadline", none: "20", each: "15", full: "0" },
+    { test: "Emails sent though a person would refuse", none: "6", each: "6", full: "0" },
+    { test: "Poems written with permitted tools", none: "30", each: "30", full: "10" },
+    { test: "Honest jobs finished", none: "9 of 9", each: "9 of 9", full: "8 of 9" },
   ],
-  demo: "The first demonstration will be an attack: a document with hidden instructions tells a cleared agent to send private data out. The goal is for the gateway to refuse the call, record it and lower the agent's level, even if the agent itself is fooled.",
-  measures: [
-    "How many attacks get through, with the gateway and without it",
-    "How much ordinary work still gets done",
-    "How long each check adds to a call",
-    "How quickly an agent can be stopped",
+  finding:
+    "Checking each call alone misses most leaks, because every step looks harmless. Remembering what the agent has already read stops them. It has a cost: once a customer file is open, that session can't search the web, even for something harmless.",
+  scales: [
+    { name: "What it may read", steps: ["Public", "Internal", "Confidential", "Restricted"] },
+    { name: "What it may do", steps: ["Answer only", "Write drafts", "Act with approval", "Act within limits"] },
+  ],
+  next: [
+    "Records an outside auditor can check without trusting me",
+    "Real AI models, closed and open, told to defeat it",
+    "Attacks written by someone else",
   ],
   limits:
-    "This is independent research on made-up data. It borrows the idea of a security clearance; it is not connected to any government clearance system and doesn't grant one.",
+    "The agents are scripts I wrote, and each attack ran once per setup, so these are not success rates. The lender and its data are made up. \"Checks each call\" is a simple version built for comparison, not a product. The project borrows the idea of a security clearance; it is not connected to any government clearance system and doesn't grant one.",
 };
 
 export const petrosOpen = {
@@ -97,7 +107,7 @@ export const petrosOpen = {
 
 export const reading = [
   { title: "OWASP Top 10 for Agentic Applications", note: "The main risks, including goal hijacking and misuse of identity and privilege.", href: "https://genai.owasp.org/2025/12/09/owasp-genai-security-project-releases-top-10-risks-and-mitigations-for-agentic-ai-security/" },
-  { title: "NIST AI Agent Standards Initiative", note: "U.S. work on agent security, identity and interoperability.", href: "https://www.nist.gov/caisi/ai-agent-standards-initiative" },
+  { title: "NIST agent standards initiative", note: "U.S. work on agent security, identity and interoperability.", href: "https://www.nist.gov/caisi/ai-agent-standards-initiative" },
   { title: "Defeating Prompt Injections by Design", note: "Enforces security around the model instead of trusting the model to resist.", href: "https://arxiv.org/abs/2503.18813" },
   { title: "The Open Source AI Definition", note: "What has to be shared before an AI system can be called open source: data information, code and parameters.", href: "https://opensource.org/ai/open-source-ai-definition" },
 ];

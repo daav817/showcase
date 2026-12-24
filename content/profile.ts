@@ -33,7 +33,7 @@ export const strengths: { title: string; body: string; evidence: string[] }[] = 
   {
     title: "AI engineering",
     body: "At SAIC I managed releases of AI/ML products and built internal Python API tools to manage the models. Here: LLM agents that do real work behind human approval gates, document extraction with a review queue, and a reinforcement-learning agent trained in a simulator.",
-    evidence: ["ebroker", "petros"],
+    evidence: ["agent-clearance-gateway", "ebroker", "petros"],
   },
   {
     title: "Technical leadership",

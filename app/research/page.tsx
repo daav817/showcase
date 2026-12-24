@@ -7,7 +7,7 @@ import { accent } from "@/lib/accents";
 
 export const metadata: Metadata = {
   title: "Research",
-  description: "How to give AI agents real work safely: isolated workspaces, clearance, testing and platforms, and a planned agent clearance gateway.",
+  description: "How to give AI agents real work safely: isolated workspaces, clearance, testing and platforms, and first results from an agent clearance gateway.",
 };
 
 const percent = (n: number) => `${(n * 100).toFixed(1)}%`;
@@ -55,38 +55,50 @@ export default function ResearchPage() {
           <p className="text-sm font-semibold uppercase tracking-wide text-signal-ink">{gateway.status}</p>
           <h2 className="display mt-2 text-3xl sm:text-4xl">{gateway.name}</h2>
           <p className="mb-4 mt-4 max-w-3xl leading-relaxed">{gateway.summary}</p>
-          <ArchitectureDiagram slug="agent-clearance-gateway" name={gateway.name} diagram={diagrams["agent-clearance-gateway"]} label="View the planned design" />
+          <p className="mb-5">
+            <Link href={`${gateway.href}#demo`} data-demo="agent-clearance-gateway" className="inline-block bg-cobalt px-5 py-2.5 font-semibold text-white hover:bg-cobalt-deep">Step through the demo →</Link>
+          </p>
+          <ArchitectureDiagram slug="agent-clearance-gateway" name={gateway.name} diagram={diagrams["agent-clearance-gateway"]} label="View how it works" />
 
-          <h3 className="mt-4 text-lg font-bold">Draft clearance levels</h3>
-          <div className="mt-3 overflow-x-auto" tabIndex={0} role="group" aria-label="Clearance levels, scrolls sideways on small screens">
-            <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+          <h3 className="mt-4 text-lg font-bold">First results</h3>
+          <div className="mt-3 overflow-x-auto" tabIndex={0} role="group" aria-label="Gateway results, scrolls sideways on small screens">
+            <table className="w-full min-w-[38rem] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b-2 border-ink">
-                  <th scope="col" className="py-2 pr-4">Level</th>
-                  <th scope="col" className="py-2 pr-4">The agent may</th>
-                  <th scope="col" className="py-2">What it takes</th>
+                  <th scope="col" className="py-2 pr-4">Test</th>
+                  <th scope="col" className="py-2 pr-4">No gateway</th>
+                  <th scope="col" className="py-2 pr-4">Checks each call</th>
+                  <th scope="col" className="py-2">Full gateway</th>
                 </tr>
               </thead>
               <tbody>
-                {gateway.levels.map((l) => (
-                  <tr key={l.level} className="border-b border-ink/20 align-top">
-                    <th scope="row" className="whitespace-nowrap py-3 pr-4 font-semibold"><span className="display mr-2 text-lg text-signal-ink">{l.level}</span>{l.name}</th>
-                    <td className="py-3 pr-4">{l.may}</td>
-                    <td className="py-3">{l.needs}</td>
+                {gateway.results.map((r) => (
+                  <tr key={r.test} className="border-b border-ink/20 align-top tabular-nums">
+                    <th scope="row" className="py-3 pr-4 font-semibold">{r.test}</th>
+                    <td className="py-3 pr-4">{r.none}</td>
+                    <td className="py-3 pr-4">{r.each}</td>
+                    <td className="py-3 font-bold">{r.full}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <p className="mt-4 max-w-3xl leading-relaxed">{gateway.finding}</p>
 
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             <div>
-              <h3 className="text-lg font-bold">First demonstration</h3>
-              <p className="mt-2 text-sm leading-relaxed">{gateway.demo}</p>
+              <h3 className="text-lg font-bold">Two separate scales</h3>
+              <p className="mt-2 text-sm leading-relaxed">An agent that reads secrets and only takes notes is a different risk from one that reads public prices and spends money.</p>
+              {gateway.scales.map((s) => (
+                <div key={s.name} className="mt-4">
+                  <h4 className="text-sm font-bold">{s.name}</h4>
+                  <ol className="mt-1.5 list-decimal space-y-1 pl-5 text-sm">{s.steps.map((x) => <li key={x}>{x}</li>)}</ol>
+                </div>
+              ))}
             </div>
             <div>
-              <h3 className="text-lg font-bold">What I will measure</h3>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">{gateway.measures.map((m) => <li key={m}>{m}</li>)}</ul>
+              <h3 className="text-lg font-bold">What comes next</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">{gateway.next.map((m) => <li key={m}>{m}</li>)}</ul>
             </div>
           </div>
           <p className="mt-8 border-t border-ink/20 pt-4 text-sm text-graphite">{gateway.limits}</p>

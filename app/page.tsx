@@ -111,7 +111,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 px-6 py-14 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="display text-3xl">Research: Agent accountability</h2>
-            <p className="mt-2 max-w-2xl text-graphite">Isolated workspaces, testing, an openly built agent, and my next project: a clearance gateway for AI agents.</p>
+            <p className="mt-2 max-w-2xl text-graphite">Isolated workspaces, testing, an openly built agent, and first results from a gateway that keeps data in when an AI agent goes wrong.</p>
           </div>
           <Link href="/research" className="shrink-0 bg-ink px-5 py-3 font-bold text-paper transition hover:bg-signal-ink">
             See the research →

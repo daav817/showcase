@@ -1,11 +1,11 @@
 import type { ShowcaseApp } from "@/content/apps";
 
-const demoLabel = { live: "Live", sandbox: "Try it", walkthrough: "Walkthrough" } as const;
+const demoLabel = { live: "Live", sandbox: "Try it", replay: "Interactive replay", walkthrough: "Walkthrough" } as const;
 
 export function DemoBadge({ app }: { app: ShowcaseApp }) {
   const k = app.demo.kind;
   const cls =
-    k === "live" ? "bg-green-ink text-white" : k === "sandbox" ? "bg-cobalt text-white" : "border border-ink text-ink";
+    k === "live" ? "bg-green-ink text-white" : k === "sandbox" || k === "replay" ? "bg-cobalt text-white" : "border border-ink text-ink";
   return <span className={`px-2 py-0.5 text-xs font-semibold uppercase tracking-wide ${cls}`}>{demoLabel[k]}</span>;
 }
 

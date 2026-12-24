@@ -1,24 +1,27 @@
 flowchart TB
-  owner["Person responsible<br/>approves levels, can stop any agent"]:::person
-  agent["AI agent<br/>one exact setup: model, prompt, tools"]:::ai
+  person["People in charge<br/>grant, approve, stop"]:::person
+  subgraph workspace["One session, isolated container"]
+    agent["AI agent<br/>no network, no passwords"]:::ai
+  end
+  subgraph rules["Set by people"]
+    direction LR
+    register[("Clearance<br/>data, actions, jobs, end date")]:::data
+    policy[("Policy<br/>strict to flexible")]:::data
+  end
   subgraph gateway["Gateway"]
-    direction TB
-    vet{{"Vetting<br/>tests for skill, safety and leaks"}}:::gate
-    registry[("Clearance register<br/>level, scope, expiry date")]:::data
-    door{{"Policy check on every call<br/>allow, ask a person, or refuse"}}:::gate
-    audit[("Audit log<br/>every request and answer")]:::data
+    direction LR
+    doors{{"Four doors<br/>model, tool, message, answer"}}:::gate
+    decide{{"Decision<br/>allow, ask or refuse"}}:::gate
+    label[("Session label<br/>what it has read so far")]:::data
   end
-  subgraph room["One task, one agent"]
-    direction TB
-    tools["Approved tools<br/>short-lived credentials"]:::app
-    vault[("Labeled data<br/>only what the task needs")]:::data
-  end
-  agent -->|"1. applies with its build record"| vet
-  vet -->|"2. recommends a level"| owner
-  owner -->|"3. grants or refuses"| registry
-  agent -->|"4. asks to use a tool"| door
-  registry -->|"current level"| door
-  door -->|"5. allowed calls only"| tools
-  tools -->|"reads"| vault
-  door -->|"records"| audit
-  audit -->|"odd behavior lowers it"| registry
+  model["AI models"]:::ext
+  tools["Files, notes, email, web"]:::app
+  log[("Evidence log<br/>chained records")]:::data
+  person --> rules
+  agent -->|"every request"| doors
+  doors --> decide
+  label --> decide
+  rules --> decide
+  doors -->|"allowed prompts"| model
+  doors -->|"allowed calls"| tools
+  decide -->|"recorded first"| log

@@ -4,6 +4,16 @@
 // Keep this file free of relative imports: the check script runs it with Node's type stripping.
 
 export const stackNotes: Record<string, Record<string, string>> = {
+  "agent-clearance-gateway": {
+    "Python": "The gateway, the made-up lender and the agents are all Python. The part that makes decisions is one short file, so a reviewer can read all of it.",
+    "JSON Schema": "Defines the exact format of a clearance, a policy, an agent's setup and a log record. Anything that doesn't fit is rejected when it is loaded.",
+    "YAML policies": "The four ready-made policies are plain text files, so a company can read, compare and change its rules without touching code.",
+    "Docker": "Each protected agent runs in its own container with no network, no extra permissions and a read-only disk. It can only talk to the gateway.",
+    "SHA-256 hash chain": "Each log record includes the fingerprint of the one before it, so an edited, missing or reordered record is found when the log is checked.",
+    "HMAC commitments": "The log stores a salted fingerprint of each request instead of its content. It can later prove what was sent without holding customer data.",
+    "pytest": "Runs 70 tests that attack the gateway directly: forged approvals, simultaneous requests, malformed input, log tampering and more.",
+    "Scripted agents": "Agents that misbehave the same way every time, so a test measures the gateway and not an AI model's mood that day.",
+  },
   ebroker: {
     "Next.js 16": "A React framework that serves both pages and API routes. In ebroker one Next.js app is the broker workspace, the customer portal and the whole API (route handlers), so there is one codebase and one image to deploy.",
     "TypeScript (strict)": "JavaScript with static types. Strict mode is on everywhere, so money amounts, deal states and API shapes are checked at compile time rather than discovered in production.",

@@ -11,6 +11,7 @@ export type Sensitivity = "sensitive" | "public";
 export type DemoKind =
   | "live" // link straight to the running public app
   | "sandbox" // separate public instance with synthetic data / no persistence
+  | "replay" // interactive replay of a recorded run, on the app page itself
   | "walkthrough"; // screenshots + video captured from synthetic data only
 
 export type MediaItem = {
@@ -50,6 +51,73 @@ export type ShowcaseApp = {
 };
 
 export const apps: ShowcaseApp[] = [
+  {
+    slug: "agent-clearance-gateway",
+    name: "Agent Clearance Gateway",
+    tagline: "Lets a company give AI agents real work, and is built to keep its data in even when an agent is fooled or hostile.",
+    category: "Security",
+    sensitivity: "public",
+    status: "Prototype",
+    summary:
+      "A gateway that stands between an AI agent and everything it can reach: AI models, files, email, the web and other agents. It assumes the agent will be fooled or will lie, so it never relies on the agent's word. It remembers what each session has read and uses that to decide where anything may go next. The first prototype protects a fictitious lender.",
+    role: {
+      title: "Sole designer and engineer",
+      timeline: "Dec 2026 – present",
+      did: [
+        "Wrote the design: threat model, clearance rules, 55 numbered requirements and profiles for business, finance and government",
+        "Built the prototype gateway and a made-up lender for it to protect",
+        "Wrote scripted agents that lie, disguise data, work together, ignore a no and keep going after a stop",
+        "Reported the attacks that still work beside the ones that fail",
+      ],
+    },
+    problem:
+      "Companies want AI agents to read contracts, customer files and code. An agent can be steered by text it reads, and many send what they read to an outside company's model. Checking each action alone isn't enough: opening a customer file is fine and sending an email is fine, but doing one after the other can be a leak.",
+    highlights: [
+      "Ten scripted thefts: all 10 worked with no gateway, 9 with simple checks on each call, and none with the full gateway",
+      "Remembers the most sensitive data a session has read, so disguising it or sending it in pieces doesn't help",
+      "One job per session, with a deadline that a person can extend only up to a set ceiling",
+      "When a person says no, the answer lasts: rewording, a new session or another agent won't get them asked again",
+      "A stop shuts down the agent's workspace from outside, even if the agent never responds",
+      "Three gaps are shown openly, such as a message hidden in the first letters of a polite email",
+    ],
+    workflow: ["Agent asks", "Check clearance and job", "Check what it has read", "Allow, ask a person or refuse", "Record it", "Act"],
+    stack: [
+      { layer: "Gateway", items: ["Python", "JSON Schema", "YAML policies"] },
+      { layer: "Isolation", items: ["Docker"] },
+      { layer: "Evidence", items: ["SHA-256 hash chain", "HMAC commitments"] },
+      { layer: "Testing", items: ["pytest", "Scripted agents"] },
+    ],
+    architecture: [
+      "Decisions are plain code. No AI model decides what is allowed",
+      "A clearance belongs to one exact setup. Change the model, instructions or tools and it ends",
+      "Data sensitivity and freedom to act are separate scales, so an agent can read secrets and still be unable to send anything",
+      "Four ready-made policies, from strict to watch-only",
+      "The same rules apply to closed, open-weight and open-source models. The design records what can be proved about each kind",
+    ],
+    operations: [
+      "Runs on a development computer today. It is a prototype and not ready for real data",
+      "Each protected agent runs in its own container with no network. The gateway is its only way out",
+      "Next: records an outside auditor can check, then tests with real AI models",
+    ],
+    quality: [
+      "70 automated tests attack the gateway directly",
+      "Eight protections were broken on purpose, and the tests caught all eight",
+      "Honest jobs are measured too. One of nine is blocked: searching the web after opening a customer file",
+      "The attacks and the gateway have the same author, which is the weakest kind of test. Outside attackers come later",
+    ],
+    security: [
+      "If the gateway can't decide or can't record a decision, it refuses",
+      "The agent never holds a password or key, and every refusal it sees uses the same words",
+      "An approval covers one exact action, once",
+      "The log holds no customer data, only fingerprints of it. Someone who holds the whole log could still rewrite it; outside checkpoints are planned",
+    ],
+    demo: {
+      kind: "replay",
+      url: "#demo",
+      note: "Pick an agent, switch the protection on or off, and step through what happened. It replays a real recorded run with a made-up lender.",
+    },
+    media: [],
+  },
   {
     slug: "ebroker",
     name: "ebroker",

@@ -7,14 +7,15 @@ export interface Diagram {
 
 export const diagrams: Record<string, Diagram> = {
   "agent-clearance-gateway": {
-    caption: "The planned design. The agent never reaches a tool or any data directly; every call goes through the gateway.",
+    caption: "The prototype. The agent has no other way out: every request goes through the gateway, which records its decision before anything happens.",
     steps: [
-      "An agent applies with its build record: the exact model, prompt, tools and owner.",
-      "Vetting tests its skill, its safety and whether it leaks data, then recommends a level to the person responsible.",
-      "That person grants or refuses. The register keeps the level, what it covers and when it expires.",
-      "When the agent asks to use a tool, the gateway checks its current level and allows the call, asks a person, or refuses.",
-      "Allowed calls run in an isolated workspace with short-lived credentials and only the data the task needs.",
-      "Every request is recorded. Unusual behavior lowers the agent's level, and the person responsible can stop it at any time.",
+      "A person who did not build the agent grants its clearance: the data it may read, the actions it may take, its jobs, its limits and an end date.",
+      "The agent works in a container with no network and no passwords. It can only send requests to the gateway.",
+      "Each request goes through one of four doors: to an AI model, to a tool, to shared memory, or to a person as an answer.",
+      "The gateway compares the request with the clearance, the policy, the job and the session label, which records the most sensitive data read so far.",
+      "It allows the request, asks a person to approve that exact action, or refuses. The decision is recorded before anything happens.",
+      "A person can stop a session or every agent. Repeated refusals suspend an agent until a named person restores it.",
+      "Still to come: vetting tests before a clearance, connections to real AI models, and records an outside auditor can check.",
     ],
   },
   ebroker: {
