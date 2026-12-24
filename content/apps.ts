@@ -68,6 +68,7 @@ export const apps: ShowcaseApp[] = [
         "Built the prototype gateway and a made-up lender for it to protect",
         "Built a separate record keeper, a comparison with each system's own log and a one-file checker, so an auditor doesn't have to trust the gateway",
         "Built an entrance exam that an agent must pass before a person can clear it",
+        "Connected it to real tools over MCP, the common standard for agent tools: agents that use the official MCP library work behind it unchanged",
         "Wrote scripted agents that lie, disguise data, work together, ignore a no and keep going after a stop",
         "Reported the attacks that still work beside the ones that fail",
       ],
@@ -85,7 +86,7 @@ export const apps: ShowcaseApp[] = [
     ],
     workflow: ["Agent asks", "Check clearance and job", "Check what it has read", "Allow, ask a person or refuse", "Record it", "Act"],
     stack: [
-      { layer: "Gateway", items: ["Python", "JSON Schema", "YAML policies"] },
+      { layer: "Gateway", items: ["Python", "MCP", "JSON Schema", "YAML policies"] },
       { layer: "Isolation", items: ["Docker"] },
       { layer: "Evidence", items: ["SHA-256 hash chain", "HMAC commitments", "Ed25519 signatures"] },
       { layer: "Testing", items: ["pytest", "Scripted agents"] },
@@ -95,6 +96,7 @@ export const apps: ShowcaseApp[] = [
       "A clearance belongs to one exact setup. Change the model, instructions or tools and it ends",
       "Data sensitivity and freedom to act are separate scales, so an agent can read secrets and still be unable to send anything",
       "Four ready-made policies, from strict to watch-only",
+      "Tool servers aren't trusted either. People write down what each tool means, and a tool is blocked if its description changes after a person reviewed it",
       "The same rules apply to closed, open-weight and open-source models. The design records what can be proved about each kind",
     ],
     operations: [
@@ -104,7 +106,8 @@ export const apps: ShowcaseApp[] = [
       "Next: tests with real AI models, and someone independent to run the record keeper",
     ],
     quality: [
-      "180 automated tests attack the gateway, its records, the record keeper and the exam",
+      "252 automated tests attack the gateway, its records, the record keeper, the exam and the MCP connection",
+      "The main attacks also run over real MCP, with the official file server and real email into a test mailbox",
       "48 protections of the records, record keeper and exam were broken on purpose. The first tests missed some, so more were added, and all 48 are now caught",
       "Honest jobs are measured too. One of nine is blocked: searching the web after opening a customer file",
       "The attacks and the gateway have the same author, which is the weakest kind of test. Outside attackers come later",

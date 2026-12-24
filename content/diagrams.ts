@@ -17,7 +17,7 @@ export const diagrams: Record<string, Diagram> = {
       "A person can stop a session or every agent. Repeated refusals suspend an agent until a named person restores it.",
       "A separate record keeper signs and copies the log as it grows. An auditor compares the two with a checker that shares no code with the gateway.",
       "An auditor can also compare the gateway's log with the logs that the email, file, web and model systems keep.",
-      "Still to come: connections to real AI models and real tools, and someone independent to run the record keeper.",
+      "Tools can be connected over MCP. Still to come: real AI models, and someone independent to run the record keeper.",
     ],
   },
   ebroker: {
