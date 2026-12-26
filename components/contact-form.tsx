@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { LIMITS } from "@/lib/contact.ts";
+import { LIMITS, TOPICS, isTopic } from "@/lib/contact.ts";
 
 type State = "idle" | "sending" | "sent" | "error";
 
@@ -14,6 +14,12 @@ export function ContactForm() {
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState("");
   const [startedAt, setStartedAt] = useState(0);
+  const [topic, setTopic] = useState("");
+  // Links such as /contact?topic=advisory choose the subject in advance.
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("topic");
+    if (isTopic(t)) setTopic(t);
+  }, []);
   useEffect(() => setStartedAt(Date.now()), [state]);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -28,7 +34,7 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: f.get("name"), company: f.get("company"), phone: f.get("phone"), email: f.get("email"),
-          message: f.get("message"), website: f.get("website"), startedAt,
+          message: f.get("message"), website: f.get("website"), topic: topic || null, startedAt,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -56,6 +62,13 @@ export function ContactForm() {
 
   return (
     <form onSubmit={submit} className="space-y-5" noValidate={false}>
+      <div>
+        <label htmlFor="topic" className={label}>What is this about?</label>
+        <select id="topic" name="topic" value={topic} onChange={(e) => setTopic(e.target.value)} className={input}>
+          <option value="">Choose one (optional)</option>
+          {Object.entries(TOPICS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+      </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={label}>Name{req}</label>

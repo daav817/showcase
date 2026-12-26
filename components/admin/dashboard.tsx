@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
-import { STATUSES, type ContactStatus } from "@/lib/contact.ts";
+import { STATUSES, TOPICS, type ContactStatus, type ContactTopic } from "@/lib/contact.ts";
 import { VisitorsPanel } from "./visitors-panel";
 
 type Message = {
@@ -11,6 +11,7 @@ type Message = {
   phone: string | null;
   email: string;
   message: string;
+  topic: ContactTopic | null;
   status: ContactStatus;
   archived: boolean;
   createdAt: string;
@@ -51,8 +52,8 @@ function csvCell(v: string) {
 }
 
 function downloadCsv(rows: Message[]) {
-  const head = ["Name", "Company", "Email", "Phone", "Status", "Archived", "Received", "Message"];
-  const body = rows.map((m) => [m.name, m.company ?? "", m.email, m.phone ?? "", m.status, m.archived ? "yes" : "no", m.createdAt, m.message]);
+  const head = ["Name", "Company", "Email", "Phone", "Status", "Archived", "Received", "About", "Message"];
+  const body = rows.map((m) => [m.name, m.company ?? "", m.email, m.phone ?? "", m.status, m.archived ? "yes" : "no", m.createdAt, m.topic ? TOPICS[m.topic] : "", m.message]);
   // Guard against spreadsheet formulas in visitor-supplied text.
   const safe = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
   const csv = [head, ...body].map((r) => r.map((c) => csvCell(safe(c))).join(",")).join("\n");
@@ -256,6 +257,7 @@ export function AdminDashboard() {
                       {open === m.id && (
                         <tr className="border-t border-ink/15 bg-paper">
                           <td colSpan={COLUMNS.length} className="px-3 py-4">
+                            {m.topic && <p className="mb-2 text-sm font-semibold">About: {TOPICS[m.topic]}</p>}
                             <p className="whitespace-pre-wrap break-words text-base font-normal leading-relaxed">{m.message}</p>
                             <div className="mt-4 flex flex-wrap items-center gap-2">
                               <a

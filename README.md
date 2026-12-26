@@ -14,7 +14,9 @@ npm run build
 
 ## Add or edit an app
 
-Everything lives in `content/apps.ts`. Screens and videos go in `public/media/<slug>/` and are
+The plain-language summaries are in `content/case-studies.ts` and the Advisory page in `content/advisory.ts`.
+
+Technical detail lives in `content/apps.ts`. Screens and videos go in `public/media/<slug>/` and are
 listed in the app's `media` array. For apps marked `sensitive`, each item must be captured from
 synthetic data and marked `synthetic: true`; otherwise the build fails.
 

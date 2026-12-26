@@ -17,7 +17,8 @@ export default function PlatformPage() {
       <p className="mt-6 max-w-3xl text-lg leading-relaxed">
         I built and run a bare-metal Kubernetes cluster that hosts every app on this site, this site included. It is run like
         production: everything is declared in git, nothing is exposed to the internet directly, every image is scanned, data is
-        backed up nightly and restores are tested.
+        backed up nightly and restores are tested. It runs on my own hardware, and the same tools work in a company's cloud account
+        or data center.
       </p>
 
       <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6 border-y-[3px] border-ink py-5">

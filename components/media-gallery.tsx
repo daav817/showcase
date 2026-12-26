@@ -1,7 +1,7 @@
 import type { ShowcaseApp } from "@/content/apps";
 
-export function MediaGallery({ app }: { app: ShowcaseApp }) {
-  if (app.media.length === 0) {
+export function MediaGallery({ app, media = app.media }: { app: ShowcaseApp; media?: ShowcaseApp["media"] }) {
+  if (media.length === 0) {
     return (
       <div className="grid aspect-[16/9] place-items-center border-2 border-dashed border-ink/40 bg-card text-center text-sm text-graphite">
         <div>
@@ -15,7 +15,7 @@ export function MediaGallery({ app }: { app: ShowcaseApp }) {
   }
   return (
     <div className="grid items-start gap-6 md:grid-cols-2">
-      {app.media.map((m) => (
+      {media.map((m) => (
         <figure key={m.src} className="border-2 border-ink bg-card">
           {m.kind === "video" ? (
             <video src={m.src} controls preload="metadata" className="w-full" aria-label={m.alt} />

@@ -4,13 +4,15 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { apps } from "../content/apps.ts";
-import { profile, strengths } from "../content/profile.ts";
+import { career, profile, stats, strengths } from "../content/profile.ts";
 import * as platform from "../content/platform.ts";
 import { diagrams } from "../content/diagrams.ts";
 import * as research from "../content/research.ts";
 import { gatewayCase } from "../content/gateway-case.ts";
 import replay from "../content/gateway-replay.json" with { type: "json" };
 import { stackNotes } from "../content/stack-notes.ts";
+import { caseStudies, featured } from "../content/case-studies.ts";
+import { advisory, principles } from "../content/advisory.ts";
 
 // Production hosts of sensitive apps: never linked from the showcase.
 const SENSITIVE_HOSTS = ["ebroker.energiapower.llc", "crm.energiapower.llc", "investco.energiapower.llc"];
@@ -59,6 +61,9 @@ const scan = (where: string, value: unknown) => {
 };
 scan("[profile]", { ...profile, email: "" });
 scan("[strengths]", strengths);
+scan("[career and stats]", { career, stats });
+scan("[case studies]", caseStudies);
+scan("[advisory]", { advisory, principles });
 scan("[platform]", platform);
 scan("[stack-notes]", stackNotes);
 scan("[diagrams]", diagrams);
@@ -66,6 +71,13 @@ scan("[research]", research);
 scan("[gateway case]", gatewayCase);
 // The replay is made-up data. Its addresses end in .example, which is reserved and can never be real.
 scan("[gateway replay]", JSON.parse(JSON.stringify(replay).replace(/[\w.+-]+@[\w.-]+\.example\b/gi, "made-up address")));
+// Every app has a plain-language summary, and its chosen screenshots exist.
+for (const app of apps) {
+  const study = caseStudies[app.slug];
+  if (!study) { errors.push(`[${app.slug}] needs a summary in content/case-studies.ts`); continue; }
+  for (const src of study.proof) if (!app.media.some((m) => m.src === src)) errors.push(`[${app.slug}] summary shows ${src}, which is not one of its media items`);
+}
+for (const slug of [...Object.keys(caseStudies), ...featured]) if (!slugs.has(slug)) errors.push(`[case studies] unknown app ${slug}`);
 // Every app has a diagram, and its picture was drawn from the current Mermaid source.
 for (const slug of slugs) {
   const source = join("diagrams", `${slug}.mmd`), picture = join("public", "diagrams", `${slug}.svg`);

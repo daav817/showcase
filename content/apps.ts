@@ -149,7 +149,7 @@ export const apps: ShowcaseApp[] = [
       ],
     },
     problem:
-      "Brokerage work is a long chain of emails, spreadsheets and PDFs. Every hand-off is a chance to lose a deal or misquote a rate. ebroker turns that chain into one audited, state-machine-driven workflow, and a person approves every outgoing message.",
+      "Brokerage work runs through emails, spreadsheets and PDFs. Each time information is copied from one to another, a rate can be misquoted or a deal can be lost.",
     highlights: [
       "AI reads utility bills and supplier quote sheets, and splits multi-bill PDF packets",
       "Outbound approval gate: no email to a customer or supplier is sent without broker sign-off",
@@ -161,8 +161,8 @@ export const apps: ShowcaseApp[] = [
     workflow: [
       "Bill upload",
       "AI extraction",
-      "RFP to suppliers",
-      "Quote normalization",
+      "Request pricing",
+      "Quotes in one format",
       "Comparison",
       "Customer decision",
       "Contract check",
@@ -578,7 +578,7 @@ export const apps: ShowcaseApp[] = [
   {
     slug: "virus-scan",
     name: "Virus Scan",
-    tagline: "A self-hosted antivirus platform for a Kubernetes home lab.",
+    tagline: "An antivirus platform for Windows PCs and network storage.",
     category: "Security",
     sensitivity: "public",
     status: "Production",

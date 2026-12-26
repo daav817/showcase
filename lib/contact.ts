@@ -4,9 +4,12 @@ export const LIMITS = { name: 100, company: 120, phone: 40, email: 254, message:
 /** A real person takes longer than this to fill in the form; bots usually post at once. */
 export const MIN_FILL_MS = 3000;
 export const STATUSES = ["new", "read", "replied"] as const;
+/** What the message is about. The keys are stored; the labels are shown on the form and in the admin. */
+export const TOPICS = { job: "A job or role", advisory: "Using AI in my company", project: "A project on this site", other: "Something else" } as const;
+export type ContactTopic = keyof typeof TOPICS;
 export type ContactStatus = (typeof STATUSES)[number];
 
-export type ContactInput = { name: string; company: string | null; phone: string | null; email: string; message: string };
+export type ContactInput = { name: string; company: string | null; phone: string | null; email: string; message: string; topic: ContactTopic | null };
 export type Validation = { ok: true; value: ContactInput } | { ok: false; error: string } | { ok: "spam" };
 
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/;
@@ -42,7 +45,11 @@ export function validateContact(body: unknown, now = Date.now()): Validation {
   if (email.length > LIMITS.email || !EMAIL_RE.test(email)) return { ok: false, error: "Please enter a valid email address." };
   if (message.length > LIMITS.message) return { ok: false, error: `Message must be ${LIMITS.message} characters or fewer.` };
 
-  return { ok: true, value: { name, company, phone, email, message } };
+  return { ok: true, value: { name, company, phone, email, message, topic: isTopic(b.topic) ? b.topic : null } };
+}
+
+export function isTopic(v: unknown): v is ContactTopic {
+  return typeof v === "string" && Object.hasOwn(TOPICS, v);
 }
 
 export function isStatus(v: unknown): v is ContactStatus {

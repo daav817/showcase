@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { apps, getApp } from "@/content/apps";
+import { caseStudies } from "@/content/case-studies";
 import { DataBadge, DemoBadge } from "@/components/badges";
 import { Flow } from "@/components/flow";
 import { GatewayReplay } from "@/components/gateway-replay";
 import { GatewayCase } from "@/components/gateway-case";
 import { GatewayTampering } from "@/components/gateway-tampering";
 import { MediaGallery } from "@/components/media-gallery";
+import { TechnicalDetails } from "@/components/technical-details";
 import { TechChips } from "@/components/tech-chips";
 import { diagrams } from "@/content/diagrams";
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
@@ -23,12 +25,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const app = getApp((await params).slug);
-  return app ? { title: app.name, description: app.tagline } : {};
+  return app ? { title: app.name, description: caseStudies[app.slug].headline } : {};
 }
 
 export default async function AppPage({ params }: Props) {
   const app = getApp((await params).slug);
   if (!app) notFound();
+  const study = caseStudies[app.slug];
+  const isReplay = app.demo.kind === "replay";
+  const proof = study.proof.map((src) => app.media.find((m) => m.src === src)!);
+  const moreMedia = app.media.filter((m) => !study.proof.includes(m.src));
 
   return (
     <article className="mx-auto max-w-6xl px-6 py-14">
@@ -38,13 +44,16 @@ export default async function AppPage({ params }: Props) {
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-signal-ink">{app.category} · {app.status}</p>
           <h1 className="display mt-3 text-5xl sm:text-6xl">{app.name}</h1>
-          <p className="mt-4 text-xl font-medium">{app.tagline}</p>
-          <p className="mt-6 leading-relaxed text-graphite">{app.summary}</p>
+          <p className="mt-4 text-xl font-medium">{study.headline}</p>
+          <p className="mt-4 text-sm text-graphite">{app.role.title} · {app.role.timeline}</p>
+          <p className="mt-4 text-sm">
+            For engineers: <a href="#technical" className="font-semibold text-cobalt underline underline-offset-4">go to the technical detail ↓</a>
+          </p>
         </div>
         <aside className="h-fit border-2 border-ink bg-card p-5">
           <div className="flex gap-2"><DemoBadge app={app} /><DataBadge app={app} /></div>
           <p className="mt-3 text-sm leading-relaxed text-graphite">{app.demo.note}</p>
-          {app.demo.kind === "replay" && (
+          {isReplay && (
             <a href={app.demo.url} data-demo={app.slug} className="mt-4 inline-block bg-cobalt px-4 py-2 text-sm font-semibold text-white hover:bg-cobalt-deep">Go to the demo ↓</a>
           )}
           {(app.demo.kind === "live" || app.demo.kind === "sandbox") && app.demo.url && (
@@ -67,23 +76,9 @@ export default async function AppPage({ params }: Props) {
         </aside>
       </header>
 
-      {app.demo.kind === "replay" && <GatewayCase />}
-
-      <section className="mt-12 border-2 border-ink bg-gold-light/60 p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="display text-2xl">My role</h2>
-          <p className="text-sm font-semibold">{app.role.timeline}</p>
-        </div>
-        <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-gold-dark">{app.role.title}</p>
-        <ul className="mt-4 space-y-2">
-          {app.role.did.map((d) => (
-            <li key={d} className="flex gap-2"><span className="text-gold-dark">■</span>{d}</li>
-          ))}
-        </ul>
-      </section>
-
-      {app.demo.kind === "replay" ? (
+      {isReplay ? (
         <>
+          <GatewayCase />
           <section id="demo" className="mt-12 scroll-mt-24">
             <h2 className="display mb-4 text-2xl">See it work</h2>
             <GatewayReplay />
@@ -91,7 +86,39 @@ export default async function AppPage({ params }: Props) {
           <GatewayTampering />
         </>
       ) : (
-        <section className="mt-12"><MediaGallery app={app} /></section>
+        <>
+          <div className="mt-12 grid gap-10 lg:grid-cols-2">
+            <section>
+              <h2 className="display text-2xl">The problem</h2>
+              <p className="mt-3 leading-relaxed">{app.problem}</p>
+            </section>
+            <section>
+              <h2 className="display text-2xl">What it does</h2>
+              <p className="mt-3 leading-relaxed">{study.what}</p>
+              {study.result && (
+                <p className="mt-4 border-l-4 border-gold bg-gold-light/40 p-4 leading-relaxed">
+                  <strong className="font-semibold">{study.result.text}</strong> <span className="text-sm">{study.result.basis}</span>
+                </p>
+              )}
+            </section>
+          </div>
+          <section className="mt-12">
+            <h2 className="display text-2xl">How it&apos;s controlled</h2>
+            <dl className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+              {study.controls.map((c) => (
+                <div key={c.title} className="border-l-4 border-cobalt pl-4">
+                  <dt className="font-bold">{c.title}</dt>
+                  <dd className="mt-1 leading-relaxed">{c.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section className="mt-12">
+            <h2 className="display text-2xl">How it&apos;s tested</h2>
+            <p className="mt-3 max-w-3xl leading-relaxed">{study.testing}</p>
+          </section>
+          <section className="mt-12"><MediaGallery app={app} media={proof} /></section>
+        </>
       )}
 
       {app.workflow && (
@@ -101,15 +128,18 @@ export default async function AppPage({ params }: Props) {
         </section>
       )}
 
-      <div className="mt-14 grid gap-10 lg:grid-cols-2">
+      <TechnicalDetails name={app.name}>
+        <p className="max-w-3xl leading-relaxed">{app.summary}</p>
+        <section className="mt-10">
+          <h3 className="display text-2xl">What I did</h3>
+          <ul className="mt-4 space-y-2">
+            {app.role.did.map((d) => <li key={d} className="flex gap-2"><span className="text-gold-dark">■</span>{d}</li>)}
+          </ul>
+        </section>
+
+        <div className="mt-12 grid gap-10 lg:grid-cols-2">
         <section>
-          {app.demo.kind !== "replay" && (
-            <>
-              <h2 className="display mb-4 text-2xl">The problem</h2>
-              <p className="mb-10 leading-relaxed">{app.problem}</p>
-            </>
-          )}
-          <h2 className="display mb-4 text-2xl">Highlights</h2>
+          <h3 className="display mb-4 text-2xl">Highlights</h3>
           <ul className="space-y-2">
             {app.highlights.map((h) => (
               <li key={h} className="flex gap-2"><span className="text-signal-ink">■</span>{h}</li>
@@ -117,7 +147,7 @@ export default async function AppPage({ params }: Props) {
           </ul>
         </section>
         <section>
-          <h2 className="display text-2xl">Stack</h2>
+          <h3 className="display text-2xl">Stack</h3>
           <p className="mb-4 mt-1 text-xs font-semibold uppercase tracking-wide text-graphite">Click a technology to see how it is used here</p>
           <dl className="space-y-3">
             {app.stack.map((s) => (
@@ -133,7 +163,7 @@ export default async function AppPage({ params }: Props) {
               </div>
             ))}
           </dl>
-          <h2 className="display mb-2 mt-10 text-2xl">Architecture</h2>
+          <h3 className="display mb-2 mt-10 text-2xl">Architecture</h3>
           <ArchitectureDiagram slug={app.slug} name={app.name} diagram={diagrams[app.slug]} />
           <ul className="space-y-2">
             {app.architecture.map((e) => (
@@ -153,7 +183,7 @@ export default async function AppPage({ params }: Props) {
             <div className={`h-2 ${b.a.bar}`} aria-hidden />
             <div className="p-6">
             <p className={`text-xs font-bold uppercase tracking-widest ${b.a.text}`}>{b.tag}</p>
-            <h2 className="mt-1 text-lg font-bold">{b.title}</h2>
+            <h3 className="mt-1 text-lg font-bold">{b.title}</h3>
             <ul className="mt-4 space-y-2.5">
               {b.items.map((i) => (
                 <li key={i} className="flex gap-2 text-sm leading-relaxed"><span className={b.a.text}>■</span>{i}</li>
@@ -163,6 +193,13 @@ export default async function AppPage({ params }: Props) {
           </div>
         ))}
       </section>
+      {!isReplay && moreMedia.length > 0 && (
+        <section className="mt-12">
+          <h3 className="display mb-4 text-2xl">More screens</h3>
+          <MediaGallery app={app} media={moreMedia} />
+        </section>
+      )}
+      </TechnicalDetails>
     </article>
   );
 }

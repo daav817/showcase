@@ -22,7 +22,8 @@ export const facts: { n: string; label: string }[] = [
   { n: "3", label: "nodes, bare metal" },
   { n: "0", label: "inbound ports open" },
   { n: "14", label: "nightly backups kept per volume" },
-  { n: "1", label: "pipeline for every app" },
+  { n: "25+", label: "services deployed from Git" },
+  { n: "160+", label: "versioned releases" },
 ];
 
 // Each tool has a short note on the part it plays in its pillar, shown when its chip is clicked.

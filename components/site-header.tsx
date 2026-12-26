@@ -10,11 +10,11 @@ export function SiteHeader() {
           <span className="inline-block h-3 w-3 bg-signal" aria-hidden />
           {profile.name}
         </HomeLink>
-        <nav className="flex gap-4 whitespace-nowrap text-sm font-medium sm:gap-7">
+        <nav className="flex gap-3.5 whitespace-nowrap text-sm font-medium sm:gap-7">
           <Link href="/#apps" className="hover:text-signal-ink">Work</Link>
           <Link href="/platform" className="hover:text-signal-ink">Platform</Link>
           <Link href="/research" className="hover:text-signal-ink">Research</Link>
-          {profile.linkedin && <a href={profile.linkedin} target="_blank" className="hidden hover:text-linkedin sm:inline" rel="me noopener noreferrer">LinkedIn ↗</a>}
+          <Link href="/advisory" className="hover:text-signal-ink">Advisory</Link>
           <Link href="/contact" className="border-b-2 border-signal hover:text-signal-ink">Contact</Link>
         </nav>
       </div>

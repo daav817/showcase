@@ -1,7 +1,7 @@
 // Postgres for contact messages and admin settings. The schema is created on first use;
 // every query is parameterized.
 import { Pool } from "pg";
-import type { ContactInput, ContactStatus } from "../contact.ts";
+import type { ContactInput, ContactStatus, ContactTopic } from "../contact.ts";
 
 export class DbNotConfigured extends Error {}
 
@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   archived    boolean NOT NULL DEFAULT false,
   created_at  timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS topic text;
 CREATE INDEX IF NOT EXISTS contact_messages_created_at ON contact_messages (created_at DESC);
 CREATE TABLE IF NOT EXISTS admin_settings (
   id                 int PRIMARY KEY DEFAULT 1 CHECK (id = 1),
@@ -84,17 +85,17 @@ async function db(): Promise<Pool> {
 
 export type ContactMessage = ContactInput & { id: string; status: ContactStatus; archived: boolean; createdAt: string };
 
-const COLS = "id, name, company, phone, email, message, status, archived, created_at";
-type Row = { id: string; name: string; company: string | null; phone: string | null; email: string; message: string; status: ContactStatus; archived: boolean; created_at: Date };
+const COLS = "id, name, company, phone, email, message, topic, status, archived, created_at";
+type Row = { id: string; name: string; company: string | null; phone: string | null; email: string; message: string; topic: ContactTopic | null; status: ContactStatus; archived: boolean; created_at: Date };
 const toMessage = (r: Row): ContactMessage => ({
-  id: r.id, name: r.name, company: r.company, phone: r.phone, email: r.email, message: r.message,
+  id: r.id, name: r.name, company: r.company, phone: r.phone, email: r.email, message: r.message, topic: r.topic,
   status: r.status, archived: r.archived, createdAt: r.created_at.toISOString(),
 });
 
 export async function insertMessage(m: ContactInput): Promise<ContactMessage> {
   const { rows } = await (await db()).query<Row>(
-    `INSERT INTO contact_messages (name, company, phone, email, message) VALUES ($1, $2, $3, $4, $5) RETURNING ${COLS}`,
-    [m.name, m.company, m.phone, m.email, m.message],
+    `INSERT INTO contact_messages (name, company, phone, email, message, topic) VALUES ($1, $2, $3, $4, $5, $6) RETURNING ${COLS}`,
+    [m.name, m.company, m.phone, m.email, m.message, m.topic],
   );
   return toMessage(rows[0]);
 }

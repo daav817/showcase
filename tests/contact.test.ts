@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LIMITS, MIN_FILL_MS, escapeHtml, isStatus, validateContact } from "../lib/contact.ts";
+import { LIMITS, MIN_FILL_MS, TOPICS, escapeHtml, isStatus, validateContact } from "../lib/contact.ts";
 
 const now = 1_800_000_000_000;
 const good = { name: "Sam Rivera", company: "Example Co", phone: "(555) 010-1234", email: "sam@example.com", message: "Hello there", website: "", startedAt: now - 10_000 };
@@ -14,6 +14,17 @@ test("accepts a normal message and trims it", () => {
 test("optional fields become null", () => {
   const r = validateContact({ ...good, company: "  ", phone: undefined }, now);
   assert.ok(r.ok === true && r.value.company === null && r.value.phone === null);
+});
+
+test("keeps a known topic and drops anything else", () => {
+  for (const topic of Object.keys(TOPICS)) {
+    const r = validateContact({ ...good, topic }, now);
+    assert.ok(r.ok === true && r.value.topic === topic);
+  }
+  for (const topic of [undefined, "", "toString", "<b>", 3]) {
+    const r = validateContact({ ...good, topic }, now);
+    assert.ok(r.ok === true && r.value.topic === null);
+  }
 });
 
 test("requires name, email and message", () => {

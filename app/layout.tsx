@@ -10,8 +10,8 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: `${profile.name} · ${profile.roles.join(", ")}`, template: `%s · ${profile.name}` },
-  description: `${profile.name}: production software, AI agents and platform engineering, shown through apps built for an energy brokerage.`,
+  title: { default: `${profile.name} · Secure, accountable AI`, template: `%s · ${profile.name}` },
+  description: `${profile.headline}. See the projects, how they are tested and how they keep data private.`,
   metadataBase: new URL("https://showcase.energiapower.llc"),
   openGraph: { type: "profile", images: [{ url: profile.photo, width: 400, height: 400, alt: profile.name }] },
   robots: { index: true, follow: true },

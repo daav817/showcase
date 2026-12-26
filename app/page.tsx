@@ -1,133 +1,157 @@
-import { apps } from "@/content/apps";
-import { profile, stats, strengths, strengthsIntro } from "@/content/profile";
-import { AppCard } from "@/components/app-card";
-import { ContactLinks } from "@/components/contact-links";
-import { accent } from "@/lib/accents";
 import Link from "next/link";
+import { apps } from "@/content/apps";
+import { principles } from "@/content/advisory";
+import { caseStudies, featured, statusMeaning } from "@/content/case-studies";
+import { career, profile, stats, strengths } from "@/content/profile";
+import { AppCard } from "@/components/app-card";
+import { FeaturedCard } from "@/components/featured-card";
+import { accent } from "@/lib/accents";
 
 const evidenceLink = (slug: string) =>
   slug === "platform"
     ? { href: "/platform", label: "Platform" }
     : { href: `/apps/${slug}`, label: apps.find((a) => a.slug === slug)?.name ?? slug };
 
-const [first, ...rest] = profile.name.split(" ");
+const featuredApps = featured.map((slug) => apps.find((a) => a.slug === slug)!);
+const otherApps = apps.filter((a) => !featured.includes(a.slug));
 
 export default function Home() {
   return (
     <>
-      <section className="mx-auto flex max-w-6xl flex-col-reverse gap-8 px-6 pb-12 pt-10 sm:gap-12 sm:pb-14 sm:pt-16 md:flex-row md:items-start md:justify-between">
+      <section className="mx-auto flex max-w-6xl flex-col-reverse gap-8 px-6 pb-10 pt-10 sm:gap-12 sm:pt-14 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
-          <h1 className="display gold-name text-5xl leading-[0.95] sm:text-6xl lg:text-[5.25rem]">
-            <span className="gold-line">{first}</span>
-            <span className="gold-line">{rest.join(" ")}</span>
-          </h1>
-          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold uppercase tracking-[0.08em]">
+          <p className="display gold-name gold-small text-[2.1rem] leading-none sm:text-5xl"><span className="gold-line">{profile.title}</span></p>
+          <h1 className="display mt-8 max-w-3xl text-3xl leading-[1.08] sm:text-4xl lg:text-5xl">{profile.headline}</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl">{profile.intro}</p>
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold">
             {profile.roles.map((r, i) => (
               <li key={r} className="flex items-center gap-2 whitespace-nowrap">
-                <span className={`inline-block h-2 w-2 ${accent(i).bar}`} aria-hidden />
-                <span className={i === profile.roles.length - 1 ? "text-signal-ink" : undefined}>{r}</span>
+                <span className={`inline-block h-2 w-2 ${accent(i).bar}`} aria-hidden />{r}
               </li>
             ))}
           </ul>
-          <div className="mt-7 max-w-2xl text-lg leading-relaxed sm:text-xl">
-            <p>{profile.intro}</p>
-            <details className="group mt-3">
-              <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-base font-semibold text-cobalt underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
-                <span className="group-open:hidden">Read more</span>
-                <span className="hidden group-open:inline">Show less</span>
-                <span className="transition group-open:rotate-180" aria-hidden>↓</span>
-              </summary>
-              <div className="mt-3 space-y-3">
-                {profile.introMore.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
-                <p>
-                  <Link href="/contact" className="font-semibold text-cobalt underline underline-offset-4">Send me a message →</Link>
-                </p>
-              </div>
-            </details>
-          </div>
-          <div className="mt-8"><ContactLinks /></div>
         </div>
-        <div className="backlight shrink-0 self-start md:mt-6">
+        <div className="backlight shrink-0 self-start md:mt-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={profile.photo}
             alt={`Portrait of ${profile.name}`}
             width={400}
             height={400}
-            className="block h-36 w-36 border-[3px] border-ink object-cover sm:h-56 sm:w-56 md:h-80 md:w-80"
+            className="block h-32 w-32 border-[3px] border-ink object-cover sm:h-48 sm:w-48 md:h-64 md:w-64"
           />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6">
-        <dl className="grid border-y-[3px] border-ink sm:grid-cols-3">
+      <nav aria-label="Where to start" className="mx-auto grid max-w-6xl gap-5 px-6 pb-12 sm:grid-cols-2">
+        {profile.paths.map((p, i) => (
+          <Link key={p.href} href={p.href} className="group flex flex-col border-2 border-ink bg-card p-5 transition hover:shadow-[6px_6px_0_0_#111]">
+            <span className="text-lg font-bold">{p.title}</span>
+            <span className="mt-1 flex-1 leading-relaxed text-graphite">{p.body}</span>
+            <span className={`mt-3 font-semibold underline underline-offset-4 ${accent(i).text}`}>{p.label} →</span>
+          </Link>
+        ))}
+      </nav>
+
+      <section aria-label="In numbers" className="mx-auto max-w-6xl px-6">
+        <dl className="grid border-y-[3px] border-ink sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((s, i) => (
-            <div key={s.label} className={`flex items-baseline gap-4 py-3 sm:block sm:py-5 ${i > 0 ? "border-t border-ink" : ""} ${i % 3 === 0 ? "sm:border-l-0 sm:pl-0" : "sm:border-l sm:pl-6"} ${i < 3 ? "sm:border-t-0" : "sm:border-t"}`}>
-              <dt className="sr-only">{s.label}</dt>
-              <dd className={`display w-36 shrink-0 text-3xl tabular-nums sm:w-auto sm:text-6xl ${accent(i).text}`}>{s.n}</dd>
-              <dd className="text-xs font-semibold uppercase tracking-wide sm:mt-1 sm:text-sm">{s.label}</dd>
+            <div key={s.label} className={`flex flex-col-reverse justify-end py-4 sm:py-5 ${i > 0 ? "border-t border-ink" : ""} ${i === 1 ? "sm:border-t-0" : ""} ${i % 2 ? "sm:border-l sm:pl-6" : "sm:pr-6"} lg:border-t-0 ${i === 2 ? "lg:border-l lg:pl-6" : ""}`}>
+              <dt className="mt-1 text-sm font-medium leading-snug lg:pr-4">{s.label}</dt>
+              <dd className={`display text-4xl tabular-nums ${accent(i).text}`}>{s.n}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <h2 className="display text-4xl">Skills and experience</h2>
-        <p className="mb-8 mt-3 max-w-3xl text-graphite">{strengthsIntro}</p>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {strengths.map((s, i) => (
-            <div key={s.title} className="flex flex-col border-2 border-ink bg-card">
-              <div className={`h-2 ${accent(i).bar}`} aria-hidden />
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-lg font-bold">{s.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-graphite">{s.body}</p>
-                <p className="mt-4 text-xs">
-                  <span className="font-semibold uppercase tracking-wide">See: </span>
-                  {s.evidence.map(evidenceLink).map((e, j) => (
-                    <span key={e.href}>
-                      {j > 0 && ", "}
-                      <Link href={e.href} className={`font-semibold underline-offset-2 hover:underline ${accent(i).text}`}>{e.label}</Link>
-                    </span>
-                  ))}
-                </p>
+      <section id="apps" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-16 pt-16">
+        <h2 className="display text-4xl">Work</h2>
+        <p className="mb-8 mt-3 max-w-3xl leading-relaxed text-graphite">
+          I designed, built and run these projects myself. They are my own and Energia Power&apos;s, not client work. Start with these three.
+        </p>
+        <div className="space-y-6">
+          {featuredApps.map((a, i) => <FeaturedCard key={a.slug} app={a} study={caseStudies[a.slug]} index={i} />)}
+        </div>
+        <h3 className="mb-5 mt-12 text-2xl font-bold">Other projects</h3>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {otherApps.map((a, i) => <AppCard key={a.slug} app={a} summary={caseStudies[a.slug].headline} index={i} />)}
+        </div>
+        <ul className="mt-8 space-y-1 text-sm text-graphite">
+          {Object.entries(statusMeaning).map(([k, v]) => <li key={k}><strong className="font-semibold text-ink">{k}:</strong> {v}</li>)}
+          <li><strong className="font-semibold text-ink">Synthetic data:</strong> shown with made-up records, because the real app holds business or financial data</li>
+        </ul>
+      </section>
+
+      <section id="accountability" className="scroll-mt-20 border-t-[3px] border-ink bg-card">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <h2 className="display text-4xl">How I keep AI accountable</h2>
+          <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {principles.map((p, i) => (
+              <div key={p.title} className="flex gap-4">
+                <span className={`mt-1 w-1.5 shrink-0 ${accent(i).bar}`} aria-hidden />
+                <div>
+                  <h3 className="text-lg font-bold">{p.title}</h3>
+                  <p className="mt-1 leading-relaxed">{p.body}</p>
+                  <p className="mt-2 text-sm text-graphite">
+                    {p.proof}: <Link href={p.href} className="font-semibold text-cobalt underline underline-offset-4">{p.label}</Link>
+                  </p>
+                </div>
               </div>
+            ))}
+          </div>
+          <div className="mt-10 border-t border-ink/20 pt-8">
+            <p className="text-sm">
+              More detail: <Link href="/research" className="font-semibold text-cobalt underline underline-offset-4">research on AI agent safety</Link> and{" "}
+              <Link href="/platform" className="font-semibold text-cobalt underline underline-offset-4">the platform these apps run on</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="background" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16">
+        <h2 className="display text-4xl">Background</h2>
+        <ol className="mt-8 border-t-[3px] border-ink">
+          {career.map((c) => (
+            <li key={c.where} className="grid gap-x-8 gap-y-1 border-b border-ink/30 py-4 sm:grid-cols-[9rem_14rem_1fr]">
+              <span className="text-sm font-semibold tabular-nums text-graphite sm:pt-0.5">{c.when}</span>
+              <span className="font-bold">{c.where}</span>
+              <span className="leading-relaxed">{c.what}</span>
+            </li>
+          ))}
+        </ol>
+        <h3 className="mb-5 mt-12 text-2xl font-bold">Skills</h3>
+        <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+          {strengths.map((s, i) => (
+            <div key={s.title}>
+              <h4 className="font-bold">{s.title}</h4>
+              <p className="mt-1 leading-relaxed text-graphite">{s.body}</p>
+              <p className="mt-2 text-sm">
+                <span className="font-semibold">See: </span>
+                {s.evidence.map(evidenceLink).map((e, j) => (
+                  <span key={e.href}>
+                    {j > 0 && ", "}
+                    <Link href={e.href} className={`font-semibold underline underline-offset-2 ${accent(i).text}`}>{e.label}</Link>
+                  </span>
+                ))}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="apps" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-20">
-        <h2 className="display mb-8 text-4xl">Work</h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {apps.map((a, i) => <AppCard key={a.slug} app={a} index={i} />)}
-        </div>
-        <p className="mt-8 text-sm text-graphite">
-          Apps marked <span className="bg-gold-light px-1.5 font-semibold text-gold-dark">Synthetic data</span> handle real business or
-          financial records. They are shown only through fictional, seeded data and never connect to production systems.
-        </p>
-      </section>
-
-      <section className="border-t-[3px] border-ink bg-card">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 px-6 py-14 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="display text-3xl">Research: Agent accountability</h2>
-            <p className="mt-2 max-w-2xl text-graphite">Isolated workspaces, testing, an openly built agent, and first results from a gateway that keeps data in when an AI agent goes wrong.</p>
-          </div>
-          <Link href="/research" className="shrink-0 bg-ink px-5 py-3 font-bold text-paper transition hover:bg-signal-ink">
-            See the research →
-          </Link>
-        </div>
-      </section>
-
       <section className="border-t-[3px] border-ink bg-mist">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 px-6 py-14 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 px-6 py-12 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="display text-3xl">Infrastructure</h2>
-            <p className="mt-2 text-graphite">k3s, Argo CD, Cloudflare Tunnel, SSO, replicated storage and monitoring.</p>
+            <h2 className="display text-3xl">Talk to me</h2>
+            <p className="mt-2 max-w-2xl">
+              Write to me about a job or a project. If your company wants help using AI safely,{" "}
+              <Link href="/advisory" className="font-semibold text-cobalt-deep underline underline-offset-4">see how we could work together</Link>.
+            </p>
           </div>
-          <Link href="/platform" className="bg-ink px-5 py-3 font-bold text-paper transition hover:bg-signal">
-            See the platform →
-          </Link>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link href="/contact" className="bg-ink px-5 py-3 font-semibold text-paper transition hover:bg-signal-ink">Send a message</Link>
+            <a href={profile.linkedin} target="_blank" rel="me noopener noreferrer" className="border-2 border-ink px-5 py-2.5 font-semibold transition hover:bg-ink hover:text-paper">LinkedIn ↗</a>
+          </div>
         </div>
       </section>
     </>

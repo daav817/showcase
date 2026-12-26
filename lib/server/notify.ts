@@ -1,6 +1,6 @@
 // Emails the admin when a message arrives, through Resend's HTTP API. Optional: without
 // RESEND_API_KEY or a notification address in Settings, messages are only stored.
-import { escapeHtml } from "../contact.ts";
+import { TOPICS, escapeHtml } from "../contact.ts";
 import type { ContactMessage } from "./db.ts";
 
 export async function notifyNewMessage(m: ContactMessage, to: string | null): Promise<void> {
@@ -10,7 +10,7 @@ export async function notifyNewMessage(m: ContactMessage, to: string | null): Pr
   const row = (k: string, v: string | null) => `<tr><td style="padding:2px 12px 2px 0;color:#555">${k}</td><td>${escapeHtml(v ?? "—")}</td></tr>`;
   const html =
     `<p>New message from the showcase contact form:</p><table>` +
-    row("Name", m.name) + row("Company", m.company) + row("Email", m.email) + row("Phone", m.phone) +
+    row("About", m.topic && TOPICS[m.topic]) + row("Name", m.name) + row("Company", m.company) + row("Email", m.email) + row("Phone", m.phone) +
     `</table><p style="white-space:pre-wrap">${escapeHtml(m.message)}</p>`;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",

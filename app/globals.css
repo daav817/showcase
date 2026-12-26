@@ -87,6 +87,9 @@ body {
   .gold-line, .gold-name { animation: none; }
 }
 
+/* On the home page the name is smaller, so its outline is thinner. */
+.gold-small .gold-line { -webkit-text-stroke-width: 1px; }
+
 /* Golden light behind the portrait, like a backlight, matching the name. */
 .backlight { position: relative; isolation: isolate; }
 .backlight::before {

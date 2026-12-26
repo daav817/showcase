@@ -4,58 +4,58 @@
 
 export const profile = {
   name: "David Gregory",
-  roles: ["Senior software engineer", "AI engineer", "Release & platform engineering", "Technical leader", "QA automation & security"],
-  // Home page intro in David's words, with career facts from his résumés. `intro` is always shown;
-  // `introMore` opens with "Read more".
+  title: "David Gregory, Ph.D.",
+  roles: ["Software engineering", "QA automation", "AI engineering", "Platform and release management"],
+  headline: "Software systems engineering dedicated to secure, accountable AI",
   intro:
-    "Hello! I'm a software engineer with more than 20 years in development, QA automation and release management, most recently as a Senior Principal Software Engineer and Product Release Manager at SAIC. Today I design, build and run production-level software end to end with the assistance of AI agents from Claude Code, Antigravity, and Cursor.",
-  introMore: [
-    "Over the years I have been exposed to all stages of the SDLC: product design, architecture, coding, quality, data, infrastructure, release management, and AI model management. At SAIC I managed releases of AI/ML products on a modernized federal data platform and worked on their AWS and Kubernetes infrastructure. Before that, at Ontario Systems, I was a senior software engineer on healthcare products, then manager of learning services, then lead QA engineer, where I built the automated regression framework and moved the teams from manual testing to CI/CD. Along the way I taught programming and databases at Stark State College and earned a Ph.D. at Kent State focused on quantitative research and statistics.",
-    "Every app on this site has a purpose and is operated by me. Some of them were created to assist my beautiful wife as she runs another business (i.e., Energia Power LLC, an Ohio commercial energy brokerage), whereas others were developed to just make life easier in some way.",
-    "My goal is to ethically and responsibly engage AI and build useful tools to make life easier in some way...and to have some fun in the process. I love being creative and thus far, I have only scratched the surface.",
-    "Please reach out to me as I would love to connect with other entrepreneurs/engineers/tekkies who love to create, solve problems while having fun and helping others.",
+    "I build and test AI software for business, from the first design to daily operation. I've worked in software, QA and release management for more than 20 years, most recently at SAIC.",
+  // The two readers this site is for. Same evidence, different starting point.
+  paths: [
+    { title: "If you're hiring", body: "See what I've built, how it's tested and what isn't finished.", href: "#apps", label: "See the work" },
+    { title: "If your company wants to use AI", body: "See how I keep data private and people in charge, and how we could work together.", href: "/advisory", label: "Working with me" },
   ],
   photo: "/images/david-gregory-headshot.webp", // 800x800 headshot, metadata stripped
   linkedin: "https://www.linkedin.com/in/david-gregory/",
-  email: "daav817@yahoo.com", // the one address allowed on the site; the content check rejects any other
+  email: "david@energiapower.llc", // the one address allowed on the site; the content check rejects any other
   company: { name: "Energia Power LLC", url: "https://www.energiapower.llc" },
 };
 
-// What I bring: the career behind each strength, then where the apps on this site show it.
-export const strengthsIntro =
-  "The apps on this site are recent examples. Each strength below goes back through my career, and the links show where to see it here.";
+// Career history, from the résumé. Newest first.
+export const career: { when: string; where: string; what: string }[] = [
+  { when: "2022 – present", where: "Energia Power LLC", what: "Founder of this Ohio commercial energy brokerage. I provide oversight and build and run its software." },
+  { when: "2021 – 2025", where: "SAIC", what: "Senior Principal Software Engineer, and Product Release Manager from 2024. I managed releases of AI/ML products for federal customers, including a modernized data platform, and built services on AWS and Kubernetes." },
+  { when: "2013 – 2021", where: "Ontario Systems", what: "Senior software engineer on healthcare products, then manager of learning services, then lead QA engineer. I built the automated test framework and helped teams move from manual testing to CI/CD. I was also QA manager there from 2002 to 2007." },
+  { when: "2013", where: "Kent State University", what: "Ph.D. in Educational Administration, with a focus on quantitative research and statistics. I have also taught programming and databases at Stark State College." },
+];
+
+// Skills, with links to where each one shows on this site.
 export const strengths: { title: string; body: string; evidence: string[] }[] = [
   {
     title: "Software engineering",
-    body: "More than 20 years of building software: C#/.NET and SQL Server applications early on, healthcare products at Ontario Systems, and AWS microservices, REST APIs and SQL Server/PostgreSQL tuning at SAIC. The apps here show how I build today: typed, tested systems with row-level security, explicit state machines, idempotent jobs and audit logs.",
+    body: "I started with C#/.NET and SQL Server, and later built AWS services and REST APIs at SAIC. Today I work mostly in TypeScript, Python and PostgreSQL.",
     evidence: ["ebroker", "energia-app", "pdf-edit"],
   },
   {
+    title: "QA automation",
+    body: "I have led QA teams and built a Selenium test framework and integration tests that run in Jenkins and Bamboo. The projects here have more than 1,500 automated tests.",
+    evidence: ["ebroker", "sign", "investco"],
+  },
+  {
     title: "AI engineering",
-    body: "At SAIC I managed releases of AI/ML products and built internal Python API tools to manage the models. Here: LLM agents that do real work behind human approval gates, document extraction with a review queue, and a reinforcement-learning agent trained in a simulator.",
+    body: "I build AI that reads documents and drafts work for a person to approve. I also test how AI agents can go wrong and how to stop them.",
     evidence: ["agent-clearance-gateway", "ebroker", "petros"],
   },
   {
-    title: "Technical leadership",
-    body: "Product release manager at SAIC, working with developers, product owners and IT leadership on release plans, defects and federal compliance. Lead QA engineer and manager of learning services at Ontario Systems. Founder of Energia Power and board chairman of a charter school. Here I own every app from product decisions to the platform it runs on.",
-    evidence: ["platform", "virus-scan", "investco"],
-  },
-  {
-    title: "QA automation & security",
-    body: "QA has run through my whole career: QA manager at Ontario Systems in the 2000s, later lead QA engineer, where I built a Selenium and Cucumber regression framework and moved the teams to CI/CD, then integration-test pipelines in Jenkins and Bamboo at SAIC. Here: over 1,500 automated tests, nightly end-to-end runs, image scanning, default-deny networking and single sign-on with MFA.",
-    evidence: ["ebroker", "virus-scan", "platform"],
+    title: "Platform and releases",
+    body: "I managed product releases at SAIC. Here I run the Kubernetes cluster, deployment, monitoring and backups behind every app.",
+    evidence: ["platform", "virus-scan"],
   },
 ];
 
-// Shown under the intro. Keep each one checkable against the résumé or the repos.
+// Shown under the intro. Keep each one checkable against the résumé, the repos or David's own figures.
 export const stats: { n: string; label: string }[] = [
   { n: "20+", label: "years in software, QA and releases" },
-  { n: "1,500+", label: "automated tests" },
-  { n: "160+", label: "versioned releases" },
-  { n: "100%", label: "of brokerage data tables locked by row-level security" },
-  { n: "Nightly", label: "encrypted backups, the key held only by me" },
-  { n: "2FA", label: "on every internet-facing app that holds business data" },
-  { n: "1,200+", label: "commits" },
-  { n: "25+", label: "cluster services deployed from Git by Argo CD" },
-  { n: "3", label: "node Kubernetes cluster I run" },
+  { n: "1,500+", label: "automated tests across these projects" },
+  { n: "10 min", label: "to request pricing from all our energy suppliers. By hand it took about 2 hours" },
+  { n: "0 of 10", label: "scripted data thefts got past my AI gateway prototype" },
 ];

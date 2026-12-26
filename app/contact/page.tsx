@@ -4,7 +4,7 @@ import { profile } from "@/content/profile";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Send ${profile.name} a message about a role, a project or any of the apps on this site.`,
+  description: `Send ${profile.name} a message about a job, using AI in your company, or a project on this site.`,
 };
 
 export default function ContactPage() {
@@ -14,8 +14,7 @@ export default function ContactPage() {
         <p className="text-sm font-semibold uppercase tracking-wide text-signal-ink">Contact</p>
         <h1 className="display mt-3 text-5xl sm:text-6xl">Let&apos;s talk</h1>
         <p className="mt-6 text-lg leading-relaxed">
-          Hiring for a software, AI or platform role, or curious how one of these apps works? Send a message and I&apos;ll reply by
-          email.
+          Write to me about a job, using AI in your company, or how one of these projects works. I&apos;ll reply by email.
         </p>
         <dl className="mt-8 space-y-4 border-t-[3px] border-ink pt-6 text-sm">
           {profile.linkedin && (
