@@ -60,6 +60,12 @@ CREATE TABLE IF NOT EXISTS admin_credentials (
   based_on      text NOT NULL,
   updated_at    timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS admin_documents (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  title       text NOT NULL UNIQUE,
+  pdf         bytea NOT NULL CHECK (substring(pdf from 1 for 5) = '%PDF-'::bytea),
+  updated_at  timestamptz NOT NULL DEFAULT now()
+);
 `;
 
 type Cache = { pool?: Pool; ready?: Promise<void> };

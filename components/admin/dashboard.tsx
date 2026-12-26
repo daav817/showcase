@@ -2,6 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { STATUSES, TOPICS, type ContactStatus, type ContactTopic } from "@/lib/contact.ts";
+import { DocumentsPanel } from "./documents-panel";
 import { VisitorsPanel } from "./visitors-panel";
 
 type Message = {
@@ -17,7 +18,7 @@ type Message = {
   createdAt: string;
 };
 type SortKey = "name" | "company" | "email" | "phone" | "status" | "createdAt";
-type Tab = "messages" | "visitors" | "settings";
+type Tab = "messages" | "visitors" | "documents" | "settings";
 
 const COLUMNS: { key: SortKey; label: string }[] = [
   { key: "name", label: "Name" },
@@ -164,8 +165,8 @@ export function AdminDashboard() {
         </dl>
       )}
 
-      <div className="mt-8 flex gap-1 border-b-2 border-ink" role="tablist">
-        {(["messages", "visitors", "settings"] as Tab[]).map((t) => (
+      <div className="mt-8 flex flex-wrap gap-1 border-b-2 border-ink" role="tablist">
+        {(["messages", "visitors", "documents", "settings"] as Tab[]).map((t) => (
           <button
             key={t}
             type="button"
@@ -185,6 +186,8 @@ export function AdminDashboard() {
         <SettingsPanel />
       ) : tab === "visitors" ? (
         <VisitorsPanel />
+      ) : tab === "documents" ? (
+        <DocumentsPanel />
       ) : (
         <>
           <div className="mt-6 flex flex-wrap items-center gap-3">
