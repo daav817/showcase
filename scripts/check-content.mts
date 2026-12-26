@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { apps } from "../content/apps.ts";
-import { career, profile, stats, strengths } from "../content/profile.ts";
+import { profile, stats, strengths } from "../content/profile.ts";
 import * as platform from "../content/platform.ts";
 import { diagrams } from "../content/diagrams.ts";
 import * as research from "../content/research.ts";
@@ -61,7 +61,7 @@ const scan = (where: string, value: unknown) => {
 };
 scan("[profile]", { ...profile, email: "" });
 scan("[strengths]", strengths);
-scan("[career and stats]", { career, stats });
+scan("[stats]", { stats });
 scan("[case studies]", caseStudies);
 scan("[advisory]", { advisory, principles });
 scan("[platform]", platform);

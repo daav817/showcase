@@ -2,7 +2,7 @@ import Link from "next/link";
 import { apps } from "@/content/apps";
 import { principles } from "@/content/advisory";
 import { caseStudies, featured, statusMeaning } from "@/content/case-studies";
-import { career, profile, stats, strengths } from "@/content/profile";
+import { profile, stats, strengths } from "@/content/profile";
 import { AppCard } from "@/components/app-card";
 import { FeaturedCard } from "@/components/featured-card";
 import { accent } from "@/lib/accents";
@@ -108,22 +108,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="background" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16">
-        <h2 className="display text-4xl">Background</h2>
-        <ol className="mt-8 border-t-[3px] border-ink">
-          {career.map((c) => (
-            <li key={c.where} className="grid gap-x-8 gap-y-1 border-b border-ink/30 py-4 sm:grid-cols-[9rem_14rem_1fr]">
-              <span className="text-sm font-semibold tabular-nums text-graphite sm:pt-0.5">{c.when}</span>
-              <span className="font-bold">{c.where}</span>
-              <span className="leading-relaxed">{c.what}</span>
-            </li>
-          ))}
-        </ol>
-        <h3 className="mb-5 mt-12 text-2xl font-bold">Skills</h3>
-        <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+      <section id="skills" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16">
+        <h2 className="display text-4xl">What I can do</h2>
+        <div className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
           {strengths.map((s, i) => (
             <div key={s.title}>
-              <h4 className="font-bold">{s.title}</h4>
+              <h3 className="text-lg font-bold">{s.title}</h3>
               <p className="mt-1 leading-relaxed text-graphite">{s.body}</p>
               <p className="mt-2 text-sm">
                 <span className="font-semibold">See: </span>

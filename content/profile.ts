@@ -20,24 +20,16 @@ export const profile = {
   company: { name: "Energia Power LLC", url: "https://www.energiapower.llc" },
 };
 
-// Career history, from the résumé. Newest first.
-export const career: { when: string; where: string; what: string }[] = [
-  { when: "2022 – present", where: "Energia Power LLC", what: "Founder of this Ohio commercial energy brokerage. I provide oversight and build and run its software." },
-  { when: "2021 – 2025", where: "SAIC", what: "Senior Principal Software Engineer, and Product Release Manager from 2024. I managed releases of AI/ML products for federal customers, including a modernized data platform, and built services on AWS and Kubernetes." },
-  { when: "2013 – 2021", where: "Ontario Systems", what: "Senior software engineer on healthcare products, then manager of learning services, then lead QA engineer. I built the automated test framework and helped teams move from manual testing to CI/CD. I was also QA manager there from 2002 to 2007." },
-  { when: "2013", where: "Kent State University", what: "Ph.D. in Educational Administration, with a focus on quantitative research and statistics. I have also taught programming and databases at Stark State College." },
-];
-
 // Skills, with links to where each one shows on this site.
 export const strengths: { title: string; body: string; evidence: string[] }[] = [
   {
     title: "Software engineering",
-    body: "I started with C#/.NET and SQL Server, and later built AWS services and REST APIs at SAIC. Today I work mostly in TypeScript, Python and PostgreSQL.",
+    body: "I build web applications, services and databases, mostly in TypeScript, Python and PostgreSQL. I also work with C#/.NET, SQL Server and AWS.",
     evidence: ["ebroker", "energia-app", "pdf-edit"],
   },
   {
     title: "QA automation",
-    body: "I have led QA teams and built a Selenium test framework and integration tests that run in Jenkins and Bamboo. The projects here have more than 1,500 automated tests.",
+    body: "I build automated tests and the pipelines that run them on every change. The projects here have more than 1,500 automated tests.",
     evidence: ["ebroker", "sign", "investco"],
   },
   {
@@ -47,7 +39,7 @@ export const strengths: { title: string; body: string; evidence: string[] }[] = 
   },
   {
     title: "Platform and releases",
-    body: "I managed product releases at SAIC. Here I run the Kubernetes cluster, deployment, monitoring and backups behind every app.",
+    body: "I run the Kubernetes cluster, deployment, monitoring and backups behind every app here.",
     evidence: ["platform", "virus-scan"],
   },
 ];
