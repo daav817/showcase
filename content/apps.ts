@@ -335,7 +335,7 @@ export const apps: ShowcaseApp[] = [
     demo: {
       kind: "sandbox",
       url: "https://petros-demo.energiapower.llc/login",
-      note: "Run a simulation and train an AI agent in your browser. No sign-up: you get a private workspace with made-up data, deleted after 24 hours.",
+      note: "Run a simulation and train an AI agent in your browser. No sign-up: you get a private workspace with made-up data, deleted after 24 hours, or sooner if the demo sits unused. It may take a minute to start.",
     },
     media: [
       {"src": "/media/petros/command-center.webp", "alt": "Petros Gym command center with Run Simulation, Campaign Designer and Agent Training, and status for the database, physics engine and chaos module", "caption": "Command center: the Gym's three workspaces, with live status for the database, physics engine and chaos module. Campaigns and results shown are synthetic.", "kind": "image", "synthetic": true},
