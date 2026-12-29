@@ -35,7 +35,7 @@ export const strengths: { title: string; body: string; evidence: string[] }[] = 
   {
     title: "AI engineering",
     body: "I build AI that reads documents and drafts work for a person to approve. I also test how AI agents can go wrong and how to stop them.",
-    evidence: ["agent-clearance-gateway", "ebroker", "petros"],
+    evidence: ["agent-clearance-gateway", "agent-factory", "ebroker", "petros"],
   },
   {
     title: "Platform and releases",

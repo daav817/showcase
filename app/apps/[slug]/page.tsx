@@ -5,6 +5,7 @@ import { apps, getApp } from "@/content/apps";
 import { caseStudies } from "@/content/case-studies";
 import { DataBadge, DemoBadge } from "@/components/badges";
 import { Flow } from "@/components/flow";
+import { FactoryReplay } from "@/components/factory-replay";
 import { GatewayReplay } from "@/components/gateway-replay";
 import { GatewayCase } from "@/components/gateway-case";
 import { GatewayTampering } from "@/components/gateway-tampering";
@@ -33,6 +34,7 @@ export default async function AppPage({ params }: Props) {
   if (!app) notFound();
   const study = caseStudies[app.slug];
   const isReplay = app.demo.kind === "replay";
+  const isGateway = app.slug === "agent-clearance-gateway"; // has its own page layout
   const proof = study.proof.map((src) => app.media.find((m) => m.src === src)!);
   const moreMedia = app.media.filter((m) => !study.proof.includes(m.src));
 
@@ -76,7 +78,7 @@ export default async function AppPage({ params }: Props) {
         </aside>
       </header>
 
-      {isReplay ? (
+      {isGateway ? (
         <>
           <GatewayCase />
           <section id="demo" className="mt-12 scroll-mt-24">
@@ -118,6 +120,12 @@ export default async function AppPage({ params }: Props) {
             <p className="mt-3 max-w-3xl leading-relaxed">{study.testing}</p>
           </section>
           <section className="mt-12"><MediaGallery app={app} media={proof} /></section>
+          {app.slug === "agent-factory" && (
+            <section id="demo" className="mt-12 scroll-mt-24">
+              <h2 className="display mb-4 text-2xl">See it work</h2>
+              <FactoryReplay />
+            </section>
+          )}
         </>
       )}
 
@@ -193,7 +201,7 @@ export default async function AppPage({ params }: Props) {
           </div>
         ))}
       </section>
-      {!isReplay && moreMedia.length > 0 && (
+      {moreMedia.length > 0 && (
         <section className="mt-12">
           <h3 className="display mb-4 text-2xl">More screens</h3>
           <MediaGallery app={app} media={moreMedia} />

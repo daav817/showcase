@@ -29,6 +29,22 @@ export const caseStudies: Record<string, CaseStudy> = {
     testing: "252 automated tests attack the gateway, its records and its connections to other tools.",
     proof: [],
   },
+  "agent-factory": {
+    headline: "Creates AI agents that get their rules first, and need a person's approval for every step.",
+    what: "You describe a task in your own words and sign the plan that comes back. The Factory creates an agent, tests it on its rules, and runs it in a sealed workspace. You see and approve each thing it does, and everything is recorded.",
+    result: {
+      text: "I removed each of its 79 safeguards in turn, and a test caught every removal.",
+      basis: "A prototype, tested with scripts and a stand-in for the AI model. No real AI model has run in it yet.",
+    },
+    controls: [
+      { title: "Rules come first", body: "An agent gets its written rules before its task, and must answer six questions about them before it may work." },
+      { title: "A person signs", body: "The plan and every step need a signed approval. Each approval covers one exact action, once." },
+      { title: "Spending is limited", body: "The most a call to the AI model could cost is set aside first. A call that could pass a limit isn't made." },
+      { title: "There is a record", body: "Each step is written to a signed log. A separate seal shows if the log was changed or replaced." },
+    ],
+    testing: "394 automated tests run before every commit. They include a hostile agent that tries to change its log, approve itself, reach the network and read stored keys.",
+    proof: ["/media/agent-factory/plan.webp", "/media/agent-factory/approve.webp"],
+  },
   ebroker: {
     headline: "Handles energy quotes and contracts for a brokerage, from the bill to the signed contract.",
     what: "Each deal follows one tracked process. AI reads the bills and supplier quotes, then compares the supplier's contract with the offer the customer accepted. It is replacing Energia CRM, which is also on this site.",

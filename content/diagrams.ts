@@ -20,6 +20,20 @@ export const diagrams: Record<string, Diagram> = {
       "Tools can be connected over MCP. Still to come: real AI models, and someone independent to run the record keeper.",
     ],
   },
+  "agent-factory": {
+    caption: "The prototype. The agent's only way out is the gateway, and nothing it asks for happens until it has been checked, approved and recorded.",
+    steps: [
+      "The operator describes a task on a page that opens only on that computer. It comes back as a plan, and the operator signs it.",
+      "The Factory creates the agent, gives it its written rules, and asks it six questions about them. If it fails, it never starts.",
+      "The agent works in a Windows sandbox with no network, no key and no access to files. It can only send requests to the gateway.",
+      "Two checkers read each request and everything that comes back: fixed word rules, then an AI model that reads for meaning. The stricter answer wins.",
+      "The operator approves or denies each request. An approval is signed and covers one exact action.",
+      "Documents can be opened only if the signed plan names them.",
+      "Messages to the AI model go through one connection that holds the key. The spending ledger is checked before each call.",
+      "Every step is written to a signed log, and a separate seal shows if that log is ever changed or replaced.",
+      "Today a stand-in takes the place of the AI model. A real one comes next.",
+    ],
+  },
   ebroker: {
     caption: "How a deal moves from a customer's bill to a supplier's quote, with a broker approving the email in between.",
     steps: [

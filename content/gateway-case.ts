@@ -30,6 +30,7 @@ export const gatewayCase = {
     { q: "How is this different from filtering prompts or checking each tool call?", a: "Each step of a leak can look harmless. Checking calls one at a time stopped 1 of the 10 thefts. Tracking what the session has read stopped all 10. The idea comes from information-flow security, and others have applied it to AI agents:", links: [{ label: "CaMeL", href: "https://arxiv.org/abs/2503.18813" }, { label: "FIDES", href: "https://arxiv.org/abs/2505.23643" }] },
     { q: "Does it work with real agent tools?", a: "Yes, over MCP on one computer. Agents that use the official MCP library needed no changes, the files came from the official MCP file server, and real email went to a test mailbox. Without the gateway, three of four attacks got customer data out. With it, none did." },
     { q: "What did I add?", a: "I enforce it outside the agent, tie it to a clearance for one tested setup, and connect it to records an auditor can check offline. I didn't find that combination in the projects I reviewed." },
+    { q: "How does it relate to the Agent Factory?", a: "The gateway controls agents made by anyone. The Factory, also on this site, controls how an agent is made: its rules come first, then one signed task. They share ideas, and the code is separate." },
     { q: "What happens when it breaks?", a: "It refuses. If it can't decide, can't write a record, or loses its record keeper for too long, work stops." },
   ] as { q: string; a: string; links?: Link[] }[],
   open: [

@@ -10,6 +10,7 @@ import { diagrams } from "../content/diagrams.ts";
 import * as research from "../content/research.ts";
 import { gatewayCase } from "../content/gateway-case.ts";
 import replay from "../content/gateway-replay.json" with { type: "json" };
+import factoryReplay from "../content/factory-replay.json" with { type: "json" };
 import { stackNotes } from "../content/stack-notes.ts";
 import { caseStudies, featured } from "../content/case-studies.ts";
 import { advisory, principles } from "../content/advisory.ts";
@@ -71,6 +72,7 @@ scan("[research]", research);
 scan("[gateway case]", gatewayCase);
 // The replay is made-up data. Its addresses end in .example, which is reserved and can never be real.
 scan("[gateway replay]", JSON.parse(JSON.stringify(replay).replace(/[\w.+-]+@[\w.-]+\.example\b/gi, "made-up address")));
+scan("[factory replay]", JSON.parse(JSON.stringify(factoryReplay).replace(/[\w.+-]+@[\w.-]+\.example\b/gi, "made-up address")));
 // Every app has a plain-language summary, and its chosen screenshots exist.
 for (const app of apps) {
   const study = caseStudies[app.slug];

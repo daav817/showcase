@@ -1,0 +1,30 @@
+flowchart TB
+  person["Operator<br/>describes the task, signs approvals"]:::person
+  page["Approval page<br/>this computer only"]:::edge
+  subgraph factory["Harness"]
+    direction LR
+    birth["Birth and foundation check<br/>rules first, six questions"]:::app
+    gateway{{"Gateway<br/>every request, one at a time"}}:::gate
+    checkers{{"Two checkers<br/>word rules, then meaning"}}:::ai
+    proxy["Model connection<br/>holds the key"]:::app
+    ledger[("Spending ledger<br/>limits checked first")]:::data
+  end
+  subgraph sandbox["Windows sandbox, no network"]
+    agent["AI agent<br/>no key, no files"]:::ai
+  end
+  documents["Documents in the plan"]:::data
+  model["AI model<br/>stand-in today"]:::ext
+  log[("Signed log<br/>chained entries")]:::data
+  seal[("Separate seal<br/>catches a replaced log")]:::data
+  person -->|"task, yes or no"| page
+  page -->|"signed plan"| birth
+  page -->|"signed approvals"| gateway
+  birth -->|"only if it passes"| agent
+  agent <-->|"its only way out"| gateway
+  gateway --> checkers
+  gateway -->|"approved reads"| documents
+  gateway -->|"approved messages"| proxy
+  ledger --- proxy
+  proxy --> model
+  gateway -->|"every step"| log
+  log --> seal

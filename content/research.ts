@@ -32,6 +32,7 @@ export const areas: ResearchArea[] = [
       { text: "An approval gate holds the agents' outbound email until a broker signs off", href: "/apps/ebroker", label: "ebroker" },
       { text: "A working gateway gives one exact setup a clearance that ends on a set date, and enforces it outside the agent", href: "/apps/agent-clearance-gateway", label: "Agent Clearance Gateway" },
       { text: "An agent must first pass an exam with planted secrets, run by someone who didn't build it", href: "/apps/agent-clearance-gateway#why", label: "Exam results" },
+      { text: "A new agent gets its written rules first, and must answer six questions about them before it may work", href: "/apps/agent-factory", label: "AI Agent Factory" },
     ],
     next: "Run the gateway's entrance exam on real AI models, and compare each agent with a simpler tool that does the same job.",
   },
@@ -53,6 +54,7 @@ export const areas: ResearchArea[] = [
     today: [
       { text: "The Kubernetes cluster that runs every app here, deployed from git", href: "/platform", label: "Platform" },
       { text: "AI calls go through one client with a token budget, and AI decisions are logged", href: "/apps/ebroker", label: "ebroker" },
+      { text: "The most an AI call could cost is checked against three limits before it is made. Tested with a stand-in so far", href: "/apps/agent-factory", label: "AI Agent Factory" },
     ],
     next: "Run the clearance gateway as a shared service that any app's agents must go through.",
   },
