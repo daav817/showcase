@@ -2,7 +2,8 @@
 
 import { useId, useRef } from "react";
 
-export type DemoVideoInfo = { seconds: number; steps: { at: number; text: string }[] };
+/** `version` is the start of the file's SHA-256. It is part of the address, so a new video is never confused with a stored copy of the old one. */
+export type DemoVideoInfo = { seconds: number; version: string; steps: { at: number; text: string }[] };
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
@@ -53,7 +54,7 @@ export function DemoVideo({ slug, title, label = "Watch the demo video", video, 
           <h2 id={titleId} className="display text-lg">{title}</h2>
           <button type="button" onClick={() => dialog.current?.close()} className="bg-ink px-4 py-1.5 text-sm font-semibold text-paper hover:bg-signal-ink">Close</button>
         </div>
-        <video ref={player} src={`/media/${slug}/demo.mp4`} controls playsInline preload="none" className="block aspect-video w-full bg-ink" aria-label={`${title}. The steps are written below it.`} />
+        <video ref={player} src={`/media/${slug}/demo.mp4?v=${video.version}`} controls playsInline preload="none" className="block aspect-video w-full bg-ink" aria-label={`${title}. The steps are written below it.`} />
         <details className="px-4 py-2.5 text-sm">
           <summary className="cursor-pointer font-semibold">Read the steps instead</summary>
           <ol className="mt-3 space-y-2 pb-2 leading-relaxed">

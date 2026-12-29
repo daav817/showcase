@@ -28,7 +28,11 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Cloudflare keeps the videos. Otherwise it fetches the whole file from the home lab each time a viewer skips ahead.
+      { source: "/media/:slug/demo.mp4", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
   },
 };
 

@@ -1,6 +1,7 @@
 {
   "ebroker": {
     "seconds": 236,
+    "version": "51b40207",
     "steps": [
       {
         "at": 11,
@@ -114,6 +115,7 @@
   },
   "agent-clearance-gateway": {
     "seconds": 138,
+    "version": "11e974fe",
     "steps": [
       {
         "at": 30,
@@ -163,6 +165,7 @@
   },
   "agent-factory": {
     "seconds": 121,
+    "version": "b6f88e95",
     "steps": [
       {
         "at": 24,
@@ -212,6 +215,7 @@
   },
   "petros": {
     "seconds": 129,
+    "version": "cf1afe64",
     "steps": [
       {
         "at": 9,
@@ -273,6 +277,7 @@
   },
   "pdf-edit": {
     "seconds": 95,
+    "version": "a07e2ea2",
     "steps": [
       {
         "at": 9,
@@ -314,6 +319,7 @@
   },
   "sign": {
     "seconds": 118,
+    "version": "38be9c76",
     "steps": [
       {
         "at": 9,

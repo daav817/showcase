@@ -81,6 +81,11 @@ scan("[demo videos]", videos);
 for (const [slug, video] of Object.entries(videos)) {
   if (slug !== "overview" && !slugs.has(slug)) errors.push(`[demo videos] ${slug} is not a project`);
   for (const f of ["demo.mp4", "demo-cover.webp"]) if (!existsSync(join("public/media", slug, f))) errors.push(`[demo videos] public/media/${slug}/${f} is missing`);
+  const file = join("public/media", slug, "demo.mp4");
+  if (existsSync(file)) {
+    const version = createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 8);
+    if (video.version !== version) errors.push(`[demo videos] ${slug} has a new video: set its version to "${version}", or viewers may get the old one`);
+  }
   if (video.steps.length === 0) errors.push(`[demo videos] ${slug} needs written steps`);
 }
 // Every app has a plain-language summary, and its chosen screenshots exist.
