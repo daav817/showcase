@@ -12,6 +12,7 @@ import { GatewayTampering } from "@/components/gateway-tampering";
 import { MarginArt } from "@/components/margin-art";
 import { MediaGallery } from "@/components/media-gallery";
 import { TechnicalDetails } from "@/components/technical-details";
+import { TitleReminder } from "@/components/title-reminder";
 import { ToTop } from "@/components/to-top";
 import { TechChips } from "@/components/tech-chips";
 import { diagrams } from "@/content/diagrams";
@@ -45,13 +46,14 @@ export default async function AppPage({ params }: Props) {
   return (
     <article className="relative mx-auto max-w-6xl px-6 py-14">
       <MarginArt slug={app.slug} />
+      <TitleReminder key={app.slug} name={app.name} titleId="project-title" barClass={color.bar} textClass={color.text} />
       <Link href="/#apps" className="text-sm font-semibold hover:text-signal-ink">← All work</Link>
 
       <div className={`mt-6 h-2 ${color.bar}`} aria-hidden />
       <header className="mt-6 grid gap-8 lg:grid-cols-[1fr_320px]">
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-graphite">{app.category} · {app.status}</p>
-          <h1 className={`display mt-3 text-5xl sm:text-6xl ${color.text}`}>{app.name}</h1>
+          <h1 id="project-title" className={`display mt-3 text-5xl sm:text-6xl ${color.text}`}>{app.name}</h1>
           <p className="mt-4 text-xl font-medium">{study.headline}</p>
           <p className="mt-4 text-sm text-graphite">{app.role.title} · {app.role.timeline}</p>
           <p className="mt-4 text-sm">
@@ -87,7 +89,7 @@ export default async function AppPage({ params }: Props) {
       {isGateway ? (
         <>
           <GatewayCase />
-          <section id="demo" className="mt-12 scroll-mt-24">
+          <section id="demo" className="mt-12 scroll-mt-36">
             <h2 className="display mb-4 text-2xl">See it work</h2>
             <GatewayReplay barClass={color.bar} />
             <ToTop />
@@ -138,7 +140,7 @@ export default async function AppPage({ params }: Props) {
           </section>
           <section className="mt-12"><MediaGallery app={app} media={proof} /><ToTop /></section>
           {app.slug === "agent-factory" && (
-            <section id="demo" className="mt-12 scroll-mt-24">
+            <section id="demo" className="mt-12 scroll-mt-36">
               <h2 className="display mb-4 text-2xl">See it work</h2>
               <FactoryReplay barClass={color.bar} />
               <ToTop />

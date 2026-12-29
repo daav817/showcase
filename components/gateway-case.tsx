@@ -17,7 +17,7 @@ export function GatewayCase() {
     ...c.facts,
   ];
   return (
-    <section id="why" className="mt-12 scroll-mt-24">
+    <section id="why" className="mt-12 scroll-mt-36">
       <h2 className="display text-3xl">Why it&apos;s needed</h2>
       <div className="mt-4 max-w-3xl space-y-4 leading-relaxed">
         <p>{c.problem}</p>

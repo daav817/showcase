@@ -26,7 +26,7 @@ export function TechnicalDetails({ name, children }: { name: string; children: R
   }, []);
 
   return (
-    <details ref={ref} id="technical" className="group mt-14 scroll-mt-24 border-2 border-ink bg-card">
+    <details ref={ref} id="technical" className="group mt-14 scroll-mt-36 border-2 border-ink bg-card">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 hover:bg-gold-light/40 sm:px-8 [&::-webkit-details-marker]:hidden">
         <h2>
           <span className="display block text-2xl">Technical detail</span>

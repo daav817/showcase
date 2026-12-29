@@ -4,7 +4,7 @@ import { HomeLink } from "@/components/home-link";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-20 border-b-[3px] border-ink bg-paper/90 backdrop-blur">
+    <header id="site-header" className="sticky top-0 z-20 border-b-[3px] border-ink bg-paper/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-3 sm:py-4">
         <HomeLink className="display flex items-center gap-2 whitespace-nowrap text-base uppercase sm:text-lg">
           <span className="inline-block h-3 w-3 bg-signal" aria-hidden />

@@ -41,7 +41,7 @@ export function GatewayTampering() {
   const { tampering, bypass } = replay;
   const caught = (list: boolean[]) => list.filter(Boolean).length;
   return (
-    <section id="evidence" className="mt-14 scroll-mt-24">
+    <section id="evidence" className="mt-14 scroll-mt-36">
       <h2 className="display text-2xl">Can you trust the records?</h2>
       <p className="mt-4 max-w-3xl leading-relaxed">
         Accountability fails if the people being checked can edit the evidence. So I attacked the evidence too, first as a dishonest administrator holding the gateway&apos;s stolen signing key, then with the whole gateway taken over.
