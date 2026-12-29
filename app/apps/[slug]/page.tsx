@@ -9,6 +9,7 @@ import { FactoryReplay } from "@/components/factory-replay";
 import { GatewayReplay } from "@/components/gateway-replay";
 import { GatewayCase } from "@/components/gateway-case";
 import { GatewayTampering } from "@/components/gateway-tampering";
+import { MarginArt } from "@/components/margin-art";
 import { MediaGallery } from "@/components/media-gallery";
 import { TechnicalDetails } from "@/components/technical-details";
 import { ToTop } from "@/components/to-top";
@@ -42,7 +43,8 @@ export default async function AppPage({ params }: Props) {
   const moreMedia = app.media.filter((m) => !study.proof.includes(m.src));
 
   return (
-    <article className="mx-auto max-w-6xl px-6 py-14">
+    <article className="relative mx-auto max-w-6xl px-6 py-14">
+      <MarginArt slug={app.slug} />
       <Link href="/#apps" className="text-sm font-semibold hover:text-signal-ink">← All work</Link>
 
       <div className={`mt-6 h-2 ${color.bar}`} aria-hidden />

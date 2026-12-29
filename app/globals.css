@@ -103,3 +103,18 @@ body {
   filter: blur(26px);
   opacity: 0.9;
 }
+
+/* Line drawings in the margins beside a project's title: the grid's gold, kept faint. 72rem is the width of the page's main column. */
+.margin-art { display: none; }
+@media (min-width: 1400px) {
+  .margin-art {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 6rem;
+    height: 22rem;
+    width: min(19rem, calc((100vw - 72rem) / 2 - 1.75rem));
+    opacity: 0.45;
+    pointer-events: none;
+  }
+}
