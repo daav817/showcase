@@ -45,9 +45,10 @@ export const strengths: { title: string; body: string; evidence: string[] }[] = 
 ];
 
 // Shown under the intro. Keep each one checkable against the résumé, the repos or David's own figures.
-export const stats: { n: string; label: string }[] = [
+// `app` is the project a number comes from: its page is linked under the number.
+export const stats: { n: string; label: string; app?: string }[] = [
   { n: "20+", label: "years in software, QA and releases" },
   { n: "1,500+", label: "automated tests across these projects" },
-  { n: "10 min", label: "to request pricing from all our energy suppliers. By hand it took about 2 hours" },
-  { n: "0 of 10", label: "scripted data thefts got past my AI gateway prototype" },
+  { n: "10 min", label: "to request pricing from all our energy suppliers. By hand it took about 2 hours", app: "ebroker" },
+  { n: "0 of 10", label: "scripted data thefts got past my AI gateway prototype", app: "agent-clearance-gateway" },
 ];

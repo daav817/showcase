@@ -58,7 +58,12 @@ export default function Home() {
         <dl className="grid border-y-[3px] border-ink sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((s, i) => (
             <div key={s.label} className={`flex flex-col-reverse justify-end py-4 sm:py-5 ${i > 0 ? "border-t border-ink" : ""} ${i === 1 ? "sm:border-t-0" : ""} ${i % 2 ? "sm:border-l sm:pl-6" : "sm:pr-6"} lg:border-t-0 ${i === 2 ? "lg:border-l lg:pl-6" : ""}`}>
-              <dt className="mt-1 text-sm font-medium leading-snug lg:pr-4">{s.label}</dt>
+              <dt className="mt-1 text-sm font-medium leading-snug lg:pr-4">
+                {s.label}
+                {s.app && (
+                  <Link href={evidenceLink(s.app).href} className={`mt-2 block w-fit font-semibold underline underline-offset-4 ${accent(i).text}`}>{evidenceLink(s.app).label} →</Link>
+                )}
+              </dt>
               <dd className={`display text-4xl tabular-nums ${accent(i).text}`}>{s.n}</dd>
             </div>
           ))}
