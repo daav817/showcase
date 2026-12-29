@@ -6,8 +6,8 @@ export type DemoVideoInfo = { seconds: number; steps: { at: number; text: string
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-/** A small cover picture that opens the project's demo video in a large window. Nothing is downloaded until it is opened. */
-export function DemoVideo({ slug, name, video, barClass }: { slug: string; name: string; video: DemoVideoInfo; barClass: string }) {
+/** A small cover picture that opens a video in a large window. Nothing is downloaded until it is opened. `slug` is its folder in public/media. */
+export function DemoVideo({ slug, title, label = "Watch the demo video", video, barClass }: { slug: string; title: string; label?: string; video: DemoVideoInfo; barClass: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const player = useRef<HTMLVideoElement>(null);
   const titleId = useId();
@@ -36,7 +36,7 @@ export function DemoVideo({ slug, name, video, barClass }: { slug: string; name:
           </span>
         </span>
         <span className="text-sm">
-          <span className="block font-semibold underline underline-offset-4 group-hover:text-signal-ink">Watch the demo video</span>
+          <span className="block font-semibold underline underline-offset-4 group-hover:text-signal-ink">{label}</span>
           <span className="mt-1 block text-xs text-graphite">{clock(video.seconds)}, with music</span>
         </span>
       </button>
@@ -50,10 +50,10 @@ export function DemoVideo({ slug, name, video, barClass }: { slug: string; name:
       >
         <div className={`h-2 ${barClass}`} aria-hidden />
         <div className="flex items-center justify-between gap-4 px-4 py-2">
-          <h2 id={titleId} className="display text-lg">{name} demo video</h2>
+          <h2 id={titleId} className="display text-lg">{title}</h2>
           <button type="button" onClick={() => dialog.current?.close()} className="bg-ink px-4 py-1.5 text-sm font-semibold text-paper hover:bg-signal-ink">Close</button>
         </div>
-        <video ref={player} src={`/media/${slug}/demo.mp4`} controls playsInline preload="none" className="block aspect-video w-full bg-ink" aria-label={`${name} demo video. The steps are written below it.`} />
+        <video ref={player} src={`/media/${slug}/demo.mp4`} controls playsInline preload="none" className="block aspect-video w-full bg-ink" aria-label={`${title}. The steps are written below it.`} />
         <details className="px-4 py-2.5 text-sm">
           <summary className="cursor-pointer font-semibold">Read the steps instead</summary>
           <ol className="mt-3 space-y-2 pb-2 leading-relaxed">

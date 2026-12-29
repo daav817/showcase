@@ -3,6 +3,8 @@ import { apps } from "@/content/apps";
 import { principles } from "@/content/advisory";
 import { caseStudies, featured, statusMeaning } from "@/content/case-studies";
 import { profile, stats, strengths } from "@/content/profile";
+import overviewVideo from "@/content/overview-video.json";
+import { DemoVideo } from "@/components/demo-video";
 import { ToTop } from "@/components/to-top";
 import { AppCard } from "@/components/app-card";
 import { FeaturedCard } from "@/components/featured-card";
@@ -32,15 +34,20 @@ export default function Home() {
             ))}
           </ul>
         </div>
-        <div className="backlight shrink-0 self-start md:mt-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={profile.photo}
-            alt={`Portrait of ${profile.name}`}
-            width={400}
-            height={400}
-            className="block h-32 w-32 border-[3px] border-ink object-cover sm:h-48 sm:w-48 md:h-64 md:w-64"
-          />
+        <div className="shrink-0 md:mt-2 md:w-64">
+          <div className="backlight w-fit">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={profile.photo}
+              alt={`Portrait of ${profile.name}`}
+              width={400}
+              height={400}
+              className="block h-32 w-32 border-[3px] border-ink object-cover sm:h-48 sm:w-48 md:h-64 md:w-64"
+            />
+          </div>
+          <div className="relative mt-8">
+            <DemoVideo slug="overview" title="Project overview" label="Watch the project overview" video={overviewVideo} barClass={accent(0).bar} />
+          </div>
         </div>
       </section>
 

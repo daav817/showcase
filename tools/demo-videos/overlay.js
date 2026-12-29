@@ -68,6 +68,8 @@
 
   window.__dv = {
     ready() { show(); },
+    /** For a scene that shows both light and dark apps. */
+    dark(on) { host.classList.toggle("dark", on); },
     place(x, y) { show(); put(x, y); ptr.removeAttribute("hidden"); },
     async move(x, y, ms) {
       show();
@@ -132,6 +134,7 @@
       sessionStorage.setItem(KEY, JSON.stringify(c));
       const make = (t, textContent, className = "") => Object.assign(document.createElement(t), { textContent, className });
       const win = make("div", "", "win");
+      if (c.color) win.style.borderTop = `${12 * K}px solid ${c.color}`;
       if (c.label) win.append(make("b", c.label));
       win.append(make("h1", c.title), ...(c.lines ?? []).map((t) => make("p", t)));
       if (c.flow) { // boxes joined by arrows; the middle one is what the story is about

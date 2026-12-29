@@ -10,6 +10,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, REHEARSE ? Math.min(ms, 35
 
 export async function record(name, scene, { out = "out", headed = false, width = 1152, dark = false } = {}) {
   const VIEW = { width, height: width * 9 / 16 }, SCALE = 1920 / width; // 1920 x 1080 frames, with the app drawn large
+  if (!REHEARSE && spawnSync("ffmpeg", ["-version"]).status !== 0) throw new Error("ffmpeg is not on the PATH, so the video could not be saved");
   const dir = join(out, name), frames = join(dir, "frames");
   rmSync(frames, { recursive: true, force: true });
   mkdirSync(frames, { recursive: true });
@@ -31,7 +32,7 @@ export async function record(name, scene, { out = "out", headed = false, width =
     const b = await target.boundingBox();
     return { x: b.x + b.width / 2, y: b.y + b.height / 2, box: b };
   };
-  let stages, stage = 0;
+  let stages, stage = 0, began, hidden = false;
   const win = (c) => (typeof c === "string" ? { title: c } : c);
   const g = {
     page, context, wait,
@@ -132,12 +133,12 @@ export async function record(name, scene, { out = "out", headed = false, width =
       mouse = { x: end.x, y: end.y };
     },
     /** One numbered callout, held long enough to read. */
-    async say(text, target, { side, hold, plain, label } = {}) {
+    async say(text, target, { side, hold, plain, label, top } = {}) {
       const isBox = target && !target.boundingBox; // a plain { x, y, width, height } works too
       if (target && !isBox) await g.reveal(target);
       let box = isBox ? target : target ? await target.boundingBox() : null;
       if (box) { // keep the highlight inside the screen when the target is larger than it
-        const y = Math.max(box.y, box.height > 200 ? 60 : 12), x = Math.max(box.x, 12);
+        const y = Math.max(box.y, top ?? (box.height > 200 ? 60 : 12)), x = Math.max(box.x, 12);
         box = { x, y, width: Math.min(box.x + box.width, VIEW.width - 12) - x, height: Math.min(box.y + box.height, VIEW.height - 16) - y };
       }
       if (!plain) { n += 1; steps.push({ n, text, at: clock() }); }
@@ -163,6 +164,27 @@ export async function record(name, scene, { out = "out", headed = false, width =
       await wait(hold);
     },
     uncard: () => dv("card", null),
+    /** Changes the page out of sight: the video holds its last picture until fn is done and the pictures in view are drawn. */
+    async cut(fn) {
+      hidden = true;
+      try {
+        await fn();
+        await page.evaluate(async () => {
+          const near = [...document.images].filter((i) => { const r = i.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; });
+          await Promise.race([Promise.all(near.map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 3000))]);
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        });
+        await new Promise((r) => setTimeout(r, 60)); // frames arrive slightly after they are drawn
+      } finally { hidden = false; }
+      await dv("tag", ""); // draws a frame
+    },
+    /** Waits until the recording has run this many seconds, to meet a moment in the music. Only for scenes with nothing sped up. */
+    async until(seconds) {
+      if (REHEARSE) return wait(300);
+      const left = seconds * 1000 - (Date.now() - began);
+      if (left < 0) problems.push(`${(-left / 1000).toFixed(1)} s late for the moment at ${seconds} s`);
+      else await wait(left);
+    },
   };
 
   let t0, seen, tail; // a still ending sends no new frames, so its length is timed here
@@ -170,7 +192,9 @@ export async function record(name, scene, { out = "out", headed = false, width =
     await page.screencast.start({
       size: { width: 1920, height: 1080 }, quality: 92, fps: 30,
       onFrame: ({ data, timestamp }) => {
+        if (hidden) return; // the last picture stays up
         t0 ??= timestamp;
+        began ??= Date.now();
         const file = join(frames, `${String(shots.length).padStart(5, "0")}.jpg`);
         writeFileSync(file, data);
         shots.push({ file, at: timestamp - t0 });

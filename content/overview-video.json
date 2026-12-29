@@ -1,0 +1,65 @@
+{
+  "seconds": 146,
+  "steps": [
+    {
+      "at": 0,
+      "text": "A quick tour of my projects. Each one began with a real problem. I designed, built and tested them, and I run them myself. Apart from public energy prices, the data on these screens is made up."
+    },
+    {
+      "at": 5,
+      "text": "Agent Clearance Gateway: Lets a company give AI agents real work without giving up control of its private data. It checks every request and remembers what the agent has read. Ten scripted data thefts. All ten worked without the gateway. With it, none did."
+    },
+    {
+      "at": 17,
+      "text": "AI Agent Factory: Builds AI agents that can be held to account. Each one gets its rules first, then one agreed task, and a person approves every action. Afterward, a signed record shows every request, what was decided and when."
+    },
+    {
+      "at": 27,
+      "text": "Petros AI: Shows what an ordering decision could cost before any money is spent. It simulates demand, delays and price shocks, and trains an AI agent to do the ordering. One business, three possible futures, and the profit in each. The middle one is a port strike."
+    },
+    {
+      "at": 38,
+      "text": "ebroker: Runs an energy deal from the customer's bill to the signed contract. AI does the reading and writing. The broker makes the decisions. Asking every supplier for a price took about two hours by hand. Now it takes about 10 minutes."
+    },
+    {
+      "at": 48,
+      "text": "Energia CRM: Runs an energy brokerage from one place. Customers, contracts, commissions, quotes and renewals sit beside the email and calendar. The owner sees what the whole contract book earns, and how much is still to come."
+    },
+    {
+      "at": 59,
+      "text": "Energia Power website: Helps businesses make sense of energy prices before they buy, and brings the brokerage new inquiries. It answers a buyer's real question: which months are cheaper for locking in a price?"
+    },
+    {
+      "at": 69,
+      "text": "Sign: Gets contracts signed online with no outside service holding the documents. Each finished PDF records who signed and when, and shows if anything was changed. Every step is on record, and anyone can check the finished file."
+    },
+    {
+      "at": 79,
+      "text": "PDF Edit: Makes a document safe to share. It deletes private details from the file itself, and it also edits, merges, splits and converts PDFs. Under these boxes there is nothing left to copy. Automated tests confirm it."
+    },
+    {
+      "at": 89,
+      "text": "dagmail: Brings many email addresses and several people into one private app. It replaced Outlook, and the mail stays on my own servers. For each address, an admin decides who can read, organize or send."
+    },
+    {
+      "at": 99,
+      "text": "Virus Scan: Watches every PC and shared drive from one screen. Ordinary antivirus covers one machine at a time and shows little detail. Which machines are protected, which need attention, and a scan one click away."
+    },
+    {
+      "at": 110,
+      "text": "Investco: Puts every brokerage and bank account into one picture. It also tests trading ideas on past prices before any money is at risk. Five years of made-up prices show how a trading rule would have done against simply holding."
+    },
+    {
+      "at": 121,
+      "text": "Every project has its own page: what it does, how it's tested and how it's built. There are more than 1,500 automated tests across them."
+    },
+    {
+      "at": 128,
+      "text": "Look here for a longer video. Many projects also have a demo you can try yourself."
+    },
+    {
+      "at": 134,
+      "text": "Back on the main page. Pick a project and try it."
+    }
+  ]
+}

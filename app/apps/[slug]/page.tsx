@@ -74,7 +74,7 @@ export default async function AppPage({ params }: Props) {
               {app.demo.kind === "live" ? "Open live app ↗" : "Try it ↗"}
             </a>
           )}
-          {video && <DemoVideo slug={app.slug} name={app.name} video={video} barClass={color.bar} />}
+          {video && <DemoVideo slug={app.slug} title={`${app.name} demo video`} video={video} barClass={color.bar} />}
           <p className="mt-4 border-t border-ink/20 pt-3 text-sm">
             {app.source ? (
               <a href={app.source} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4 hover:text-signal-ink">
