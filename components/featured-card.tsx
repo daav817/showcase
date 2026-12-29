@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { ShowcaseApp } from "@/content/apps";
 import type { CaseStudy } from "@/content/case-studies";
-import { accent } from "@/lib/accents";
+import { appAccent } from "@/lib/app-accent";
 import { DataBadge, DemoBadge } from "./badges";
 
 /** A project shown large on the home page: what it is, the problem, and what came of it. */
-export function FeaturedCard({ app, study, index }: { app: ShowcaseApp; study: CaseStudy; index: number }) {
-  const a = accent(index);
+export function FeaturedCard({ app, study }: { app: ShowcaseApp; study: CaseStudy }) {
+  const a = appAccent(app.slug);
   return (
     <article className="border-2 border-ink bg-card">
       <div className={`h-2 ${a.bar}`} aria-hidden />

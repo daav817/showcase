@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { ShowcaseApp } from "@/content/apps";
-import { accent } from "@/lib/accents";
+import { appAccent } from "@/lib/app-accent";
 import { DataBadge, DemoBadge } from "./badges";
 
-export function AppCard({ app, summary, index }: { app: ShowcaseApp; summary: string; index: number }) {
-  const a = accent(index);
+export function AppCard({ app, summary }: { app: ShowcaseApp; summary: string }) {
+  const a = appAccent(app.slug);
   return (
     <Link href={`/apps/${app.slug}`} className="group flex flex-col border-2 border-ink bg-card transition hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#111]">
       <div className={`h-2 ${a.bar}`} aria-hidden />

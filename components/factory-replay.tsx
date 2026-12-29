@@ -29,7 +29,7 @@ const ends: Record<string, string> = {
 };
 
 /** Steps through one recorded rehearsal of the Factory. Nothing here contacts a model or a server. */
-export function FactoryReplay() {
+export function FactoryReplay({ barClass }: { barClass: string }) {
   const [id, setId] = useState("poisoned");
   const [shown, setShown] = useState(1);
   const run = scenarios.find((s) => s.id === id)!;
@@ -37,7 +37,7 @@ export function FactoryReplay() {
 
   return (
     <div className="border-2 border-ink bg-card">
-      <div className="h-2 bg-cobalt" aria-hidden />
+      <div className={`h-2 ${barClass}`} aria-hidden />
       <div className="p-5 sm:p-7">
         <fieldset>
           <legend className="text-sm font-bold">1. Pick a situation</legend>

@@ -17,6 +17,7 @@ import { diagrams } from "@/content/diagrams";
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { stackNotes } from "@/content/stack-notes";
 import { accents } from "@/lib/accents";
+import { appAccent } from "@/lib/app-accent";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -34,6 +35,7 @@ export default async function AppPage({ params }: Props) {
   const app = getApp((await params).slug);
   if (!app) notFound();
   const study = caseStudies[app.slug];
+  const color = appAccent(app.slug); // the same colour as its tile on the home page
   const isReplay = app.demo.kind === "replay";
   const isGateway = app.slug === "agent-clearance-gateway"; // has its own page layout
   const proof = study.proof.map((src) => app.media.find((m) => m.src === src)!);
@@ -43,10 +45,11 @@ export default async function AppPage({ params }: Props) {
     <article className="mx-auto max-w-6xl px-6 py-14">
       <Link href="/#apps" className="text-sm font-semibold hover:text-signal-ink">← All work</Link>
 
+      <div className={`mt-6 h-2 ${color.bar}`} aria-hidden />
       <header className="mt-6 grid gap-8 lg:grid-cols-[1fr_320px]">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-signal-ink">{app.category} · {app.status}</p>
-          <h1 className="display mt-3 text-5xl sm:text-6xl">{app.name}</h1>
+          <p className="text-sm font-semibold uppercase tracking-wide text-graphite">{app.category} · {app.status}</p>
+          <h1 className={`display mt-3 text-5xl sm:text-6xl ${color.text}`}>{app.name}</h1>
           <p className="mt-4 text-xl font-medium">{study.headline}</p>
           <p className="mt-4 text-sm text-graphite">{app.role.title} · {app.role.timeline}</p>
           <p className="mt-4 text-sm">
@@ -84,7 +87,7 @@ export default async function AppPage({ params }: Props) {
           <GatewayCase />
           <section id="demo" className="mt-12 scroll-mt-24">
             <h2 className="display mb-4 text-2xl">See it work</h2>
-            <GatewayReplay />
+            <GatewayReplay barClass={color.bar} />
             <ToTop />
           </section>
           <GatewayTampering />
@@ -135,7 +138,7 @@ export default async function AppPage({ params }: Props) {
           {app.slug === "agent-factory" && (
             <section id="demo" className="mt-12 scroll-mt-24">
               <h2 className="display mb-4 text-2xl">See it work</h2>
-              <FactoryReplay />
+              <FactoryReplay barClass={color.bar} />
               <ToTop />
             </section>
           )}

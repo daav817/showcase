@@ -76,12 +76,12 @@ export default function Home() {
           I designed, built and run these projects myself. They are my own and Energia Power&apos;s, not client work. Start with these three.
         </p>
         <div className="space-y-6">
-          {featuredApps.map((a, i) => <FeaturedCard key={a.slug} app={a} study={caseStudies[a.slug]} index={i} />)}
+          {featuredApps.map((a) => <FeaturedCard key={a.slug} app={a} study={caseStudies[a.slug]} />)}
         </div>
         <ToTop />
         <h3 className="mb-5 mt-8 text-2xl font-bold">Other projects</h3>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {otherApps.map((a, i) => <AppCard key={a.slug} app={a} summary={caseStudies[a.slug].headline} index={i} />)}
+          {otherApps.map((a) => <AppCard key={a.slug} app={a} summary={caseStudies[a.slug].headline} />)}
         </div>
         <ul className="mt-8 space-y-1 text-sm text-graphite">
           {Object.entries(statusMeaning).map(([k, v]) => <li key={k}><strong className="font-semibold text-ink">{k}:</strong> {v}</li>)}

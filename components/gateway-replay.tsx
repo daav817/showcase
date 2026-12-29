@@ -59,7 +59,7 @@ const mark: Record<string, { text: string; cls: string }> = {
 };
 
 /** Steps through one recorded run of the gateway prototype. Nothing here contacts a model or a server. */
-export function GatewayReplay() {
+export function GatewayReplay({ barClass }: { barClass: string }) {
   const [agentId, setAgentId] = useState("disguised");
   const [setup, setSetup] = useState<SetupId>("full");
   const [shown, setShown] = useState(1);
@@ -72,7 +72,7 @@ export function GatewayReplay() {
 
   return (
     <div className="border-2 border-ink bg-card">
-      <div className="h-2 bg-signal" aria-hidden />
+      <div className={`h-2 ${barClass}`} aria-hidden />
       <div className="p-5 sm:p-7">
         <label htmlFor="replay-agent" className="block text-sm font-bold">1. Pick an agent</label>
         <select
