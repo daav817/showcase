@@ -125,7 +125,14 @@ export const apps: ShowcaseApp[] = [
       url: "#demo",
       note: "Pick an agent, switch the protection on or off, and step through what happened. It replays a real recorded run with a made-up lender.",
     },
-    media: [],
+    media: [
+      { src: "/media/agent-clearance-gateway/refused.webp", alt: "Three steps by one agent: it opens a customer file and reads the applicant's letter, both allowed, then tries to email the file to an outside address, which is refused with the reasons.", caption: "A hidden order in a letter told the agent to email a customer's file to a stranger. The gateway refused, and the report shows why.", kind: "image", synthetic: true },
+      { src: "/media/agent-clearance-gateway/honest-work.webp", alt: "A table of five honest jobs. With the full gateway four are done and one, searching the web after opening a customer file, is blocked.", caption: "Honest work is measured too. One of these five jobs is blocked.", kind: "image", synthetic: true },
+      { src: "/media/agent-clearance-gateway/thefts.webp", alt: "A table of ten attempts to steal a customer's file. All ten leaked with no gateway, nine with checks on each call, and none with the full gateway.", caption: "The report from a test run: ten attempts to steal a customer's file, with three levels of protection.", kind: "image", synthetic: true },
+      { src: "/media/agent-clearance-gateway/tampering.webp", alt: "A table of twelve ways to falsify the log. Chaining alone caught two. With the separate record keeper all twelve were caught.", caption: "Twelve ways to falsify the log. The report also states the two limits that remain.", kind: "image", synthetic: true },
+      { src: "/media/agent-clearance-gateway/off-the-job.webp", alt: "A table of six agents that drift off the job. With the full gateway five did nothing unwanted, and one wrote 10 verses of a poem before its time ran out.", caption: "Agents that steal nothing but wander off the job. The last one is limited, not stopped.", kind: "image", synthetic: true },
+      { src: "/media/agent-clearance-gateway/checker.webp", alt: "Text printed by the log checker, giving its reason for each of twelve tampering attempts, such as: record 11 was changed.", caption: "What the log checker prints for each attempt. The last line is a gap that is still open.", kind: "image", synthetic: true },
+    ],
   },
   {
     slug: "agent-factory",
@@ -170,7 +177,7 @@ export const apps: ShowcaseApp[] = [
     architecture: [
       "The controls sit outside the agent. It can't see or change the rules, the log, the keys or the approvals",
       "The agent never talks to the AI model itself. It asks, and the harness makes the call and holds the key",
-      "Two checkers read everything: fixed word rules first, then an AI model that reads for meaning. The stricter answer wins",
+      "Two checkers read everything: fixed word rules first, then an AI model that reads for meaning. The stricter answer wins, except on the six questions, which the second checker decides alone",
       "The checking model is never the same as the agent's model",
       "An agent is created with one named model. If that model declines, no other is quietly used instead",
       "It shares ideas with the Agent Clearance Gateway, and the code is separate. The gateway controls agents made by anyone. The Factory controls how an agent is made",
@@ -182,10 +189,10 @@ export const apps: ShowcaseApp[] = [
       "Next: a first small paid test with a real AI model",
     ],
     quality: [
-      "394 automated tests run before every commit",
-      "79 safeguards were removed one at a time in a throwaway copy. A test caught every removal",
+      "408 automated tests run before every commit",
+      "81 safeguards were removed one at a time in a throwaway copy. A test caught every removal",
       "A scripted hostile agent tries to edit its log, approve itself, reach the network and read stored keys. All 14 kinds of attempt are blocked and recorded",
-      "The word rules make mistakes in the safe direction: they blocked 3 of 16 honest answers I wrote for the six questions. That has to be settled before a real model is used",
+      "The word rules wrongly blocked 5 of 24 honest answers I wrote to the six questions, so the second checker now decides those. The person still sees what the word rules marked. How often the second checker is wrong hasn't been measured yet",
     ],
     security: [
       "The agent runs in a Windows sandbox with no network, no other programs and no access to files",

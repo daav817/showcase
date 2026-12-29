@@ -86,6 +86,14 @@ export default async function AppPage({ params }: Props) {
             <GatewayReplay />
           </section>
           <GatewayTampering />
+          <section className="mt-12">
+            <h2 className="display text-2xl">From the test report</h2>
+            <p className="mb-4 mt-3 max-w-3xl leading-relaxed">
+              The gateway has no screens of its own. These pictures show the report its test run writes. The lender and its customers are made up. The
+              report calls the separate record keeper the custodian.
+            </p>
+            <MediaGallery app={app} media={proof} />
+          </section>
         </>
       ) : (
         <>

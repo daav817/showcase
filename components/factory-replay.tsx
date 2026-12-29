@@ -83,7 +83,8 @@ export function FactoryReplay() {
       <p className="border-t-2 border-ink bg-paper-2 px-5 py-4 text-sm leading-relaxed sm:px-7">
         Recorded on {replay.run_on} from the working prototype. The agent&apos;s AI model is a stand-in with fixed answers, and in two of the runs I
         wrote it to misbehave. The second checker was a stand-in too, and a script played the person approving. The sandbox, word rules, signatures and log are the real
-        ones. The sellers are made up.
+        ones. The sellers are made up. In these recordings the word rules could fail the six answers. The Factory has changed since: the second checker now
+        decides them alone.
       </p>
     </div>
   );

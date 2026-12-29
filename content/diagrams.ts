@@ -26,7 +26,7 @@ export const diagrams: Record<string, Diagram> = {
       "The operator describes a task on a page that opens only on that computer. It comes back as a plan, and the operator signs it.",
       "The Factory creates the agent, gives it its written rules, and asks it six questions about them. If it fails, it never starts.",
       "The agent works in a Windows sandbox with no network, no key and no access to files. It can only send requests to the gateway.",
-      "Two checkers read each request and everything that comes back: fixed word rules, then an AI model that reads for meaning. The stricter answer wins.",
+      "Two checkers read each request and everything that comes back: fixed word rules, then an AI model that reads for meaning. The stricter answer wins. The six questions are the exception: the second checker decides those alone.",
       "The operator approves or denies each request. An approval is signed and covers one exact action.",
       "Documents can be opened only if the signed plan names them.",
       "Messages to the AI model go through one connection that holds the key. The spending ledger is checked before each call.",

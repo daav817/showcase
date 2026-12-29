@@ -27,13 +27,13 @@ export const caseStudies: Record<string, CaseStudy> = {
     },
     controls: [],
     testing: "252 automated tests attack the gateway, its records and its connections to other tools.",
-    proof: [],
+    proof: ["/media/agent-clearance-gateway/refused.webp", "/media/agent-clearance-gateway/honest-work.webp", "/media/agent-clearance-gateway/thefts.webp", "/media/agent-clearance-gateway/tampering.webp"],
   },
   "agent-factory": {
     headline: "Creates AI agents that get their rules first, and need a person's approval for every step.",
     what: "You describe a task in your own words and sign the plan that comes back. The Factory creates an agent, tests it on its rules, and runs it in a sealed workspace. You see and approve each thing it does, and everything is recorded.",
     result: {
-      text: "I removed each of its 79 safeguards in turn, and a test caught every removal.",
+      text: "I removed each of its 81 safeguards in turn, and a test caught every removal.",
       basis: "A prototype, tested with scripts and a stand-in for the AI model. No real AI model has run in it yet.",
     },
     controls: [
@@ -42,7 +42,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { title: "Spending is limited", body: "The most a call to the AI model could cost is set aside first. A call that could pass a limit isn't made." },
       { title: "There is a record", body: "Each step is written to a signed log. A separate seal shows if the log was changed or replaced." },
     ],
-    testing: "394 automated tests run before every commit. They include a hostile agent that tries to change its log, approve itself, reach the network and read stored keys.",
+    testing: "408 automated tests run before every commit. They include a hostile agent that tries to change its log, approve itself, reach the network and read stored keys.",
     proof: ["/media/agent-factory/plan.webp", "/media/agent-factory/approve.webp"],
   },
   ebroker: {
