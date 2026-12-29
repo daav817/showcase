@@ -103,6 +103,18 @@ export const caseStudies: Record<string, CaseStudy> = {
     testing: "55 server tests, including tests that search the finished file to prove the removed text is gone.",
     proof: ["/media/pdf-edit/redact-marks.webp", "/media/pdf-edit/redact-applied.webp"],
   },
+  dagmail: {
+    headline: "Puts many email addresses in one private app, and controls who can use each one.",
+    what: "Every address has its own color, folders and checking schedule in one window. An admin decides who can read, organize or send from each one. I built it to replace Outlook, and it runs on my own servers.",
+    controls: [
+      { title: "People see only what they're given", body: "Access is set for each person and each address, from read only to full use." },
+      { title: "A password isn't enough", body: "Signing in takes a passkey, or a password plus a code from a phone." },
+      { title: "Email can't run anything", body: "Messages open in a sealed frame, and remote images stay blocked until you ask for them." },
+      { title: "Backups are proven", body: "I restored a backup beside the live app and checked that it held the same mail." },
+    ],
+    testing: "128 server tests and 72 browser checks. They include dropped connections while sending, guessed codes, and people trying to open mail that isn't theirs.",
+    proof: ["/media/dagmail/inbox.webp", "/media/dagmail/permissions.webp"],
+  },
   "virus-scan": {
     headline: "Scans Windows PCs and shared storage for viruses, and shows the results in one place.",
     what: "A small program on each PC reports to one dashboard, which also scans the network's shared files. I run it on my own network.",
@@ -139,7 +151,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 };
 
 // Shown large on the home page, in this order. The other projects follow as smaller cards.
-export const featured = ["agent-clearance-gateway", "ebroker", "sign"];
+export const featured = ["agent-clearance-gateway", "ebroker", "sign", "dagmail"];
 
 export const statusMeaning: Record<string, string> = {
   Production: "in regular use",

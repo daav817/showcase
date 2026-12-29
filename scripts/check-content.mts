@@ -16,7 +16,7 @@ import { caseStudies, featured } from "../content/case-studies.ts";
 import { advisory, principles } from "../content/advisory.ts";
 
 // Production hosts of sensitive apps: never linked from the showcase.
-const SENSITIVE_HOSTS = ["ebroker.energiapower.llc", "crm.energiapower.llc", "investco.energiapower.llc"];
+const SENSITIVE_HOSTS = ["ebroker.energiapower.llc", "crm.energiapower.llc", "investco.energiapower.llc", "dagmail.energiapower.llc"];
 // Things that must never appear in public copy.
 const FORBIDDEN = [
   { re: /\b(?:10|127|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?:\.\d{1,3})?\b/, why: "a private IP address" },

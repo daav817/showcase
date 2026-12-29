@@ -92,6 +92,16 @@ export const diagrams: Record<string, Diagram> = {
       "Google Drive is used only when the user opens or saves a file there.",
     ],
   },
+  dagmail: {
+    caption: "People come in through two checks, who they are and what they may see. Mail comes in separately, address by address.",
+    steps: [
+      "People use the Windows app or a browser. Both reach the server through a Cloudflare Tunnel, so nothing at home is open to the internet.",
+      "Signing in takes a passkey, or a password and a phone code. Until then, no mail is sent to the browser.",
+      "Every request for an address or message is checked against that person's access.",
+      "Mail sync checks each address on its own timer. The vault unlocks that mailbox's sign-in with a key kept outside the database.",
+      "Mail, its search index and the rules live in one SQLite database. It is copied and checked every six hours and backed up off the cluster every night.",
+    ],
+  },
   "virus-scan": {
     caption: "Administrators and PCs come in by different doors, and the scanning engines are never exposed outside the cluster.",
     steps: [

@@ -1,0 +1,24 @@
+flowchart TB
+  people["People with access<br/>Windows app or any browser"]:::person
+  edge["Cloudflare Tunnel<br/>no open ports at home"]:::edge
+  subgraph box["One container on Kubernetes"]
+    direction TB
+    door{{"Sign-in<br/>passkey, or password and phone code"}}:::gate
+    rights{{"Access check<br/>every address and message"}}:::gate
+    api["FastAPI server<br/>also serves the React screens"]:::app
+    sync["Mail sync<br/>each address on its own timer"]:::app
+    vault{{"Vault (AES-256-GCM)<br/>unlocks mailbox sign-ins"}}:::gate
+    db[("SQLite<br/>mail, search index, rules")]:::data
+  end
+  mail["Gmail and Yahoo<br/>API, IMAP and SMTP"]:::ext
+  backups[("Backups<br/>checked copies, nightly off the cluster")]:::data
+  people -->|"HTTPS"| edge
+  edge --> door
+  door -->|"signed in, both steps"| rights
+  rights -->|"only what they may see"| api
+  api -->|"reads and writes"| db
+  api -->|"send, move, refresh"| sync
+  sync -->|"asks for a sign-in"| vault
+  sync <-->|"new mail and changes"| mail
+  sync -->|"stores mail"| db
+  db -->|"every six hours"| backups
