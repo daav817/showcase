@@ -11,6 +11,7 @@ import * as research from "../content/research.ts";
 import { gatewayCase } from "../content/gateway-case.ts";
 import replay from "../content/gateway-replay.json" with { type: "json" };
 import factoryReplay from "../content/factory-replay.json" with { type: "json" };
+import demoVideos from "../content/demo-videos.json" with { type: "json" };
 import { stackNotes } from "../content/stack-notes.ts";
 import { caseStudies, featured } from "../content/case-studies.ts";
 import { advisory, principles } from "../content/advisory.ts";
@@ -73,6 +74,13 @@ scan("[gateway case]", gatewayCase);
 // The replay is made-up data. Its addresses end in .example, which is reserved and can never be real.
 scan("[gateway replay]", JSON.parse(JSON.stringify(replay).replace(/[\w.+-]+@[\w.-]+\.example\b/gi, "made-up address")));
 scan("[factory replay]", JSON.parse(JSON.stringify(factoryReplay).replace(/[\w.+-]+@[\w.-]+\.example\b/gi, "made-up address")));
+// Demo videos: made-up data only, and each has its file, its cover and its written steps.
+scan("[demo videos]", demoVideos);
+for (const [slug, video] of Object.entries(demoVideos)) {
+  if (!slugs.has(slug)) errors.push(`[demo videos] ${slug} is not a project`);
+  for (const f of ["demo.mp4", "demo-cover.webp"]) if (!existsSync(join("public/media", slug, f))) errors.push(`[demo videos] public/media/${slug}/${f} is missing`);
+  if (video.steps.length === 0) errors.push(`[demo videos] ${slug} needs written steps`);
+}
 // Every app has a plain-language summary, and its chosen screenshots exist.
 for (const app of apps) {
   const study = caseStudies[app.slug];

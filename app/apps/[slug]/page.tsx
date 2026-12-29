@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { apps, getApp } from "@/content/apps";
 import { caseStudies } from "@/content/case-studies";
+import demoVideos from "@/content/demo-videos.json";
 import { DataBadge, DemoBadge } from "@/components/badges";
+import { DemoVideo, type DemoVideoInfo } from "@/components/demo-video";
 import { Flow } from "@/components/flow";
 import { FactoryReplay } from "@/components/factory-replay";
 import { GatewayReplay } from "@/components/gateway-replay";
@@ -38,6 +40,7 @@ export default async function AppPage({ params }: Props) {
   if (!app) notFound();
   const study = caseStudies[app.slug];
   const color = appAccent(app.slug); // the same colour as its tile on the home page
+  const video = (demoVideos as Record<string, DemoVideoInfo>)[app.slug];
   const isReplay = app.demo.kind === "replay";
   const isGateway = app.slug === "agent-clearance-gateway"; // has its own page layout
   const proof = study.proof.map((src) => app.media.find((m) => m.src === src)!);
@@ -71,6 +74,7 @@ export default async function AppPage({ params }: Props) {
               {app.demo.kind === "live" ? "Open live app ↗" : "Try it ↗"}
             </a>
           )}
+          {video && <DemoVideo slug={app.slug} name={app.name} video={video} barClass={color.bar} />}
           <p className="mt-4 border-t border-ink/20 pt-3 text-sm">
             {app.source ? (
               <a href={app.source} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4 hover:text-signal-ink">

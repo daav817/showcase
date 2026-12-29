@@ -1,0 +1,8 @@
+{
+  "name": "demo-videos",
+  "private": true,
+  "type": "module",
+  "description": "Records the guided demo videos on the showcase. Needs Microsoft Edge and FFmpeg.",
+  "scripts": { "record": "node record.mjs" },
+  "dependencies": { "playwright-core": "1.65.1" }
+}
