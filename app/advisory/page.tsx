@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { advisory } from "@/content/advisory";
+import { ToTop } from "@/components/to-top";
 import { accent } from "@/lib/accents";
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ export default function AdvisoryPage() {
             </div>
           ))}
         </div>
+        <ToTop />
       </section>
 
       <section className="mt-14">
@@ -52,6 +54,7 @@ export default function AdvisoryPage() {
             </li>
           ))}
         </ol>
+        <ToTop />
       </section>
 
       <p className="mt-12">

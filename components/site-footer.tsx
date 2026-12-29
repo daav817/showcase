@@ -17,6 +17,7 @@ export function SiteFooter() {
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
           <li><a href={profile.linkedin} target="_blank" rel="me noopener noreferrer" className={link}>LinkedIn ↗</a></li>
           <li><Link href="/contact" className={link}>Contact</Link></li>
+          <li><a href="#top" className={link}>Back to top ↑</a></li>
         </ul>
       </div>
     </footer>

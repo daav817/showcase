@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { facts, hardware, pillars, pipeline, traffic } from "@/content/platform";
 import { TechChips } from "@/components/tech-chips";
 import { Flow } from "@/components/flow";
+import { ToTop } from "@/components/to-top";
 import { accent } from "@/lib/accents";
 
 export const metadata: Metadata = {
@@ -34,6 +35,7 @@ export default function PlatformPage() {
       <section className="mt-12 space-y-8">
         <div><h2 className="display mb-4 text-2xl">From commit to production</h2><Flow steps={pipeline} /></div>
         <div><h2 className="display mb-4 text-2xl">How a request reaches an app</h2><Flow steps={traffic} /></div>
+        <ToTop />
       </section>
 
       <section className="mt-12">
@@ -46,6 +48,7 @@ export default function PlatformPage() {
             </div>
           ))}
         </div>
+        <ToTop />
       </section>
 
       <p className="mt-12">
@@ -68,6 +71,7 @@ export default function PlatformPage() {
           </div>
         ))}
       </section>
+      <ToTop />
     </div>
   );
 }

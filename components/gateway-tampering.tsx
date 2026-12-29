@@ -1,4 +1,5 @@
 import replay from "@/content/gateway-replay.json";
+import { ToTop } from "@/components/to-top";
 
 // The gateway's own documents call the record keeper a custodian.
 const words = (s: string) => s.replace(/custodian/g, "record keeper");
@@ -60,6 +61,7 @@ export function GatewayTampering() {
       <p className="mt-5 max-w-3xl text-sm text-graphite">
         Recorded on {replay.run_on}. The record keeper also ran as its own service in its own container in separate tests. Two sides that lie together are not caught, so someone independent has to run the record keeper. Nobody does yet. A system that keeps no log can&apos;t be compared, and the checker says so.
       </p>
+      <ToTop />
     </section>
   );
 }

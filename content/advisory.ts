@@ -4,7 +4,7 @@
 export const principles: { title: string; body: string; proof: string; href: string; label: string }[] = [
   { title: "Your data stays yours", body: "Decide what the AI may see, and keep everything else away from it.", proof: "Files are processed in memory and never stored", href: "/apps/pdf-edit", label: "PDF Edit" },
   { title: "The AI is kept apart", body: "Give it access only to what the job needs, and enforce that from outside the AI.", proof: "Each protected agent runs with no network of its own", href: "/apps/agent-clearance-gateway", label: "Agent Clearance Gateway" },
-  { title: "A person decides", body: "Anything that sends, signs or spends waits for someone's approval.", proof: "No email goes out until a broker approves it", href: "/apps/ebroker", label: "ebroker" },
+  { title: "A person decides", body: "Anything that sends, signs or spends waits for someone's approval.", proof: "No price request, offer or contract goes out until a broker approves it", href: "/apps/ebroker", label: "ebroker" },
   { title: "It is tested before release", body: "Test the whole job, not just the parts, and test it again after every change.", proof: "Two complete deals run every night", href: "/apps/ebroker", label: "ebroker" },
 ];
 

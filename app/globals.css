@@ -25,6 +25,7 @@
 }
 
 :root { color-scheme: light; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { @apply bg-paper text-ink antialiased; }
 /* Blueprint-style grid in gold: fine squares every 24px, a stronger line every 120px. */
 body {

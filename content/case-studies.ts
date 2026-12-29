@@ -50,7 +50,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     what: "Each deal follows one tracked process. AI reads the bills and supplier quotes, then compares the supplier's contract with the offer the customer accepted. It is replacing Energia CRM, which is also on this site.",
     result: rfpTime,
     controls: [
-      { title: "A person approves", body: "No email goes to a customer or supplier until a broker approves it." },
+      { title: "A person approves", body: "No price request, offer or contract goes to a customer or supplier until a broker approves it." },
       { title: "Customer data stays separate", body: "The database itself keeps each brokerage's records apart, so a mistake in the app can't show one brokerage another's data." },
       { title: "There is a record", body: "Approvals, outgoing messages and AI decisions are logged." },
       { title: "Uncertain readings are checked", body: "If the AI isn't sure what a bill says, a person reviews it before it is used." },

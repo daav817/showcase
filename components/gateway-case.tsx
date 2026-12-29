@@ -1,5 +1,6 @@
 import replay from "@/content/gateway-replay.json";
 import { gatewayCase as c } from "@/content/gateway-case";
+import { ToTop } from "@/components/to-top";
 
 const link = "font-semibold text-cobalt underline underline-offset-4";
 
@@ -36,8 +37,9 @@ export function GatewayCase() {
           </div>
         ))}
       </dl>
+      <ToTop />
 
-      <h3 className="mt-10 text-xl font-bold">Attackers inside and outside</h3>
+      <h3 className="mt-6 text-xl font-bold">Attackers inside and outside</h3>
       <div className="mt-4 overflow-x-auto border-2 border-ink bg-card px-4 py-2 sm:px-6" tabIndex={0} role="group" aria-label="Threats and results, scrolls sideways on small screens">
         <table className="w-full sm:min-w-[40rem] border-collapse text-left text-sm">
           <thead>
@@ -58,6 +60,7 @@ export function GatewayCase() {
           </tbody>
         </table>
       </div>
+      <ToTop />
 
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
         <div>
@@ -78,6 +81,7 @@ export function GatewayCase() {
           </ul>
         </div>
       </div>
+      <ToTop />
     </section>
   );
 }

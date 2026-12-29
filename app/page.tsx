@@ -3,6 +3,7 @@ import { apps } from "@/content/apps";
 import { principles } from "@/content/advisory";
 import { caseStudies, featured, statusMeaning } from "@/content/case-studies";
 import { profile, stats, strengths } from "@/content/profile";
+import { ToTop } from "@/components/to-top";
 import { AppCard } from "@/components/app-card";
 import { FeaturedCard } from "@/components/featured-card";
 import { accent } from "@/lib/accents";
@@ -72,7 +73,8 @@ export default function Home() {
         <div className="space-y-6">
           {featuredApps.map((a, i) => <FeaturedCard key={a.slug} app={a} study={caseStudies[a.slug]} index={i} />)}
         </div>
-        <h3 className="mb-5 mt-12 text-2xl font-bold">Other projects</h3>
+        <ToTop />
+        <h3 className="mb-5 mt-8 text-2xl font-bold">Other projects</h3>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {otherApps.map((a, i) => <AppCard key={a.slug} app={a} summary={caseStudies[a.slug].headline} index={i} />)}
         </div>
@@ -80,6 +82,7 @@ export default function Home() {
           {Object.entries(statusMeaning).map(([k, v]) => <li key={k}><strong className="font-semibold text-ink">{k}:</strong> {v}</li>)}
           <li><strong className="font-semibold text-ink">Synthetic data:</strong> shown with made-up records, because the real app holds business or financial data</li>
         </ul>
+        <ToTop />
       </section>
 
       <section id="accountability" className="scroll-mt-20 border-t-[3px] border-ink bg-card">
@@ -105,6 +108,7 @@ export default function Home() {
               <Link href="/platform" className="font-semibold text-cobalt underline underline-offset-4">the platform these apps run on</Link>.
             </p>
           </div>
+          <ToTop />
         </div>
       </section>
 
@@ -127,6 +131,7 @@ export default function Home() {
             </div>
           ))}
         </div>
+        <ToTop className="mt-8" />
       </section>
 
       <section className="border-t-[3px] border-ink bg-mist">

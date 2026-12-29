@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { diagrams } from "@/content/diagrams";
 import { areas, gateway, intro, petrosOpen, reading } from "@/content/research";
+import { ToTop } from "@/components/to-top";
 import { accent } from "@/lib/accents";
 
 export const metadata: Metadata = {
@@ -47,6 +48,7 @@ export default function ResearchPage() {
             </div>
           ))}
         </div>
+        <ToTop />
       </section>
 
       <section id="gateway" className="mt-16 scroll-mt-24 border-2 border-ink bg-card">
@@ -107,6 +109,7 @@ export default function ResearchPage() {
             </div>
           </div>
           <p className="mt-8 border-t border-ink/20 pt-4 text-sm text-graphite">{gateway.limits}</p>
+          <ToTop />
         </div>
       </section>
 
@@ -160,6 +163,7 @@ export default function ResearchPage() {
             <>The public release is being prepared. <Link href="/contact" className="font-semibold text-cobalt underline underline-offset-4">Ask for an early look</Link></>
           )}
         </p>
+        <ToTop />
       </section>
 
       <section className="mt-16">
@@ -172,6 +176,7 @@ export default function ResearchPage() {
             </li>
           ))}
         </ul>
+        <ToTop />
       </section>
     </div>
   );

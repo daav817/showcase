@@ -11,6 +11,7 @@ import { GatewayCase } from "@/components/gateway-case";
 import { GatewayTampering } from "@/components/gateway-tampering";
 import { MediaGallery } from "@/components/media-gallery";
 import { TechnicalDetails } from "@/components/technical-details";
+import { ToTop } from "@/components/to-top";
 import { TechChips } from "@/components/tech-chips";
 import { diagrams } from "@/content/diagrams";
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
@@ -84,6 +85,7 @@ export default async function AppPage({ params }: Props) {
           <section id="demo" className="mt-12 scroll-mt-24">
             <h2 className="display mb-4 text-2xl">See it work</h2>
             <GatewayReplay />
+            <ToTop />
           </section>
           <GatewayTampering />
           <section className="mt-12">
@@ -93,6 +95,7 @@ export default async function AppPage({ params }: Props) {
               report calls the separate record keeper the custodian.
             </p>
             <MediaGallery app={app} media={proof} />
+            <ToTop />
           </section>
         </>
       ) : (
@@ -122,16 +125,18 @@ export default async function AppPage({ params }: Props) {
                 </div>
               ))}
             </dl>
+            <ToTop />
           </section>
           <section className="mt-12">
             <h2 className="display text-2xl">How it&apos;s tested</h2>
             <p className="mt-3 max-w-3xl leading-relaxed">{study.testing}</p>
           </section>
-          <section className="mt-12"><MediaGallery app={app} media={proof} /></section>
+          <section className="mt-12"><MediaGallery app={app} media={proof} /><ToTop /></section>
           {app.slug === "agent-factory" && (
             <section id="demo" className="mt-12 scroll-mt-24">
               <h2 className="display mb-4 text-2xl">See it work</h2>
               <FactoryReplay />
+              <ToTop />
             </section>
           )}
         </>
@@ -141,6 +146,7 @@ export default async function AppPage({ params }: Props) {
         <section className="mt-14">
           <h2 className="display mb-4 text-2xl">Workflow</h2>
           <Flow steps={app.workflow} />
+          <ToTop />
         </section>
       )}
 
@@ -151,6 +157,7 @@ export default async function AppPage({ params }: Props) {
           <ul className="mt-4 space-y-2">
             {app.role.did.map((d) => <li key={d} className="flex gap-2"><span className="text-gold-dark">■</span>{d}</li>)}
           </ul>
+          <ToTop />
         </section>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-2">
@@ -188,6 +195,7 @@ export default async function AppPage({ params }: Props) {
           </ul>
         </section>
       </div>
+      <ToTop />
 
       <section className="mt-14 grid gap-5 lg:grid-cols-3">
         {[
@@ -209,10 +217,12 @@ export default async function AppPage({ params }: Props) {
           </div>
         ))}
       </section>
+      <ToTop />
       {moreMedia.length > 0 && (
         <section className="mt-12">
           <h3 className="display mb-4 text-2xl">More screens</h3>
           <MediaGallery app={app} media={moreMedia} />
+          <ToTop />
         </section>
       )}
       </TechnicalDetails>
