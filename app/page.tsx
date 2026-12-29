@@ -73,7 +73,7 @@ export default function Home() {
       <section id="apps" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-16 pt-16">
         <h2 className="display text-4xl">Work</h2>
         <p className="mb-8 mt-3 max-w-3xl leading-relaxed text-graphite">
-          I designed, built and run these projects myself. They are my own and Energia Power&apos;s, not client work. Start with these three.
+          I designed, built and run these projects myself. They are my own and Energia Power&apos;s, not client work. Start with these four.
         </p>
         <div className="space-y-6">
           {featuredApps.map((a) => <FeaturedCard key={a.slug} app={a} study={caseStudies[a.slug]} />)}
