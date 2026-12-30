@@ -1,7 +1,8 @@
 # Energia Power: app showcase
 
-Public showcase of the apps built at Energia Power. Static Next.js site: no database, no API,
-no production connections.
+Public showcase of the apps built at Energia Power, made with Next.js. The project pages are built from
+files in `content/`. A small PostgreSQL database holds contact messages, visit counts and the
+password-protected admin area. The site never connects to the databases of the apps it shows.
 
 ## Run locally
 
