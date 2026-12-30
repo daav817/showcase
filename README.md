@@ -1,7 +1,7 @@
 # Energia Power: app showcase
 
 Public showcase of the apps built at Energia Power. Static Next.js site: no database, no API,
-no production connections. See [`PLAN.md`](PLAN.md) for the plan, demo tiers and open decisions.
+no production connections.
 
 ## Run locally
 
@@ -26,4 +26,3 @@ Raw captures go in `captures/` (git-ignored) until they have been reviewed.
 
 Same pattern as energia-website: push to `main` → GitHub Actions builds `ghcr.io/daav817/showcase`
 and pins the tag in `k8s/kustomization.yaml` → Argo CD syncs the `showcase` namespace.
-One-time setup steps are in PLAN.md (Phase 3).
